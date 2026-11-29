@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 
 class PerfumeLoadingView extends StatelessWidget {
@@ -13,7 +14,7 @@ class PerfumeLoadingView extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        padding: paddingHorizontal(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -32,7 +33,7 @@ class PerfumeLoadingView extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 24.h),
+            24.verticalSpace,
             Text(
               LocaleKeys.perfume_match_loading_title.tr(),
               textAlign: TextAlign.center,
@@ -40,7 +41,7 @@ class PerfumeLoadingView extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            SizedBox(height: 8.h),
+            8.verticalSpace,
             Text(
               LocaleKeys.perfume_match_loading_subtitle.tr(),
               textAlign: TextAlign.center,

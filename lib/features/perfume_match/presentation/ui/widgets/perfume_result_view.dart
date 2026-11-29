@@ -25,7 +25,7 @@ class PerfumeResultView extends StatelessWidget {
             fontWeight: FontWeight.w700,
           ),
         ),
-        SizedBox(height: 16.h),
+        16.verticalSpace,
         for (var i = 0; i < results.length; i++) ...[
           PerfumeResultCard(result: results[i], isBest: i == 0),
           SizedBox(height: 16.h),

@@ -38,6 +38,7 @@ class _PerfumeMatchView extends StatelessWidget {
           },
           child: Scaffold(
             appBar: AppBar(
+              backgroundColor: Colors.transparent,
               title: Text(LocaleKeys.perfume_match_title.tr()),
               leading: IconButton(
                 icon: const Icon(Icons.close),
@@ -45,14 +46,11 @@ class _PerfumeMatchView extends StatelessWidget {
               ),
             ),
             body: SafeArea(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 250),
-                child: KeyedSubtree(
-                  key: ValueKey(
-                    isAsking ? 'question_${state.step}' : state.phase.name,
-                  ),
-                  child: _body(context, cubit, state),
+              child: KeyedSubtree(
+                key: ValueKey(
+                  isAsking ? 'question_${state.step}' : state.phase.name,
                 ),
+                child: _body(context, cubit, state),
               ),
             ),
           ),

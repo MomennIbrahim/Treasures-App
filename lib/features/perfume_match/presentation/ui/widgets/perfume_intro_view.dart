@@ -1,8 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hugeicons/hugeicons.dart';
+import 'package:konoz/core/constance/images_paths.dart';
+import 'package:konoz/core/helper/app_padding.dart';
+import 'package:konoz/core/widgets/app_button.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
+import 'package:lottie/lottie.dart';
 
 class PerfumeIntroView extends StatelessWidget {
   const PerfumeIntroView({super.key, required this.onStart});
@@ -15,23 +18,11 @@ class PerfumeIntroView extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     return Padding(
-      padding: EdgeInsets.all(24.w),
+      padding: paddingAll(24),
       child: Column(
         children: [
-          const Spacer(),
-          Container(
-            padding: EdgeInsets.all(28.w),
-            decoration: BoxDecoration(
-              color: scheme.primary.withValues(alpha: .10),
-              shape: BoxShape.circle,
-            ),
-            child: HugeIcon(
-              icon: HugeIcons.strokeRoundedAiChat02,
-              size: 44.sp,
-              color: scheme.primary,
-            ),
-          ),
-          SizedBox(height: 24.h),
+          LottieBuilder.asset(ImagesPaths.aiLottie),
+          24.verticalSpace,
           Text(
             LocaleKeys.perfume_match_intro_title.tr(),
             textAlign: TextAlign.center,
@@ -39,7 +30,7 @@ class PerfumeIntroView extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
-          SizedBox(height: 12.h),
+          12.verticalSpace,
           Text(
             LocaleKeys.perfume_match_intro_subtitle.tr(),
             textAlign: TextAlign.center,
@@ -49,13 +40,7 @@ class PerfumeIntroView extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: onStart,
-              child: Text(LocaleKeys.perfume_match_start.tr()),
-            ),
-          ),
+          AppButton(onPressed: onStart, label: LocaleKeys.perfume_match_start),
         ],
       ),
     );
