@@ -13,6 +13,8 @@ import 'package:konoz/core/local_storage/app_cache.dart';
 import 'package:konoz/core/local_storage/secure_cache.dart';
 import 'package:konoz/core/local_storage/session_storage.dart';
 import 'package:konoz/core/notifications/notification_service.dart';
+import 'package:konoz/core/router/app_router.dart';
+import 'package:konoz/features/onboarding/presentation/ui/widgets/onboarding_storage.dart';
 import 'package:konoz/firebase_options.dart';
 import 'package:konoz/treasures_app.dart';
 
@@ -27,6 +29,7 @@ void main() async {
   // MaterialApp's router is mounted, including localization initialization.
   binding.deferFirstFrame();
   await ScreenUtil.ensureScreenSize();
+  AppRouter.onboardingSeen = await OnboardingStorage.isSeen();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);

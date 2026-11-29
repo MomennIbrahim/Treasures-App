@@ -2,6 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 abstract class AppTextStyles {
+  // 24px
+  static TextStyle text24Bold = TextStyle(
+    fontSize: 24.sp,
+    fontWeight: FontWeight.w700,
+    fontFamily: 'Cairo',
+  );
+
   // 18px
   static TextStyle text18Bold = TextStyle(
     fontSize: 18.sp,
@@ -39,7 +46,6 @@ abstract class AppTextStyles {
     fontSize: 12.sp,
     fontWeight: FontWeight.w700,
     fontFamily: 'Cairo',
-    
   );
 
   static TextStyle text12Regular = TextStyle(

@@ -370,6 +370,18 @@ class CodegenLoader extends AssetLoader{
     "start_over": "Start over",
     "retry": "Retry",
     "error_title": "Something went wrong"
+  },
+  "onboarding": {
+    "brand": "KNOOZ",
+    "skip": "Skip",
+    "next": "Next",
+    "get_started": "Get Started",
+    "slide1_title": "Discover *Perfumes* You'll Love",
+    "slide1_subtitle": "Hand-picked fragrances for every mood and every moment.",
+    "slide2_title": "Let *Koko* Choose For You",
+    "slide2_subtitle": "Answer a few quick questions and our AI picks your perfect match.",
+    "slide3_title": "Your Signature *Scent* Starts Here",
+    "slide3_subtitle": "Trending picks, exclusive offers and packages, all in one place."
   }
 };
 static const Map<String,dynamic> _ar = {
@@ -728,6 +740,18 @@ static const Map<String,dynamic> _ar = {
     "start_over": "ابدأ من جديد",
     "retry": "إعادة المحاولة",
     "error_title": "حصلت مشكلة"
+  },
+  "onboarding": {
+    "brand": "كنوز",
+    "skip": "تخطي",
+    "next": "التالي",
+    "get_started": "ابدأ الآن",
+    "slide1_title": "اكتشف *عطور* هتحبها",
+    "slide1_subtitle": "تشكيلة مختارة بعناية تناسب كل مزاج وكل مناسبة.",
+    "slide2_title": "خلّي *كوكو* يختارلك",
+    "slide2_subtitle": "جاوب على كام سؤال بسيط وهيرشحلك العطر المناسب ليك بالذكاء الاصطناعي.",
+    "slide3_title": "بصمتك *العطرية* بتبدأ من هنا",
+    "slide3_subtitle": "ترندات وعروض وباكدجات حصرية في مكان واحد."
   }
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"en": _en, "ar": _ar};

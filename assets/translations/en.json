@@ -359,5 +359,18 @@
     "start_over": "Start over",
     "retry": "Retry",
     "error_title": "Something went wrong"
+  },
+
+   "onboarding": {
+    "brand": "KNOOZ",
+    "skip": "Skip",
+    "next": "Next",
+    "get_started": "Get Started",
+    "slide1_title": "Discover *Perfumes* You'll Love",
+    "slide1_subtitle": "Hand-picked fragrances for every mood and every moment.",
+    "slide2_title": "Let *Koko* Choose For You",
+    "slide2_subtitle": "Answer a few quick questions and our AI picks your perfect match.",
+    "slide3_title": "Your Signature *Scent* Starts Here",
+    "slide3_subtitle": "Trending picks, exclusive offers and packages, all in one place."
   }
 }

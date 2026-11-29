@@ -19,6 +19,8 @@ import 'package:konoz/features/home/presentation/controllers/currently_trending/
 import 'package:konoz/features/home/presentation/controllers/packages_cubit.dart';
 import 'package:konoz/features/home/presentation/ui/screens/home_screen.dart';
 import 'package:konoz/features/layout/presentation/ui/screens/layout_screen.dart';
+import 'package:konoz/features/onboarding/presentation/ui/screens/onboarding_screen.dart';
+import 'package:konoz/features/onboarding/presentation/ui/widgets/onboarding_storage.dart';
 import 'package:konoz/features/order_details/presentation/controllers/order_details/order_details_cubit.dart';
 import 'package:konoz/features/order_details/presentation/ui/screens/order_details_screen.dart';
 import 'package:konoz/features/orders/presentation/controllers/orders/orders_cubit.dart';
@@ -44,10 +46,28 @@ import 'package:konoz/features/spin/presentation/ui/screens/spin_screen.dart';
 import '../../../../../core/router/routes.dart';
 
 class AppRouter {
+  /// Set this in `main()` BEFORE the first access to [router]:
+  ///   AppRouter.onboardingSeen = await OnboardingStorage.isSeen();
+  /// `router` is a lazy static, so it reads the value on first use.
+  static bool onboardingSeen = true;
+
   static final GoRouter router = GoRouter(
     redirect: (context, state) => null,
-    initialLocation: Routes.home,
+    initialLocation: onboardingSeen ? Routes.home : Routes.onboarding,
     routes: [
+      GoRoute(
+        path: Routes.onboarding,
+        builder: (context, state) => OnboardingScreen(
+          onFinished: () async {
+            await OnboardingStorage.markSeen();
+            if (context.mounted) {
+              // Routes.auth is commented out below (AuthGate handles login
+              // inside the screens), so finish on the home screen.
+              context.go(Routes.home);
+            }
+          },
+        ),
+      ),
       GoRoute(
         path: '/products/:id',
         pageBuilder: (context, state) => AppPageTransition.fade(
@@ -82,7 +102,7 @@ class AppRouter {
       ),
       GoRoute(
         path: Routes.perfumeMatch,
-        builder: (context, state) =>   BlocProvider(
+        builder: (context, state) => BlocProvider(
           create: (context) => getIt.get<PerfumeMatchCubit>()..loadQuestions(),
           child: PerfumeMatchScreen(),
         ),

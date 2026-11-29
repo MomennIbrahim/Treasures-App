@@ -325,5 +325,16 @@ abstract class  LocaleKeys {
   static const perfume_match_retry = 'perfume_match.retry';
   static const perfume_match_error_title = 'perfume_match.error_title';
   static const perfume_match = 'perfume_match';
+  static const onboarding_brand = 'onboarding.brand';
+  static const onboarding_skip = 'onboarding.skip';
+  static const onboarding_next = 'onboarding.next';
+  static const onboarding_get_started = 'onboarding.get_started';
+  static const onboarding_slide1_title = 'onboarding.slide1_title';
+  static const onboarding_slide1_subtitle = 'onboarding.slide1_subtitle';
+  static const onboarding_slide2_title = 'onboarding.slide2_title';
+  static const onboarding_slide2_subtitle = 'onboarding.slide2_subtitle';
+  static const onboarding_slide3_title = 'onboarding.slide3_title';
+  static const onboarding_slide3_subtitle = 'onboarding.slide3_subtitle';
+  static const onboarding = 'onboarding';
 
 }
