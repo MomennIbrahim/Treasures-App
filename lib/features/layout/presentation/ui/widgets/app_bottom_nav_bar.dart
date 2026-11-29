@@ -35,11 +35,11 @@ class AppBottomNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: paddingHorizontal(16),
+        padding: paddingAll(16),
         child: ClipRRect(
           borderRadius: AppRadius.br48,
           child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+            filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
             child: Container(
               decoration: BoxDecoration(
                 color: isDark

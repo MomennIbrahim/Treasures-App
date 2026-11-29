@@ -1,10 +1,14 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/router/routes.dart';
 import 'package:konoz/core/widgets/app_search_bar.dart';
 import 'package:konoz/features/layout/presentation/ui/widgets/app_bottom_nav_bar.dart';
 import 'package:konoz/features/spin/presentation/controllers/spin/spin_cubit.dart';
+import 'package:konoz/generated/locale_keys.g.dart';
 
 class LayoutScreen extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
@@ -51,8 +55,19 @@ class _LayoutScreenState extends State<LayoutScreen> {
       top: false,
       bottom: false,
       child: Scaffold(
-        // floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        // floatingActionButton: SpinIconWidget(),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
+        floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
+        floatingActionButton: Padding(
+          padding: paddingOnly(bottom: 60),
+          child: FloatingActionButton(
+            elevation: 1.0,
+            tooltip: LocaleKeys.layout_let_koko_choose.tr(),
+            onPressed: () {},
+            clipBehavior: Clip.antiAliasWithSaveLayer,
+            shape: CircleBorder(),
+            child: HugeIcon(icon: HugeIcons.strokeRoundedAiChat02),
+          ),
+        ),
         appBar: hideSearchBar
             ? null
             : AppSearchBar(
