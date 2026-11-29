@@ -295,5 +295,35 @@ abstract class  LocaleKeys {
   static const spin_free_spin = 'spin.free_spin';
   static const spin_event_banner = 'spin.event_banner';
   static const spin = 'spin';
+  static const perfume_match_title = 'perfume_match.title';
+  static const perfume_match_intro_title = 'perfume_match.intro_title';
+  static const perfume_match_intro_subtitle = 'perfume_match.intro_subtitle';
+  static const perfume_match_start = 'perfume_match.start';
+  static const perfume_match_step_of = 'perfume_match.step_of';
+  static const perfume_match_choose_up_to = 'perfume_match.choose_up_to';
+  static const perfume_match_optional = 'perfume_match.optional';
+  static const perfume_match_next = 'perfume_match.next';
+  static const perfume_match_back = 'perfume_match.back';
+  static const perfume_match_skip = 'perfume_match.skip';
+  static const perfume_match_see_result = 'perfume_match.see_result';
+  static const perfume_match_loading_title = 'perfume_match.loading_title';
+  static const perfume_match_loading_subtitle = 'perfume_match.loading_subtitle';
+  static const perfume_match_result_title = 'perfume_match.result_title';
+  static const perfume_match_best_match = 'perfume_match.best_match';
+  static const perfume_match_also_for_you = 'perfume_match.also_for_you';
+  static const perfume_match_why_for_you = 'perfume_match.why_for_you';
+  static const perfume_match_longevity = 'perfume_match.longevity';
+  static const perfume_match_sillage = 'perfume_match.sillage';
+  static const perfume_match_from_price = 'perfume_match.from_price';
+  static const perfume_match_view_product = 'perfume_match.view_product';
+  static const perfume_match_add_to_cart = 'perfume_match.add_to_cart';
+  static const perfume_match_added_to_cart = 'perfume_match.added_to_cart';
+  static const perfume_match_out_of_stock = 'perfume_match.out_of_stock';
+  static const perfume_match_empty_title = 'perfume_match.empty_title';
+  static const perfume_match_empty_subtitle = 'perfume_match.empty_subtitle';
+  static const perfume_match_start_over = 'perfume_match.start_over';
+  static const perfume_match_retry = 'perfume_match.retry';
+  static const perfume_match_error_title = 'perfume_match.error_title';
+  static const perfume_match = 'perfume_match';
 
 }

@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:konoz/core/networking/api_service.dart';
 import 'package:konoz/core/networking/connectivity_service.dart';
 import 'package:konoz/core/notifications/notification_service.dart';
+import 'package:konoz/core/router/app_router.dart';
 import 'package:konoz/features/auth/data/repo/auth_repo.dart';
 import 'package:konoz/features/auth/data/repo/auth_repo_implmentation.dart';
 import 'package:konoz/features/auth/presentation/controllers/google_signin/google_sign_in_cubit.dart';
@@ -40,6 +41,9 @@ import 'package:konoz/features/orders/presentation/controllers/orders/orders_cub
 import 'package:konoz/features/package_details/data/repo/package_details_repo.dart';
 import 'package:konoz/features/package_details/data/repo/package_details_repo_implementation.dart';
 import 'package:konoz/features/package_details/presentation/controller/package_details_cubit.dart';
+import 'package:konoz/features/perfume_match/data/repo/perfume_match_repo.dart';
+import 'package:konoz/features/perfume_match/data/repo/perfume_match_repo_implementation.dart';
+import 'package:konoz/features/perfume_match/presentation/controllers/perfume_match_cubit.dart';
 import 'package:konoz/features/personal_data/presentation/controllers/addresses/addresses_cubit.dart';
 import 'package:konoz/features/product_details/data/repo/product_details_repo.dart';
 import 'package:konoz/features/product_details/data/repo/product_details_repo_implmentation.dart';
@@ -47,7 +51,6 @@ import 'package:konoz/features/product_details/presentation/controllers/product_
 import 'package:konoz/features/profile/data/repo/profile_repo.dart';
 import 'package:konoz/features/profile/data/repo/profile_repo_implementation.dart';
 import 'package:konoz/features/profile/presentation/controllers/profile/profile_cubit.dart';
-import 'package:konoz/features/profile/presentation/ui/widgets/app_router.dart';
 import 'package:konoz/features/search/data/repo/search_repo.dart';
 import 'package:konoz/features/search/data/repo/search_repo_implmentation.dart';
 import 'package:konoz/features/search/presentation/controllers/search/search_cubit.dart';
@@ -140,6 +143,9 @@ Future<void> setupGetIt() async {
 
   getIt.registerLazySingleton<FaqRepo>(() => FaqRepoImpl(getIt<Dio>()));
 
+  getIt.registerLazySingleton<PerfumeMatchRepo>(
+    () => PerfumeMatchRepoImplementation(getIt()),
+  );
   //ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
 
   /// All Cubits ====>
@@ -210,4 +216,6 @@ Future<void> setupGetIt() async {
 
   // Faq Cubit
   getIt.registerFactory<FaqCubit>(() => FaqCubit(getIt<FaqRepo>()));
+
+  getIt.registerFactory<PerfumeMatchCubit>(() => PerfumeMatchCubit(getIt()));
 }

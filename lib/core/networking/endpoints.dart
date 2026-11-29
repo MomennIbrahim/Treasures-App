@@ -139,4 +139,6 @@ class EndPoint {
   static const productsSuggestions = '/products/suggestions';
   static const searchTrending = '/search/trending'; // مقترح للباك إند
   static const searchLog = '/search/log'; // مقترح للباك إند
+  static const String perfumeMatch = '/perfume-match';
+
 }

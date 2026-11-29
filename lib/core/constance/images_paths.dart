@@ -9,4 +9,6 @@ abstract class ImagesPaths {
   static const String whatsapp = "assets/images/whatsapp.png";
   static const String emptyShopping = "assets/images/empty_shopping.png";
   static const String luckyWheel = "assets/images/lucky_wheel.png";
+  static const String aiLottie = "assets/lottie/ai_lottie.json";
+  static const String errorLottie = "assets/lottie/error_lottie.json";
 }

@@ -25,6 +25,8 @@ import 'package:konoz/features/orders/presentation/controllers/orders/orders_cub
 import 'package:konoz/features/orders/presentation/ui/screens/orders_screen.dart';
 import 'package:konoz/features/package_details/presentation/controller/package_details_cubit.dart';
 import 'package:konoz/features/package_details/presentation/ui/screens/package_details_screen.dart';
+import 'package:konoz/features/perfume_match/presentation/controllers/perfume_match_cubit.dart';
+import 'package:konoz/features/perfume_match/presentation/ui/screens/perfume_match_screen.dart';
 import 'package:konoz/features/personal_data/presentation/controllers/addresses/addresses_cubit.dart';
 import 'package:konoz/features/personal_data/presentation/ui/screens/personal_data_screen.dart';
 import 'package:konoz/features/personal_data/presentation/ui/widgets/address_picker_screen.dart';
@@ -77,6 +79,13 @@ class AppRouter {
             ),
           );
         },
+      ),
+      GoRoute(
+        path: Routes.perfumeMatch,
+        builder: (context, state) =>   BlocProvider(
+          create: (context) => getIt.get<PerfumeMatchCubit>()..loadQuestions(),
+          child: PerfumeMatchScreen(),
+        ),
       ),
       // Auth Routes
       // GoRoute(

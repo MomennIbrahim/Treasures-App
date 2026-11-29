@@ -2,13 +2,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hugeicons/hugeicons.dart';
+import 'package:konoz/core/constance/images_paths.dart';
 import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/router/routes.dart';
 import 'package:konoz/core/widgets/app_search_bar.dart';
 import 'package:konoz/features/layout/presentation/ui/widgets/app_bottom_nav_bar.dart';
 import 'package:konoz/features/spin/presentation/controllers/spin/spin_cubit.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
+import 'package:lottie/lottie.dart';
 
 class LayoutScreen extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
@@ -28,6 +29,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final currentPath = GoRouterState.of(context).uri.path;
 
     final isOrdersScreen = currentPath.contains(Routes.orders);
@@ -58,14 +60,18 @@ class _LayoutScreenState extends State<LayoutScreen> {
         floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
         floatingActionButtonAnimator: FloatingActionButtonAnimator.scaling,
         floatingActionButton: Padding(
-          padding: paddingOnly(bottom: 60),
+          padding: paddingOnly(bottom: 50),
           child: FloatingActionButton(
-            elevation: 1.0,
+            elevation: 0.2,
+            focusColor: Colors.transparent,
+            splashColor: Colors.transparent,
+            foregroundColor: Colors.transparent,
+            backgroundColor: colorScheme.onSecondary.withAlpha(100),
             tooltip: LocaleKeys.layout_let_koko_choose.tr(),
-            onPressed: () {},
+            onPressed: () => context.push(Routes.perfumeMatch),
             clipBehavior: Clip.antiAliasWithSaveLayer,
-            shape: CircleBorder(),
-            child: HugeIcon(icon: HugeIcons.strokeRoundedAiChat02),
+            shape: const CircleBorder(),
+            child: Lottie.asset(ImagesPaths.aiLottie),
           ),
         ),
         appBar: hideSearchBar
