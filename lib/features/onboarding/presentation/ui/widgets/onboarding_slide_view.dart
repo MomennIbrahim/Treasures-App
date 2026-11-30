@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:konoz/core/extension/locale_extension.dart';
+import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_image.dart';
 import 'package:konoz/features/onboarding/presentation/ui/widgets/onboarding_slide.dart';
@@ -106,7 +107,9 @@ class OnboardingSlideView extends StatelessWidget {
                         12.verticalSpace,
                         Text(
                           slide.subtitleKey.tr(),
-                          style: AppTextStyles.text12Bold,
+                          style: AppTextStyles.text12Bold.copyWith(
+                            color: AppColors.white,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                       ],

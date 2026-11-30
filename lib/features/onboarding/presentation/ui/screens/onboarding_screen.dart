@@ -139,7 +139,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         duration: const Duration(milliseconds: 250),
                         child: AppButton(
                           height: 45,
-                          buttonColor: AppColors.primary.withAlpha(200),
+                          buttonColor: AppColors.primary,
                           onPressed: _onPrimary,
                           label: _isLast
                               ? LocaleKeys.onboarding_get_started.tr()

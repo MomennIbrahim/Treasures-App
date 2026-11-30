@@ -62,11 +62,11 @@ class _LayoutScreenState extends State<LayoutScreen> {
         floatingActionButton: Padding(
           padding: paddingOnly(bottom: 50),
           child: FloatingActionButton(
-            elevation: 0.2,
+            elevation: 0.0,
             focusColor: Colors.transparent,
             splashColor: Colors.transparent,
             foregroundColor: Colors.transparent,
-            backgroundColor: colorScheme.onSecondary.withAlpha(100),
+            backgroundColor: colorScheme.onSecondary.withAlpha(150),
             tooltip: LocaleKeys.layout_let_koko_choose.tr(),
             onPressed: () => context.push(Routes.perfumeMatch),
             clipBehavior: Clip.antiAliasWithSaveLayer,
