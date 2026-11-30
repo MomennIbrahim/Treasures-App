@@ -15,7 +15,8 @@
         "hide" : "اغلق",
         "not_available" : "غير متاح الان",
         "sale" : "خصم",
-        "only_few_left": "متبقي قطع قليلة!"
+        "only_few_left": "متبقي قطع قليلة!",
+        "egp": "ج.م"
     },
      
     "layout": {

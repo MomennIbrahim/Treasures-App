@@ -24,35 +24,60 @@ class CurrentlyTrendingListviewHorizontal extends StatelessWidget {
     this.footer,
   });
 
+  static const int _rowsCount = 2;
+
   @override
   Widget build(BuildContext context) {
     final displayProducts = isLoading
-        ? List.generate(3, (_) => ProductItemModel.empty())
+        ? List.generate(8, (_) => ProductItemModel.empty())
         : products;
     final showFooter = !isLoading && footer != null;
 
     return LayoutBuilder(
       builder: (context, constrains) {
+        // نفس ارتفاع الصف القديم، فالكارت مش هيحصله overflow
+        final rowHeight = constrains.responsive(mobile: 235.h, tablet: 280.h);
+        // نفس عرض الكارت جوه CurrentlyTrendingItem
+        final itemWidth = constrains.responsive(mobile: 140.w, tablet: 100.w);
+        final spacing = 8.w;
+
         return SizedBox(
-          height: constrains.responsive(mobile: 225.h, tablet: 280.h),
+          height: (rowHeight * _rowsCount) + spacing,
           child: LoadMoreListener(
             axis: Axis.horizontal,
             threshold: 200,
             onLoadMore: onLoadMore,
-            child: ListView.separated(
-              physics: const BouncingScrollPhysics(),
-              padding: paddingHorizontal(16),
+            child: CustomScrollView(
               scrollDirection: Axis.horizontal,
-              itemCount: displayProducts.length + (showFooter ? 1 : 0),
-              separatorBuilder: (context, index) => 8.horizontalSpace,
-              itemBuilder: (context, index) {
-                if (index >= displayProducts.length) return footer!;
-                return CurrentlyTrendingItem(
-                  product: displayProducts[index],
-                  isLoading: isLoading,
-                  constraints: constrains,
-                );
-              },
+              physics: const BouncingScrollPhysics(),
+              slivers: [
+                SliverPadding(
+                  padding: paddingHorizontal(16),
+                  sliver: SliverGrid(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: _rowsCount, // صفين فوق بعض
+                      mainAxisSpacing: spacing, // المسافة الأفقية بين الأعمدة
+                      crossAxisSpacing: spacing, // المسافة الرأسية بين الصفين
+                      mainAxisExtent: itemWidth, // عرض الكارت
+                    ),
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) => CurrentlyTrendingItem(
+                        product: displayProducts[index],
+                        isLoading: isLoading,
+                        constraints: constrains,
+                      ),
+                      childCount: displayProducts.length,
+                    ),
+                  ),
+                ),
+                if (showFooter)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsetsDirectional.only(end: 16.w),
+                      child: footer,
+                    ),
+                  ),
+              ],
             ),
           ),
         );

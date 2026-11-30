@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -5,10 +6,13 @@ import 'package:konoz/core/extension/layout_builder.dart';
 import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/router/routes.dart';
 import 'package:konoz/core/shared_model.dart/product_item_model.dart';
+import 'package:konoz/core/shared_model/product_item_ext.dart';
 import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_image.dart';
+import 'package:konoz/core/widgets/quick_add_to_cart_button.dart';
+import 'package:konoz/generated/locale_keys.g.dart' show LocaleKeys;
 
 class CurrentlyTrendingItem extends StatelessWidget {
   final ProductItemModel product;
@@ -22,16 +26,10 @@ class CurrentlyTrendingItem extends StatelessWidget {
     required this.constraints,
   });
 
-  /// المقاس اللي بيتعرض سعره في البطاقة: الأرخص بعد الخصم (نفس from_price).
-  ProductSizeModel? get _displaySize {
-    if (product.sizes.isEmpty) return null;
-    return product.sizes.reduce((a, b) => b.priceAfter < a.priceAfter ? b : a);
-  }
-
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final size = _displaySize;
+    final size = product.displaySize;
     final hasDiscount = size?.hasDiscount ?? false;
     final priceAfter = size?.priceAfter ?? product.fromPrice;
 
@@ -111,7 +109,7 @@ class CurrentlyTrendingItem extends StatelessWidget {
                   Flexible(
                     flex: 2,
                     child: Text(
-                      '$priceAfter EGP',
+                      '$priceAfter ${LocaleKeys.general_egp.tr()}',
                       style: AppTextStyles.text12Bold,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -136,7 +134,9 @@ class CurrentlyTrendingItem extends StatelessWidget {
                 ],
               ),
             ),
-            6.verticalSpace,
+            4.verticalSpace,
+
+            // ── التقييم + زرار الإضافة للسلة في نفس الصف
             Padding(
               padding: paddingHorizontal(8),
               child: Row(
@@ -151,11 +151,17 @@ class CurrentlyTrendingItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  4.horizontalSpace,
+                  QuickAddToCartButton(
+                    product: product,
+                    isLoading: isLoading,
+                    size: constraints.responsive(mobile: 26.r, tablet: 30.r),
+                  ),
                 ],
               ),
             ),
 
-            8.verticalSpace,
+            6.verticalSpace,
           ],
         ),
       ),

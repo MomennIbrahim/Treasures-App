@@ -15,7 +15,8 @@
         "hide" : "Hide",
         "not_available" : "Not Available",
         "sale": "Sale",
-        "only_few_left": "Only a Few Left!"
+        "only_few_left": "Only a Few Left!",
+        "egp": "EGP"
     },
 
     "layout": {

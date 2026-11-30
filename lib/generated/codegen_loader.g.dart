@@ -31,7 +31,8 @@ class CodegenLoader extends AssetLoader{
     "hide": "Hide",
     "not_available": "Not Available",
     "sale": "Sale",
-    "only_few_left": "Only a Few Left!"
+    "only_few_left": "Only a Few Left!",
+    "egp": "EGP"
   },
   "layout": {
     "home": "Home",
@@ -401,7 +402,8 @@ static const Map<String,dynamic> _ar = {
     "hide": "اغلق",
     "not_available": "غير متاح الان",
     "sale": "خصم",
-    "only_few_left": "متبقي قطع قليلة!"
+    "only_few_left": "متبقي قطع قليلة!",
+    "egp": "ج.م"
   },
   "layout": {
     "home": "الرئيسية",
