@@ -16,7 +16,10 @@
         "not_available" : "غير متاح الان",
         "sale" : "خصم",
         "only_few_left": "متبقي قطع قليلة!",
-        "egp": "ج.م"
+        "egp": "ج.م",
+        "login_or_create_an_acount": "تسجيل الدخول أو إنشاء حساب",
+        "continuee": "استمرار",
+        "hi": "مرحبا"
     },
      
     "layout": {
@@ -207,6 +210,8 @@
     "phone_hint": "01x xxxxxxxx",
     "login": "تسجيل الدخول",
     "or_login_with": "أو سجل الدخول باستخدام",
+    "dont_have_and_account": "ليس لديك حساب؟ أنشئ حسابًا",
+    "already_have_an_account": "هل لديك حساب بالفعل؟ سجّل الدخول",
     "phone_required": "من فضلك أدخل رقم الهاتف",
     "phone_invalid": "رقم الهاتف غير صحيح",
     "phone_unavailable": "نحن في فترة الاختبار توجه الي صاحب التطبيق لاتاحة رقم للتسجيل",

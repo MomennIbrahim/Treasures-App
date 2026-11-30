@@ -11,6 +11,7 @@ import 'package:konoz/core/widgets/app_text_rich.dart';
 import 'package:konoz/features/auth/data/model/user_model.dart';
 import 'package:konoz/features/auth/presentation/controllers/login/login_cubit.dart';
 import 'package:konoz/features/auth/presentation/controllers/register_otp/register_cubit.dart';
+import 'package:konoz/features/auth/presentation/ui/widgets/apple_sign_in_button.dart';
 import 'package:konoz/features/auth/presentation/ui/widgets/auth_bloc_listener.dart';
 import 'package:konoz/features/auth/presentation/ui/widgets/auth_form.dart';
 import 'package:konoz/features/auth/presentation/ui/widgets/auth_submit_button.dart';
@@ -146,13 +147,15 @@ class _RegisterSheetState extends State<RegisterSheet> {
                 nameController: _name,
                 passwordController: _password,
               ),
+              2.verticalSpace,
+              AppleSignInButton(onSuccess: _onSuccess),
               12.verticalSpace,
               TextButton(
                 onPressed: _toggle,
                 child: Text(
                   _isLogin
-                      ? "Don't have an account? Create one"
-                      : "Already have an account? Login",
+                      ? LocaleKeys.auth_dont_have_and_account.tr()
+                      : LocaleKeys.auth_already_have_an_account.tr(),
                   style: AppTextStyles.text12Regular,
                 ),
               ),
@@ -195,7 +198,10 @@ Future<void> showAccountInfoDialog(BuildContext context, UserModel user) {
                 : null,
           ),
           12.verticalSpace,
-          Text('Hi, ${user.name}', style: AppTextStyles.text18Bold),
+          Text(
+            '${LocaleKeys.me_hi.tr()}, ${user.name}',
+            style: AppTextStyles.text18Bold,
+          ),
           4.verticalSpace,
           Text(localPhone, style: AppTextStyles.text12Regular),
           if (user.email != null)
@@ -205,7 +211,7 @@ Future<void> showAccountInfoDialog(BuildContext context, UserModel user) {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(),
-          child: const Text('Continue'),
+          child: Text(LocaleKeys.general_continuee.tr()),
         ),
       ],
     ),

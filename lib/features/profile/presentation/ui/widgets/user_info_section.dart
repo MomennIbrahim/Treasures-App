@@ -151,7 +151,7 @@ class _GuestCard extends StatelessWidget {
             10.horizontalSpace,
             Expanded(
               child: Text(
-                'Login or create an account',
+                LocaleKeys.general_login_or_create_an_acount.tr(),
                 style: AppTextStyles.text14Regular,
               ),
             ),

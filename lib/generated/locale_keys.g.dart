@@ -20,6 +20,9 @@ abstract class  LocaleKeys {
   static const general_sale = 'general.sale';
   static const general_only_few_left = 'general.only_few_left';
   static const general_egp = 'general.egp';
+  static const general_login_or_create_an_acount = 'general.login_or_create_an_acount';
+  static const general_continuee = 'general.continuee';
+  static const general_hi = 'general.hi';
   static const general = 'general';
   static const layout_home = 'layout.home';
   static const layout_collections = 'layout.collections';
@@ -179,6 +182,8 @@ abstract class  LocaleKeys {
   static const auth_phone_hint = 'auth.phone_hint';
   static const auth_login = 'auth.login';
   static const auth_or_login_with = 'auth.or_login_with';
+  static const auth_dont_have_and_account = 'auth.dont_have_and_account';
+  static const auth_already_have_an_account = 'auth.already_have_an_account';
   static const auth_phone_required = 'auth.phone_required';
   static const auth_phone_invalid = 'auth.phone_invalid';
   static const auth_phone_unavailable = 'auth.phone_unavailable';

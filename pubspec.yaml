@@ -71,10 +71,12 @@ dependencies:
 
   # Google Auth
   google_sign_in: ^7.2.0
+  # Apple Sign in
+  sign_in_with_apple: ^8.2.0
   # State management.
   bloc: ^9.0.0
   flutter_bloc: ^9.1.1
-
+  
   # Firebase
   firebase_core: ^5.2.0
   firebase_messaging: ^17.1.0

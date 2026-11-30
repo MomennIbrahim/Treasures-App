@@ -23,6 +23,7 @@ class EndPoint {
   /// POST - id_token
   static const String googleLogin = '/auth/google';
 
+  static const String appleLogin = '/auth/apple';
   /// POST - refresh_token
   static const String refreshToken = '/auth/refresh';
 

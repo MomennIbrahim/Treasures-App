@@ -32,7 +32,10 @@ class CodegenLoader extends AssetLoader{
     "not_available": "Not Available",
     "sale": "Sale",
     "only_few_left": "Only a Few Left!",
-    "egp": "EGP"
+    "egp": "EGP",
+    "login_or_create_an_acount": "Login or create an account",
+    "continuee": "Continue",
+    "hi": "Hi"
   },
   "layout": {
     "home": "Home",
@@ -208,6 +211,8 @@ class CodegenLoader extends AssetLoader{
     "phone_hint": "01x xxxxxxxx",
     "login": "Login",
     "or_login_with": "Or Login with",
+    "dont_have_and_account": "Don't have an account? Create one",
+    "already_have_an_account": "Already have an account? Login",
     "phone_required": "Please enter your phone number",
     "phone_invalid": "Invalid phone number",
     "phone_unavailable": "We are currently in the testing phase; please contact the app owner to obtain a registration number.",
@@ -403,7 +408,10 @@ static const Map<String,dynamic> _ar = {
     "not_available": "غير متاح الان",
     "sale": "خصم",
     "only_few_left": "متبقي قطع قليلة!",
-    "egp": "ج.م"
+    "egp": "ج.م",
+    "login_or_create_an_acount": "تسجيل الدخول أو إنشاء حساب",
+    "continuee": "استمرار",
+    "hi": "مرحبا"
   },
   "layout": {
     "home": "الرئيسية",
@@ -579,6 +587,8 @@ static const Map<String,dynamic> _ar = {
     "phone_hint": "01x xxxxxxxx",
     "login": "تسجيل الدخول",
     "or_login_with": "أو سجل الدخول باستخدام",
+    "dont_have_and_account": "ليس لديك حساب؟ أنشئ حسابًا",
+    "already_have_an_account": "هل لديك حساب بالفعل؟ سجّل الدخول",
     "phone_required": "من فضلك أدخل رقم الهاتف",
     "phone_invalid": "رقم الهاتف غير صحيح",
     "phone_unavailable": "نحن في فترة الاختبار توجه الي صاحب التطبيق لاتاحة رقم للتسجيل",

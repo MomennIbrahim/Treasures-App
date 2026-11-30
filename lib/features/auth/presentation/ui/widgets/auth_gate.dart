@@ -2,14 +2,15 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hugeicons/hugeicons.dart';
+import 'package:konoz/core/constance/images_paths.dart';
 import 'package:konoz/core/di/dependency_injection.dart';
 import 'package:konoz/core/helper/app_padding.dart';
-import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
+import 'package:konoz/core/widgets/app_button.dart';
 import 'package:konoz/features/auth/presentation/ui/widgets/auth_sheet.dart';
 import 'package:konoz/features/profile/presentation/controllers/profile/profile_cubit.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
+import 'package:lottie/lottie.dart';
 
 class AuthGate extends StatelessWidget {
   final Widget child;
@@ -47,20 +48,19 @@ class LoginRequiredView extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  height: 64.h,
-                  width: 64.w,
-                  padding: paddingAll(16),
+                  padding: paddingAll(8),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
+                    color: Colors.white10,
                   ),
-                  child: HugeIcon(
-                    icon: HugeIcons.strokeRoundedUserCheck01,
-                    color: AppColors.primary,
-                    strokeWidth: 2,
+                  child: LottieBuilder.asset(
+                    ImagesPaths.loginLottie,
+                    height: 200.h,
+                    width: 200.w,
+                    animate: true,
                   ),
                 ),
-                16.verticalSpace,
+                4.verticalSpace,
                 Text(
                   LocaleKeys.general_login_required_title.tr(),
                   style: AppTextStyles.text18Bold,
@@ -73,17 +73,9 @@ class LoginRequiredView extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 24.verticalSpace,
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      foregroundColor: AppColors.white,
-                      padding: EdgeInsets.symmetric(vertical: 14.h),
-                    ),
-                    onPressed: () => _login(context),
-                    child: Text(LocaleKeys.auth_login.tr()),
-                  ),
+                AppButton(
+                  onPressed: () => _login(context),
+                  label: LocaleKeys.auth_login.tr(),
                 ),
               ],
             ),

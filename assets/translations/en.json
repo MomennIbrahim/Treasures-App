@@ -16,7 +16,10 @@
         "not_available" : "Not Available",
         "sale": "Sale",
         "only_few_left": "Only a Few Left!",
-        "egp": "EGP"
+        "egp": "EGP",
+        "login_or_create_an_acount": "Login or create an account",
+        "continuee": "Continue",
+        "hi": "Hi"
     },
 
     "layout": {
@@ -208,6 +211,8 @@
     "phone_hint": "01x xxxxxxxx",
     "login": "Login",
     "or_login_with": "Or Login with",
+    "dont_have_and_account": "Don't have an account? Create one",
+    "already_have_an_account": "Already have an account? Login",
     "phone_required": "Please enter your phone number",
     "phone_invalid": "Invalid phone number",
     "phone_unavailable": "We are currently in the testing phase; please contact the app owner to obtain a registration number.",

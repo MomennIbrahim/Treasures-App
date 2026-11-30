@@ -7,6 +7,7 @@ import 'package:konoz/core/notifications/notification_service.dart';
 import 'package:konoz/core/router/app_router.dart';
 import 'package:konoz/features/auth/data/repo/auth_repo.dart';
 import 'package:konoz/features/auth/data/repo/auth_repo_implmentation.dart';
+import 'package:konoz/features/auth/presentation/controllers/apple/apple_sign_in_cubit.dart';
 import 'package:konoz/features/auth/presentation/controllers/google_signin/google_sign_in_cubit.dart';
 import 'package:konoz/features/auth/presentation/controllers/login/login_cubit.dart';
 import 'package:konoz/features/auth/presentation/controllers/register_otp/register_cubit.dart';
@@ -95,6 +96,7 @@ Future<void> setupGetIt() async {
     () => HomeRepoImplementation(getIt<ApiService>()),
   );
 
+
   getIt.registerLazySingleton<CollectionsRepo>(
     () => CollectionsRepoImplementation(getIt<ApiService>()),
   );
@@ -155,6 +157,7 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<GoogleSignInCubit>(() => GoogleSignInCubit(getIt()));
   getIt.registerFactory<LogoutCubit>(() => LogoutCubit(getIt()));
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt()));
+  getIt.registerFactory<AppleSignInCubit>(() => AppleSignInCubit(getIt()));
   getIt.registerFactory<LayoutCubit>(() => LayoutCubit());
 
   // Home Cubits
