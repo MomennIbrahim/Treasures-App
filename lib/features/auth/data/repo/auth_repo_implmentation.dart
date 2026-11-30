@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:konoz/core/error/app_failure.dart';
 import 'package:konoz/core/networking/api_service.dart';
 import 'package:konoz/core/networking/endpoints.dart';
@@ -131,6 +132,43 @@ class AuthRepoImplmentation implements AuthRepo {
     } on SignInWithAppleAuthorizationException catch (e) {
       if (e.code == AuthorizationErrorCode.canceled) return const Right(null);
       return Left(RemoteServerFailure(_msg(e.message)));
+    } catch (e) {
+      return Left(toFailure(e));
+    }
+  }
+
+  @override
+  Future<Either<AppFailure, AuthResponseModel?>> signInWithGoogle() async {
+    try {
+      // عشان يظهر اختيار الحساب كل مرة
+      await GoogleSignIn.instance.signOut();
+
+      final account = await GoogleSignIn.instance.authenticate();
+
+      final idToken = account.authentication.idToken;
+      if (idToken == null || idToken.isEmpty) {
+        return Left(RemoteServerFailure(_msg('')));
+      }
+
+      final response = await _apiService.postData(
+        endPoint: EndPoint.googleLogin,
+        data: {'id_token': idToken},
+      );
+      final data = response.data as Map<String, dynamic>;
+
+      if (data['succeeded'] != true) {
+        return Left(
+          RemoteServerFailure(_msg(data['message']?.toString() ?? '')),
+        );
+      }
+      return Right(AuthResponseModel.fromJson(data));
+    } on GoogleSignInException catch (e) {
+      final desc = e.description ?? '';
+
+      if (e.code == GoogleSignInExceptionCode.canceled && desc.isEmpty) {
+        return const Right(null);
+      }
+      return Left(RemoteServerFailure(_msg(desc)));
     } catch (e) {
       return Left(toFailure(e));
     }

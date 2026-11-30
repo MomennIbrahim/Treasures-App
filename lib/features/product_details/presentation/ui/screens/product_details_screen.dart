@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:konoz/core/helper/app_padding.dart';
+import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_shimmer.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/custom_rating_widget.dart';
@@ -35,6 +36,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       productId: widget.productId,
     );
   }
+
+  String _fmt(num v) =>
+      v % 1 == 0 ? v.toInt().toString() : v.toStringAsFixed(2);
 
   @override
   Widget build(BuildContext context) {
@@ -170,7 +174,23 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     previous.product != current.product,
                 builder: (context, state) {
                   final size = state.selectedSize ?? product.sizes.firstOrNull;
-                  final price = size?.discountPrice ?? size?.price ?? '--';
+
+                  final original = num.tryParse(size?.price?.toString() ?? '');
+                  final discounted = num.tryParse(
+                    size?.discountPrice.toString() ?? '',
+                  );
+
+                  final hasDiscount =
+                      original != null &&
+                      discounted != null &&
+                      discounted > 0 &&
+                      discounted < original;
+
+                  final current = hasDiscount ? discounted : original;
+                  final currentText = current == null ? '--' : _fmt(current);
+                  final percent = hasDiscount
+                      ? (((original - discounted) / original) * 100).round()
+                      : 0;
 
                   return AnimatedSwitcher(
                     duration: const Duration(milliseconds: 250),
@@ -184,10 +204,45 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         child: child,
                       ),
                     ),
-                    child: Text(
-                      "$price ${LocaleKeys.general_egp.tr()}",
-                      key: ValueKey(price),
-                      style: AppTextStyles.text16Bold,
+                    child: Column(
+                      key: ValueKey('$currentText-$hasDiscount'),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (hasDiscount)
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                "${_fmt(original)} ${LocaleKeys.general_egp.tr()}",
+                                style: AppTextStyles.text12Regular.copyWith(
+                                  decoration: TextDecoration.lineThrough,
+                                  color: colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                              6.horizontalSpace,
+                              Container(
+                                padding: paddingSymmetric(6, 2),
+                                decoration: BoxDecoration(
+                                  color: AppColors.error700,
+                                  borderRadius: BorderRadius.circular(6.r),
+                                ),
+                                child: Text(
+                                  "-$percent%",
+                                  style: AppTextStyles.text10Bold.copyWith(
+                                    color: AppColors.white,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        Text(
+                          "$currentText ${LocaleKeys.general_egp.tr()}",
+                          style: AppTextStyles.text16Bold.copyWith(
+                            color: hasDiscount ? AppColors.white : null,
+                          ),
+                        ),
+                      ],
                     ),
                   );
                 },

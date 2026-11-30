@@ -148,7 +148,7 @@ class _RegisterSheetState extends State<RegisterSheet> {
                 passwordController: _password,
               ),
               2.verticalSpace,
-              AppleSignInButton(onSuccess: _onSuccess),
+              SocialSignInRow(onSuccess: _onSuccess),
               12.verticalSpace,
               TextButton(
                 onPressed: _toggle,

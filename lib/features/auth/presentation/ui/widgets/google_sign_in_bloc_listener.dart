@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
 import 'package:konoz/core/widgets/show_loading_dialog.dart';
+import 'package:konoz/features/auth/data/model/user_model.dart';
 import 'package:konoz/features/auth/presentation/controllers/google_signin/google_sign_in_cubit.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 
 class GoogleSignInBlocListener extends StatelessWidget {
   /// بتتنادى بعد قفل الـ loading dialog لما الدخول بجوجل ينجح.
-  /// (تحميل الـ profile والسلة بقى جوه الـ LoginSheet).
-  final VoidCallback onSuccess;
+  final ValueChanged<AuthResponseModel> onSuccess;
 
   const GoogleSignInBlocListener({super.key, required this.onSuccess});
 
@@ -28,12 +28,12 @@ class GoogleSignInBlocListener extends StatelessWidget {
           AppToast.show(
             context,
             message:
-                state.failure?.getAllError() ??
+                state.failure?.getAllError().toString() ??
                 LocaleKeys.errors_errors_unexpected.tr(),
             type: AppToastType.error,
           );
-        } else if (state.isSuccess) {
-          onSuccess();
+        } else if (state.isSuccess && state.auth != null) {
+          onSuccess(state.auth!);
         }
       },
       child: const SizedBox.shrink(),

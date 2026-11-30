@@ -36,9 +36,9 @@ class CurrentlyTrendingListviewHorizontal extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constrains) {
         // نفس ارتفاع الصف القديم، فالكارت مش هيحصله overflow
-        final rowHeight = constrains.responsive(mobile: 235.h, tablet: 280.h);
+        final rowHeight = constrains.responsive(mobile: 260.h, tablet: 280.h);
         // نفس عرض الكارت جوه CurrentlyTrendingItem
-        final itemWidth = constrains.responsive(mobile: 140.w, tablet: 100.w);
+        final itemWidth = constrains.responsive(mobile: 150.w, tablet: 100.w);
         final spacing = 8.w;
 
         return SizedBox(

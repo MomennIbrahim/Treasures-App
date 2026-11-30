@@ -16,6 +16,8 @@ abstract class AuthRepo {
 
   Future<Either<AppFailure, AuthResponseModel?>> signInWithApple();
 
+  Future<Either<AppFailure, AuthResponseModel?>> signInWithGoogle();
+
   Future<Either<AppFailure, Unit>> updateName({required String name});
 
   Future<Either<AppFailure, Unit>> signOut();

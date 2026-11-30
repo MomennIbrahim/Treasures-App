@@ -1,6 +1,8 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:konoz/core/constance/app_keys.dart';
 import 'package:konoz/core/networking/api_service.dart';
 import 'package:konoz/core/networking/connectivity_service.dart';
 import 'package:konoz/core/notifications/notification_service.dart';
@@ -77,6 +79,10 @@ Future<void> setupGetIt() async {
     () => NotificationService(AppRouter.router, getIt()),
   );
 
+  await GoogleSignIn.instance.initialize(
+    serverClientId: AppConstance.googleWebClientId,
+  );
+
   /*
   /// Location
   getIt.registerLazySingleton<LocationService>(() => LocationService());
@@ -95,7 +101,6 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<HomeRepo>(
     () => HomeRepoImplementation(getIt<ApiService>()),
   );
-
 
   getIt.registerLazySingleton<CollectionsRepo>(
     () => CollectionsRepoImplementation(getIt<ApiService>()),
@@ -159,8 +164,7 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt()));
   getIt.registerFactory<AppleSignInCubit>(() => AppleSignInCubit(getIt()));
   getIt.registerFactory<LayoutCubit>(() => LayoutCubit());
-
-  // Home Cubits
+   // Home Cubits
   getIt.registerLazySingleton<BannersCubit>(() => BannersCubit(getIt()));
   getIt.registerLazySingleton<BestSellingCubit>(
     () => BestSellingCubit(getIt()),
