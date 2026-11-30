@@ -35,9 +35,9 @@ class CartTotalHeader extends StatelessWidget {
             child: Row(
               children: [
                 AppRichText(
-                  normalText: "${LocaleKeys.cart_total.tr()}  ",
+                  label: "${LocaleKeys.cart_total.tr()}  ",
                   normalStyle: AppTextStyles.text16Regular,
-                  actionText: formatMoney(total),
+                  value: formatMoney(total),
                   actionStyle: AppTextStyles.text18Bold,
                 ),
                 const SizedBox(width: 12),

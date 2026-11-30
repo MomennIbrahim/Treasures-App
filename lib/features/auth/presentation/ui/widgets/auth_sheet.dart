@@ -108,11 +108,11 @@ class _RegisterSheetState extends State<RegisterSheet> {
                 duration: const Duration(milliseconds: 200),
                 child: AppRichText(
                   key: ValueKey(_isLogin),
-                  normalText: _isLogin
+                  label: _isLogin
                       ? "${LocaleKeys.auth_welcome_back_to_knooz.tr()} "
                       : "${LocaleKeys.auth_get_started.tr()} ",
                   normalStyle: AppTextStyles.text18Bold,
-                  actionText: LocaleKeys.auth_app_name.tr(),
+                  value: LocaleKeys.auth_app_name.tr(),
                   actionStyle: AppTextStyles.text18Bold.copyWith(
                     color: AppColors.primary,
                   ),

@@ -3,10 +3,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/router/routes.dart';
+import 'package:konoz/core/theme/app_colors.dart';
+import 'package:konoz/core/theme/app_radius.dart';
+import 'package:konoz/core/theme/app_text_style.dart';
+import 'package:konoz/core/widgets/app_button.dart';
+import 'package:konoz/core/widgets/app_image.dart';
+import 'package:konoz/core/widgets/app_loading.dart';
+import 'package:konoz/core/widgets/app_text_rich.dart';
+import 'package:konoz/core/widgets/app_toast.dart';
 import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
 import 'package:konoz/features/perfume_match/data/model/perfume_match_result.dart';
-  import 'package:konoz/generated/locale_keys.g.dart';
+import 'package:konoz/generated/locale_keys.g.dart';
 
 String _text(Object? value) => value?.toString().trim() ?? '';
 
@@ -41,20 +51,22 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
 
     setState(() => _adding = true);
     final res = await context.read<CartCubit>().addToCart(
-          productId: product.id,
-          size: size.label,
-        );
+      productId: product.id,
+      size: size.label,
+    );
     if (!mounted) return;
     setState(() => _adding = false);
     if (res == null) return; // ignored by the cubit
 
-    final messenger = ScaffoldMessenger.of(context);
     res.fold(
-      (failure) => messenger.showSnackBar(
-        SnackBar(content: Text(failure.message)),
+      (failure) => AppToast.show(
+        context,
+        message: failure.message,
+        type: AppToastType.error,
       ),
-      (_) => messenger.showSnackBar(
-        SnackBar(content: Text(LocaleKeys.perfume_match_added_to_cart.tr())),
+      (_) => AppToast.show(
+        context,
+        message: LocaleKeys.perfume_match_added_to_cart.tr(),
       ),
     );
   }
@@ -73,14 +85,21 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
     final canAdd = product.firstAvailableSize != null;
 
     return Container(
-      padding: EdgeInsets.all(14.w),
+      padding: paddingAll(16),
       decoration: BoxDecoration(
         color: scheme.surface,
-        borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(
-          color: widget.isBest ? scheme.primary : scheme.outlineVariant,
-          width: widget.isBest ? 1.6 : 1,
-        ),
+        borderRadius: AppRadius.br8,
+        border: widget.isBest
+            ? Border.all(color: scheme.primary.withAlpha(120), width: 1)
+            : null,
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 7,
+            spreadRadius: 5,
+            color: AppColors.neutral500.withAlpha(20),
+            offset: Offset(0, 3),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,23 +122,17 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
               ),
             ),
           ),
-          SizedBox(height: 12.h),
+          12.verticalSpace,
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12.r),
-                child: image.isEmpty
-                    ? _imagePlaceholder(scheme)
-                    : Image.network(
-                        image,
-                        width: 96.w,
-                        height: 96.w,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _imagePlaceholder(scheme),
-                      ),
+              AppImage.cachedNetwork(
+                image,
+                width: 96,
+                height: 96,
+                borderRadius: AppRadius.br4,
               ),
-              SizedBox(width: 12.w),
+              12.horizontalSpace,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,7 +146,7 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
                       ),
                     ),
                     if (collection.isNotEmpty) ...[
-                      SizedBox(height: 2.h),
+                      2.verticalSpace,
                       Text(
                         collection,
                         style: theme.textTheme.bodySmall?.copyWith(
@@ -141,22 +154,26 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
                         ),
                       ),
                     ],
-                    SizedBox(height: 6.h),
+                    6.verticalSpace,
                     Row(
                       children: [
-                        Icon(Icons.star_rounded,
-                            size: 16.sp, color: Colors.amber),
-                        SizedBox(width: 4.w),
+                        Icon(
+                          Icons.star_rounded,
+                          size: 16.sp,
+                          color: Colors.amber,
+                        ),
+                        4.horizontalSpace,
                         Text(
                           '${product.rating.toStringAsFixed(1)} (${product.reviews})',
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
                     ),
-                    SizedBox(height: 6.h),
+                    6.verticalSpace,
                     Text(
-                      LocaleKeys.perfume_match_from_price
-                          .tr(args: [_price(product.fromPrice)]),
+                      LocaleKeys.perfume_match_from_price.tr(
+                        args: [_price(product.fromPrice)],
+                      ),
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                         color: scheme.primary,
@@ -168,7 +185,7 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
             ],
           ),
           if (reason.isNotEmpty) ...[
-            SizedBox(height: 12.h),
+            12.verticalSpace,
             Container(
               width: double.infinity,
               padding: EdgeInsets.all(12.w),
@@ -181,9 +198,12 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.auto_awesome,
-                          size: 16.sp, color: scheme.primary),
-                      SizedBox(width: 6.w),
+                      Icon(
+                        Icons.auto_awesome,
+                        size: 16.sp,
+                        color: scheme.primary,
+                      ),
+                      6.horizontalSpace,
                       Text(
                         LocaleKeys.perfume_match_why_for_you.tr(),
                         style: theme.textTheme.labelMedium?.copyWith(
@@ -193,7 +213,7 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 6.h),
+                  6.verticalSpace,
                   Text(
                     reason,
                     style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
@@ -203,105 +223,62 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
             ),
           ],
           if (longevity.isNotEmpty || sillage.isNotEmpty) ...[
-            SizedBox(height: 12.h),
+            12.verticalSpace,
             Wrap(
               spacing: 8.w,
               runSpacing: 6.h,
               children: [
                 if (longevity.isNotEmpty)
-                  _InfoChip(
-                    label: LocaleKeys.perfume_match_longevity.tr(),
+                  AppRichText(
+                    label: "${LocaleKeys.perfume_match_longevity.tr()}: ",
                     value: longevity,
                   ),
                 if (sillage.isNotEmpty)
-                  _InfoChip(
-                    label: LocaleKeys.perfume_match_sillage.tr(),
+                  AppRichText(
+                    label: "${LocaleKeys.perfume_match_sillage.tr()}: ",
                     value: sillage,
                   ),
               ],
             ),
           ],
-          SizedBox(height: 14.h),
+          14.verticalSpace,
           Row(
             children: [
               Expanded(
-                child: OutlinedButton(
+                child: AppButton(
+                  height: 35,
                   onPressed: () =>
-                      context.push(Routes.productDetails, extra: product.id),
-                  child: Text(LocaleKeys.perfume_match_view_product.tr()),
+                      context.push('/products/${product.id}', extra: product.id),
+                  label: LocaleKeys.perfume_match_view_product.tr(),
+                  variant: AppButtonVariant.outlined,
+                  labelStyle: AppTextStyles.text12Bold,
+                  icon: HugeIcon(
+                    icon: HugeIcons.strokeRoundedView,
+                    size: 16.sp,
+                  ),
                 ),
               ),
-              SizedBox(width: 12.w),
+              12.horizontalSpace,
               Expanded(
-                child: FilledButton(
-                  onPressed: canAdd && !_adding ? _addToCart : null,
-                  child: _adding
-                      ? SizedBox(
-                          width: 18.w,
-                          height: 18.w,
-                          child: const CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
-                        )
-                      : Text(
-                          canAdd
-                              ? LocaleKeys.perfume_match_add_to_cart.tr()
-                              : LocaleKeys.perfume_match_out_of_stock.tr(),
+                child: _adding
+                    ? AppLoading()
+                    : AppButton(
+                        height: 35,
+                        labelStyle: AppTextStyles.text12Bold,
+                        onPressed: canAdd && !_adding ? _addToCart : null,
+                        icon: HugeIcon(
+                          icon: HugeIcons.strokeRoundedShoppingBagAdd,
+                          size: 16.sp,
                         ),
-                ),
+
+                        label: canAdd
+                            ? LocaleKeys.perfume_match_add_to_cart.tr()
+                            : LocaleKeys.perfume_match_out_of_stock.tr(),
+                      ),
               ),
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _imagePlaceholder(ColorScheme scheme) {
-    return Container(
-      width: 96.w,
-      height: 96.w,
-      color: scheme.surfaceContainerHighest,
-      child: Icon(
-        Icons.water_drop_outlined,
-        color: scheme.onSurfaceVariant,
-        size: 32.sp,
-      ),
-    );
-  }
-}
-
-class _InfoChip extends StatelessWidget {
-  const _InfoChip({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(10.r),
-      ),
-      child: Text.rich(
-        TextSpan(
-          children: [
-            TextSpan(
-              text: '$label: ',
-              style: TextStyle(color: scheme.onSurfaceVariant),
-            ),
-            TextSpan(
-              text: value,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-          ],
-        ),
-        style: theme.textTheme.bodySmall,
       ),
     );
   }

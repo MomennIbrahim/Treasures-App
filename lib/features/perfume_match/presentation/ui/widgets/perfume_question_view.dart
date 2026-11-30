@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:konoz/core/helper/app_padding.dart';
+import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_radius.dart';
+import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_button.dart';
 import 'package:konoz/features/perfume_match/data/model/perfume_question_model.dart';
 import 'package:konoz/features/perfume_match/presentation/controllers/perfume_match_cubit.dart';
@@ -60,9 +62,7 @@ class PerfumeQuestionView extends StatelessWidget {
                 LocaleKeys.perfume_match_step_of.tr(
                   args: ['${state.step + 1}', '${state.questions.length}'],
                 ),
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+                style: AppTextStyles.text12Regular,
               ),
               8.verticalSpace,
               LinearProgressIndicator(
@@ -79,12 +79,7 @@ class PerfumeQuestionView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  question.prompt,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                Text(question.prompt, style: AppTextStyles.text18Bold),
                 if (hints.isNotEmpty) ...[
                   6.verticalSpace,
                   Text(
@@ -94,7 +89,7 @@ class PerfumeQuestionView extends StatelessWidget {
                     ),
                   ),
                 ],
-                2.verticalSpace,
+                10.verticalSpace,
                 if (question.isMultiple)
                   Wrap(
                     spacing: 8.w,
@@ -113,7 +108,7 @@ class PerfumeQuestionView extends StatelessWidget {
                     children: [
                       for (final o in options)
                         Padding(
-                          padding: EdgeInsets.only(bottom: 12.h),
+                          padding: paddingOnly(bottom: 12),
                           child: PerfumeOptionTile(
                             expanded: true,
                             option: o,
@@ -133,9 +128,12 @@ class PerfumeQuestionView extends StatelessWidget {
             children: [
               if (state.step > 0) ...[
                 Expanded(
-                  child: AppButton(
-                    onPressed: cubit.back,
-                    label: LocaleKeys.perfume_match_back.tr(),
+                  child: InkWell(
+                    onTap: cubit.back,
+                    child: CircleAvatar(
+                      backgroundColor: AppColors.lightWhite,
+                      child: Icon(Icons.arrow_back),
+                    ),
                   ),
                 ),
                 12.horizontalSpace,

@@ -108,8 +108,8 @@ class UserInfoSection extends StatelessWidget {
                       borderRadius: AppRadius.br12,
                     ),
                     child: AppRichText(
-                      normalText: "${LocaleKeys.personal_data_points.tr()}: ",
-                      actionText: profile.points.toString(),
+                      label: "${LocaleKeys.personal_data_points.tr()}: ",
+                      value: profile.points.toString(),
                       normalStyle: AppTextStyles.text14Regular,
                       actionStyle: AppTextStyles.text14Bold.copyWith(
                         color: AppColors.primary,

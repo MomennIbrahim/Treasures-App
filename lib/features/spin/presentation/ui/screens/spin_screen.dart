@@ -225,13 +225,11 @@ class _SpinWheelScreenState extends State<SpinWheelScreen>
           16.verticalSpace,
           if (_lastPrize != null)
             AppRichText(
-              normalText: LocaleKeys.spin_last_result.tr(
-                args: [_lastPrize!.label],
-              ),
+              label: LocaleKeys.spin_last_result.tr(args: [_lastPrize!.label]),
               normalStyle: AppTextStyles.text14Regular.copyWith(
                 color: AppColors.white,
               ),
-              actionText: ": ${_lastPrize!.label}",
+              value: ": ${_lastPrize!.label}",
               actionStyle: AppTextStyles.text14Bold.copyWith(
                 color: AppColors.success800,
               ),
