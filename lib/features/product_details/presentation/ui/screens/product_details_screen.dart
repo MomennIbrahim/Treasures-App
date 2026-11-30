@@ -185,7 +185,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       ),
                     ),
                     child: Text(
-                      "$price EGP",
+                      "$price ${LocaleKeys.general_egp.tr()}",
                       key: ValueKey(price),
                       style: AppTextStyles.text16Bold,
                     ),
