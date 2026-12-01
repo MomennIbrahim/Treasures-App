@@ -78,7 +78,7 @@ class _ProductImagesAndSizingSectionState
     if (_pageController.hasClients) _pageController.jumpToPage(result);
   }
 
-  void _goBack() {
+  void goBack() {
     if (context.canPop()) {
       context.pop();
     } else {

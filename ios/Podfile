@@ -39,9 +39,18 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+
     target.build_configurations.each do |config|
       if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
         config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
+
+    # يسكّت warning: "Run script build phase 'Create Symlinks to Header Folders'
+    # will be run during every build because it does not specify any outputs"
+    target.shell_script_build_phases.each do |phase|
+      if phase.name&.start_with?('Create Symlinks to Header Folders')
+        phase.always_out_of_date = '1'
       end
     end
   end

@@ -1,7 +1,8 @@
 abstract class ImagesPaths {
   static const String logo = "assets/images/logo.png";
   static const String egyptFlag = "assets/images/egypt-flag.jpg";
-  static const String google = "assets/images/google.jpg";
+  static const String google = "assets/images/google.png";
+  static const String apple = "assets/images/apple.png";
   static const String pin = "assets/images/pin.png";
   static const String facebook = "assets/images/facebook.png";
   static const String insta = "assets/images/insta.png";

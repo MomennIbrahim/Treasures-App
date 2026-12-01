@@ -144,7 +144,6 @@ class NotificationService {
 
   /// تتنادى من HomeScreen.initState:
   /// `WidgetsBinding.instance.addPostFrameCallback(
-  ///    (_) => getIt<NotificationService>().flushPending());`
   Future<void> flushPending() async {
     await _initialLoaded.future;
     final p = _pending;

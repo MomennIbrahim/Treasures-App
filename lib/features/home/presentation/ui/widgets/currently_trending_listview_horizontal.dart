@@ -26,6 +26,13 @@ class CurrentlyTrendingListviewHorizontal extends StatelessWidget {
 
   static const int _rowsCount = 2;
 
+  /// تقدير لارتفاع جزء النص في الكارت (اسم + سعر)، بيكبر مع حجم الخط.
+  /// لو لسه فيه overflow مع الخط الكبير زوّد الرقم ده.
+  static const double _textBlockHeight = 70;
+
+  /// أقصى تكبير للخط بنحسب عليه الارتفاع
+  static const double _maxTextScale = 1.3;
+
   @override
   Widget build(BuildContext context) {
     final displayProducts = isLoading
@@ -33,12 +40,27 @@ class CurrentlyTrendingListviewHorizontal extends StatelessWidget {
         : products;
     final showFooter = !isLoading && footer != null;
 
+    final textScale = MediaQuery.textScalerOf(
+      context,
+    ).scale(1.0).clamp(1.0, _maxTextScale);
+
     return LayoutBuilder(
       builder: (context, constrains) {
-        // نفس ارتفاع الصف القديم، فالكارت مش هيحصله overflow
-        final rowHeight = constrains.responsive(mobile: 260.h, tablet: 280.h);
-        // نفس عرض الكارت جوه CurrentlyTrendingItem
+        // عرض الكارت
         final itemWidth = constrains.responsive(mobile: 150.w, tablet: 100.w);
+
+        // نسبة ارتفاع الكارت لعرضه على التصميم الأصلي (230/150 موبايل، 280/100 تابلت)
+        final heightToWidth = constrains.responsive(
+          mobile: 230 / 150,
+          tablet: 280 / 100,
+        );
+
+        // الارتفاع بيتبني على العرض مش على .h، فبيتناسب مع أي طول شاشة
+        final baseRowHeight = itemWidth * heightToWidth;
+
+        // نزود بس على جزء النص لو الخط متكبّر
+        final rowHeight = baseRowHeight + _textBlockHeight * (textScale - 1);
+
         final spacing = 8.w;
 
         return SizedBox(

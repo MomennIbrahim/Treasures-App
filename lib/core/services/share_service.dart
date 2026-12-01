@@ -7,7 +7,6 @@ import 'package:share_plus/share_plus.dart';
 class ShareService {
   ShareService._();
 
-  // TODO: أكد الدومين النهائي مع الباك اند
   static const String _baseUrl = 'https://konoz.valien.tech';
 
   static String productLink(String productId) =>

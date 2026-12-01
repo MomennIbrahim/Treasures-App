@@ -4,10 +4,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hugeicons/hugeicons.dart';
+import 'package:konoz/core/constance/images_paths.dart';
 import 'package:konoz/core/di/dependency_injection.dart';
 import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
+import 'package:konoz/core/widgets/app_image.dart';
 import 'package:konoz/core/widgets/app_loading.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
 import 'package:konoz/features/auth/data/model/user_model.dart';
@@ -26,6 +27,7 @@ class SocialSignInRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final showApple = Platform.isIOS;
+    final scheme = Theme.of(context).colorScheme;
 
     return MultiBlocProvider(
       providers: [
@@ -70,9 +72,7 @@ class SocialSignInRow extends StatelessWidget {
                   builder: (context, s) => _SocialCircle(
                     isLoading: s.isLoading,
                     onTap: context.read<GoogleSignInCubit>().signIn,
-                    child: HugeIcon(
-                      icon: HugeIcons.strokeRoundedGoogle,
-                    ), // أيقونة Google، شوف الملاحظة
+                    child: AppImage.asset(ImagesPaths.google, width: 24),
                   ),
                 ),
                 if (showApple) ...[
@@ -81,10 +81,10 @@ class SocialSignInRow extends StatelessWidget {
                     builder: (context, s) => _SocialCircle(
                       isLoading: s.isLoading,
                       onTap: context.read<AppleSignInCubit>().signIn,
-                      child: Icon(
-                        Icons.apple,
-                        size: 26.sp,
-                        color: Colors.black,
+                      child: AppImage.asset(
+                        ImagesPaths.apple,
+                        width: 24,
+                        color: scheme.onSurface,
                       ),
                     ),
                   ),
@@ -120,8 +120,7 @@ class _SocialCircle extends StatelessWidget {
         padding: paddingAll(6),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: scheme.onSurface),
-          color: scheme.onSurface,
+          color: scheme.onSecondary,
         ),
         child: SizedBox(
           width: 26.sp,

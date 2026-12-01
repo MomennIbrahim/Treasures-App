@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:konoz/core/helper/app_padding.dart';
-import 'package:konoz/core/router/routes.dart';
 import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
@@ -247,8 +246,10 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
               Expanded(
                 child: AppButton(
                   height: 35,
-                  onPressed: () =>
-                      context.push('/products/${product.id}', extra: product.id),
+                  onPressed: () => context.push(
+                    '/products/${product.id}',
+                    extra: product.id,
+                  ),
                   label: LocaleKeys.perfume_match_view_product.tr(),
                   variant: AppButtonVariant.outlined,
                   labelStyle: AppTextStyles.text12Bold,
