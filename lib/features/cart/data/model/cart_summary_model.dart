@@ -17,7 +17,8 @@ class CartSummaryModel {
     this.couponCode,
   });
 
-  /// من الـ API: cost / shipping / tax / discount / total / coupon_code
+  /// من الـ API: cost / shipping / tax / discount / total
+  /// وكود الخصم ممكن ييجي `coupon_code` (من /cart) أو `code` (من /coupons).
   factory CartSummaryModel.fromApi(Map<String, dynamic> json) {
     return CartSummaryModel(
       subtotal: _n(json['cost']) ?? 0,
@@ -25,7 +26,7 @@ class CartSummaryModel {
       tax: _n(json['tax']),
       discount: _n(json['discount']) ?? 0,
       total: _n(json['total']),
-      couponCode: _code(json['coupon_code']),
+      couponCode: _code(json['coupon_code'] ?? json['code']),
     );
   }
 
@@ -47,7 +48,8 @@ class CartSummaryModel {
 
   bool get hasCoupon => couponCode != null;
 
-  static num? _n(dynamic v) => v == null ? null : (v is num ? v : num.tryParse('$v'));
+  static num? _n(dynamic v) =>
+      v == null ? null : (v is num ? v : num.tryParse('$v'));
 
   static String? _code(dynamic v) {
     final s = v?.toString().trim();

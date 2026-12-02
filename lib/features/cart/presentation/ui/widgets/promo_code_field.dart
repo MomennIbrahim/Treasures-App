@@ -132,11 +132,7 @@ class _PromoCodeFieldState extends State<PromoCodeField> {
         ),
         8.horizontalSpace,
         _loading
-            ? SizedBox(
-                width: 18.sp,
-                height: 18.sp,
-                child: const CircularProgressIndicator(strokeWidth: 2),
-              )
+            ? const AppLoading(size: 18)
             : InkWell(
                 onTap: _remove,
                 child: Icon(Icons.close, size: 18.sp),

@@ -5,6 +5,7 @@ import 'package:konoz/core/error/app_failure.dart';
 import 'package:konoz/core/networking/api_service.dart';
 import 'package:konoz/core/networking/endpoints.dart';
 import 'package:konoz/features/cart/data/model/cart_model.dart';
+import 'package:konoz/features/cart/data/model/cart_summary_model.dart';
 import 'package:konoz/features/cart/data/repo/cart_repo.dart';
 
 /// الـ Bearer token بيتضاف تلقائيًا من ApiService، فمفيش userId.
@@ -54,10 +55,30 @@ class CartRepoImplementation implements CartRepo {
   Future<Either<AppFailure, CartModel>> removeItem(int itemId) =>
       _run(() => _api.deleteData(endPoint: EndPoint.cartItem(itemId)));
 
+  /// POST /coupons بيرجّع الأرقام بعد الخصم بس (من غير items)،
+  /// و GET /cart مش بيرجّع الخصم. فبنجيب الأصناف من /cart ونركّب عليها
+  /// الـ summary اللي جاي من رد الكوبون.
   @override
-  Future<Either<AppFailure, CartModel>> applyCoupon(String code) => _run(
-    () => _api.postData(endPoint: EndPoint.coupon, data: {'code': code}),
-  );
+  Future<Either<AppFailure, CartModel>> applyCoupon(String code) async {
+    try {
+      final couponBody = _asMap(
+        await _api.postData(endPoint: EndPoint.coupon, data: {'coupon': code}),
+      );
+      final cartBody = _asMap(await _api.getData(endPoint: EndPoint.cart));
+
+      final couponData = {..._dataOf(couponBody)};
+      couponData['code'] ??= code; // لو السيرفر مرجّعش الكود
+
+      final cart = CartModel.fromApi(cartBody ?? const {});
+      return Right(
+        cart.copyWith(summary: CartSummaryModel.fromApi(couponData)),
+      );
+    } on AppException catch (e) {
+      return Left(RemoteServerFailure(e.message));
+    } catch (e) {
+      return Left(RemoteServerFailure(e.toString()));
+    }
+  }
 
   @override
   Future<Either<AppFailure, CartModel>> removeCoupon() =>
@@ -88,5 +109,11 @@ class CartRepoImplementation implements CartRepo {
   Map<String, dynamic>? _asMap(dynamic res) {
     final data = res is Response ? res.data : res;
     return data is Map ? Map<String, dynamic>.from(data) : null;
+  }
+
+  /// بيطلّع الـ data من `{data: {...}}` أو الـ map نفسها
+  Map<String, dynamic> _dataOf(Map<String, dynamic>? body) {
+    final raw = body?['data'];
+    return raw is Map ? Map<String, dynamic>.from(raw) : (body ?? const {});
   }
 }

@@ -13,6 +13,18 @@ class CartModel {
     required this.summary,
   });
 
+  CartModel copyWith({
+    List<CartItemModel>? items,
+    int? itemCount,
+    CartSummaryModel? summary,
+  }) {
+    return CartModel(
+      items: items ?? this.items,
+      itemCount: itemCount ?? this.itemCount,
+      summary: summary ?? this.summary,
+    );
+  }
+
   /// بيقبل الـ body كامل (`{data: {...}}`) أو الـ data نفسها
   factory CartModel.fromApi(Map<String, dynamic> body) {
     final raw = body['data'];

@@ -17,6 +17,10 @@ class CartCubit extends SafeCubit<CartState> {
   /// فلو اليوزر ضغط بسرعة مفيش رد قديم يرجّع الكمية لورا.
   int _mutation = 0;
 
+  /// كود الخصم المطبّق. السيرفر (GET /cart) مش بيرجّع الخصم، فبنحتفظ بالكود
+  /// هنا ونعيد تطبيقه بعد أي تحديث للسلة (تحميل / إضافة / تعديل / حذف).
+  String? _coupon;
+
   bool get _loggedIn => AppConstance.userToken != null;
 
   // ───────── badge ─────────
@@ -34,10 +38,15 @@ class CartCubit extends SafeCubit<CartState> {
     }
     final result = await _repo.getCart();
 
+    var ok = false;
     result.fold(
       (f) => emit(state.copyWith(status: CartStatus.failure, failure: f)),
-      (cart) => emit(_withCart(cart, status: CartStatus.success)),
+      (cart) {
+        ok = true;
+        emit(_withCart(cart, status: CartStatus.success));
+      },
     );
+    if (ok) await _syncCoupon();
   }
 
   /// alias لو في أماكن (زي CheckoutCubit) لسه بتنادي loadCart
@@ -47,13 +56,20 @@ class CartCubit extends SafeCubit<CartState> {
   // الـ loading والـ error بتتعامل معاهم الـ UI نفسها من الـ Either المرتجع،
   // والكود المطبّق نفسه بييجي من state.summary.couponCode.
 
-  /// بيطبّق كود الخصم. السيرفر بيرجّع السلة بعد الخصم، فبنطبّقها كلها.
-  Future<Either<AppFailure, Unit>> applyCoupon(String code) =>
-      _couponCall(() => _repo.applyCoupon(code.trim()));
+  /// بيطبّق كود الخصم. الـ repo بيرجّع الأصناف + الأرقام بعد الخصم.
+  Future<Either<AppFailure, Unit>> applyCoupon(String code) async {
+    final trimmed = code.trim();
+    final res = await _couponCall(() => _repo.applyCoupon(trimmed));
+    if (res.isRight()) _coupon = trimmed;
+    return res;
+  }
 
   /// بيشيل كود الخصم من السلة.
-  Future<Either<AppFailure, Unit>> removeCoupon() =>
-      _couponCall(_repo.removeCoupon);
+  Future<Either<AppFailure, Unit>> removeCoupon() async {
+    final res = await _couponCall(_repo.removeCoupon);
+    if (res.isRight()) _coupon = null;
+    return res;
+  }
 
   Future<Either<AppFailure, Unit>> _couponCall(
     Future<Either<AppFailure, CartModel>> Function() call,
@@ -65,6 +81,28 @@ class CartCubit extends SafeCubit<CartState> {
       emit(_withCart(cart, status: CartStatus.success));
       return const Right(unit);
     });
+  }
+
+  /// لو فيه كود محفوظ والـ summary الحالي من غير كوبون (لأن السيرفر مرجّعوش)،
+  /// بنعيد تطبيقه ونحدّث الـ summary بس.
+  Future<void> _syncCoupon() async {
+    final code = _coupon;
+    if (code == null) return;
+    if (state.items.isEmpty) {
+      _coupon = null; // السلة فضيت، مفيش كود
+      return;
+    }
+    if (state.summary?.couponCode == code) return;
+
+    final seq = _mutation;
+    final res = await _repo.applyCoupon(code);
+    // لو حصلت عملية أحدث أو الكود اتغيّر أثناء الانتظار نتجاهل
+    if (isClosed || seq != _mutation || _coupon != code) return;
+
+    res.fold(
+      (_) => _coupon = null, // الكود بقى مش صالح (انتهى / الحد الأدنى...)
+      (cart) => emit(state.copyWith(summary: cart.summary)),
+    );
   }
 
   // ───────── إضافة ─────────
@@ -105,7 +143,7 @@ class CartCubit extends SafeCubit<CartState> {
 
     final result = await call();
 
-    return result.fold<Either<AppFailure, Unit>>(
+    final out = result.fold<Either<AppFailure, Unit>>(
       (f) {
         emit(
           state.copyWith(
@@ -130,6 +168,8 @@ class CartCubit extends SafeCubit<CartState> {
         return const Right(unit);
       },
     );
+    if (out.isRight()) await _syncCoupon();
+    return out;
   }
 
   // ───────── تعديل الكمية (optimistic) ─────────
@@ -155,7 +195,7 @@ class CartCubit extends SafeCubit<CartState> {
       itemId: item.id,
       quantity: newQty,
     );
-    _applyMutationResult(result, seq, old, CartAction.update);
+    await _applyMutationResult(result, seq, old, CartAction.update);
   }
 
   // ───────── حذف (optimistic) ─────────
@@ -173,17 +213,18 @@ class CartCubit extends SafeCubit<CartState> {
     );
 
     final result = await _repo.removeItem(item.id);
-    _applyMutationResult(result, seq, old, CartAction.remove);
+    await _applyMutationResult(result, seq, old, CartAction.remove);
   }
 
   // ───────── مشترك بين التعديل والحذف ─────────
-  void _applyMutationResult(
+  Future<void> _applyMutationResult(
     Either<AppFailure, CartModel> result,
     int seq,
     List<CartItemModel> old,
     CartAction action,
-  ) {
+  ) async {
     final isLatest = seq == _mutation;
+    var applied = false;
     result.fold(
       (f) {
         emit(
@@ -199,6 +240,7 @@ class CartCubit extends SafeCubit<CartState> {
       },
       (cart) {
         if (isLatest) {
+          applied = true;
           emit(
             _withCart(
               cart,
@@ -217,6 +259,7 @@ class CartCubit extends SafeCubit<CartState> {
         }
       },
     );
+    if (applied) await _syncCoupon();
   }
 
   /// بيطبّق رد السيرفر (items + count + summary) في emit واحد
@@ -239,6 +282,7 @@ class CartCubit extends SafeCubit<CartState> {
   /// عند الـ logout
   void clear() {
     _mutation++;
+    _coupon = null;
     emit(const CartState());
   }
 
