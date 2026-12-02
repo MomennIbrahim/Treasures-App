@@ -42,7 +42,8 @@ class CodegenLoader extends AssetLoader{
     "collections": "Collections",
     "cart": "Cart",
     "me": "Me",
-    "let_koko_choose": "Let KOKO choose your perfume, Koko will ask you to recommend the best for you."
+    "let_koko_choose": "Let KOKO choose your perfume, Koko will ask you to recommend the best for you.",
+    "shop": "Shop"
   },
   "home": {
     "a_better_mood_starts_with_konooz": "A Better Mood Starts With KONOOZ",
@@ -423,7 +424,8 @@ static const Map<String,dynamic> _ar = {
     "collections": "الفئات",
     "cart": "السلة",
     "me": "أنا",
-    "let_koko_choose": "دَع كوكو تختار لك عطرك؛ فهي ستطلب منك ما يساعدها على اقتراح الأنسب لك."
+    "let_koko_choose": "دَع كوكو تختار لك عطرك؛ فهي ستطلب منك ما يساعدها على اقتراح الأنسب لك.",
+    "shop": "المتجر"
   },
   "home": {
     "a_better_mood_starts_with_konooz": "مزاج أفضل يبدأ مع كنوز",

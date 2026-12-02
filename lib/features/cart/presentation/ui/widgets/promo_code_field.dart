@@ -197,7 +197,7 @@ class _PromoCodeFieldState extends State<PromoCodeField> {
                           ),
                           8.horizontalSpace,
                           if (_loading)
-                            AppLoading()
+                            AppLoading(size: 18)
                           else
                             AppButton(
                               width: 70,

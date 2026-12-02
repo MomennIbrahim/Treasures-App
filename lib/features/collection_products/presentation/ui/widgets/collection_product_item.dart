@@ -38,12 +38,15 @@ class CollectionProductItem extends StatelessWidget {
     final bool isLastFew =
         size?.status == "available" || size?.status == "out_of_stock";
     final colorScheme = Theme.of(context).colorScheme;
+    // المسار الحالي (/collections أو /collection-products)، عشان تفاصيل المنتج
+    // تتفتح كـ child للصفحة اللي إحنا فيها، سواء التاب الرئيسي أو كولكشن معيّن.
+    final basePath = GoRouterState.of(context).uri.path;
 
     return GestureDetector(
       onTap: isLoading
           ? null
           : () => context.push(
-              '${Routes.collectionProducts}/${Routes.productDetails}',
+              '$basePath/${Routes.productDetails}',
               extra: product.id,
             ),
       child: Container(

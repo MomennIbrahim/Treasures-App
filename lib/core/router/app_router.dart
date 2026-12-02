@@ -9,7 +9,6 @@ import 'package:konoz/features/checkout/presentation/ui/screens/checkout_screen.
 import 'package:konoz/features/collection_products/presentation/controllers/collection_products/collection_products_cubit.dart';
 import 'package:konoz/features/collection_products/presentation/ui/screens/collection_products_screen.dart';
 import 'package:konoz/features/collections/presentation/controllers/collections/collections_cubit.dart';
-import 'package:konoz/features/collections/presentation/ui/screens/collectoins_screen.dart';
 import 'package:konoz/features/community/presentation/ui/community_screen.dart';
 import 'package:konoz/features/faq/presentation/controllers/faq_cubit.dart';
 import 'package:konoz/features/faq/presentation/ui/faq_screen.dart';
@@ -227,15 +226,39 @@ class AppRouter {
             ],
           ),
 
+          // ───────── تاب المتجر: كل المنتجات + الكولكشنز كتابات جواه ─────────
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: Routes.collections,
-                builder: (context, state) => BlocProvider.value(
-                  value: getIt.get<CollectionsCubit>(),
-                  child: CollectionScreen(),
+                builder: (context, state) => MultiBlocProvider(
+                  providers: [
+                    BlocProvider(
+                      create: (_) => getIt.get<CollectionProductsCubit>(),
+                    ),
+                    // نفس الـ instance المشترك عشان التابات
+                    BlocProvider.value(value: getIt.get<CollectionsCubit>()),
+                  ],
+                  // '' = All
+                  child: const CollectionProductsScreen(collectionId: ''),
                 ),
+                routes: [
+                  GoRoute(
+                    path: Routes.productDetails,
+                    pageBuilder: (context, state) {
+                      final productId = state.extra as String;
+                      return AppPageTransition.fade(
+                        state: state,
+                        child: BlocProvider(
+                          create: (context) => getIt.get<ProductDetailsCubit>(),
+                          child: ProductDetailsScreen(productId: productId),
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ),
+              // لسه شغال لو في مكان بيفتح كولكشن معيّن (push + extra = id)
               GoRoute(
                 path: Routes.collectionProducts,
                 pageBuilder: (context, state) {

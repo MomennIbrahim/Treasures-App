@@ -29,6 +29,7 @@ abstract class  LocaleKeys {
   static const layout_cart = 'layout.cart';
   static const layout_me = 'layout.me';
   static const layout_let_koko_choose = 'layout.let_koko_choose';
+  static const layout_shop = 'layout.shop';
   static const layout = 'layout';
   static const home_a_better_mood_starts_with_konooz = 'home.a_better_mood_starts_with_konooz';
   static const home_exclusive_offers = 'home.exclusive_offers';

@@ -118,7 +118,7 @@ class EndPoint {
 
   /// GET عرض السلة / POST إضافة (product_id, size, quantity)
   static const String cart = '/cart';
-  static const String coupon = '/coupon';
+  static const String coupon = '/coupons';
 
   /// PATCH تعديل الكمية / DELETE حذف السطر
   static String cartItem(int itemId) => '/cart/$itemId';
