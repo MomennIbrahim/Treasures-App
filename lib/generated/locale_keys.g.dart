@@ -44,6 +44,17 @@ abstract class  LocaleKeys {
   static const collections_collections_all = 'collections.collections_all';
   static const collections_no_perfumes_found = 'collections.no_perfumes_found';
   static const collections = 'collections';
+  static const filters_title = 'filters.title';
+  static const filters_sort_by = 'filters.sort_by';
+  static const filters_sort_default = 'filters.sort_default';
+  static const filters_sort_rating_desc = 'filters.sort_rating_desc';
+  static const filters_sort_rating_asc = 'filters.sort_rating_asc';
+  static const filters_discount = 'filters.discount';
+  static const filters_any = 'filters.any';
+  static const filters_discount_from = 'filters.discount_from';
+  static const filters_apply = 'filters.apply';
+  static const filters_reset = 'filters.reset';
+  static const filters = 'filters';
   static const me_personal_data = 'me.personal_data';
   static const me_orders = 'me.orders';
   static const me_favorites = 'me.favorites';

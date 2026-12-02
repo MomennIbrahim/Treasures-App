@@ -60,6 +60,18 @@ class CodegenLoader extends AssetLoader{
     "collections_all": "All perfumes",
     "no_perfumes_found": "No perfumes found for this collection"
   },
+  "filters": {
+    "title": "Filters and Sorting",
+    "sort_by": "Sort By",
+    "sort_default": "Default",
+    "sort_rating_desc": "Highest Rated",
+    "sort_rating_asc": "Lowest Rated",
+    "discount": "Discount",
+    "any": "Any",
+    "discount_from": "Discount {}% or more",
+    "apply": "Apply",
+    "reset": "Reset"
+  },
   "me": {
     "personal_data": "Personal Data",
     "orders": "Orders",
@@ -441,6 +453,18 @@ static const Map<String,dynamic> _ar = {
     "featured_collections_description": "اكتشف العطر الذي يتحدث عنه الجميع - جريء، مميز، ومصمم ليكون عطرك المميز.",
     "collections_all": "كل المنتجات",
     "no_perfumes_found": "لا يوجد عطور في هذه الفئه"
+  },
+  "filters": {
+    "title": "تصفية وترتيب",
+    "sort_by": "ترتيب حسب",
+    "sort_default": "الافتراضي",
+    "sort_rating_desc": "الأعلى تقييماً",
+    "sort_rating_asc": "الأقل تقييماً",
+    "discount": "الخصم",
+    "any": "الكل",
+    "discount_from": "خصم {}% أو أكثر",
+    "apply": "تطبيق",
+    "reset": "إعادة ضبط"
   },
   "me": {
     "personal_data": "بيانات شخصية",

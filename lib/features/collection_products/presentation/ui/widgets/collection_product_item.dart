@@ -30,6 +30,13 @@ class CollectionProductItem extends StatelessWidget {
 
   bool get _inStock => product.sizes.any((size) => size.isSellable);
 
+  /// نسبة الخصم (٪) على المقاس المعروض
+  int get _discountPercent {
+    final size = _displaySize;
+    if (size == null || size.price <= 0) return 0;
+    return (((size.price - size.priceAfter) / size.price) * 100).round();
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = _displaySize;
@@ -103,18 +110,36 @@ class CollectionProductItem extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         if (hasDiscount)
-                          Text(
-                            LocaleKeys.product_details_menu_price.tr(
-                              args: [size!.price.toString()],
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                            style: AppTextStyles.text10Regular.copyWith(
-                              decoration: TextDecoration.lineThrough,
-                              decorationColor: AppColors.primary,
-                              decorationThickness: 1.8,
-                              color: AppColors.background,
-                            ),
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  '${size!.price} ${LocaleKeys.general_egp.tr()}',
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  style: AppTextStyles.text10Regular.copyWith(
+                                    decoration: TextDecoration.lineThrough,
+                                    decorationColor: AppColors.primary,
+                                    decorationThickness: 1.8,
+                                    color: AppColors.neutral600,
+                                  ),
+                                ),
+                              ),
+                              6.horizontalSpace,
+                              Container(
+                                padding: paddingSymmetric(6, 1),
+                                decoration: BoxDecoration(
+                                  color: AppColors.error700.withAlpha(30),
+                                  borderRadius: AppRadius.br4,
+                                ),
+                                child: Text(
+                                  '-$_discountPercent%',
+                                  style: AppTextStyles.text10Bold.copyWith(
+                                    color: AppColors.error700,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         2.verticalSpace,
                         Text(

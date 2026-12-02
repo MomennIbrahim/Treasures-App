@@ -11,11 +11,15 @@ class CollectionProductsState extends Equatable {
   final PagedList<ProductItemModel> list;
   final AppFailure? failure;
 
+  /// الترتيب والفلتر الحاليين (بيفضلوا لما اليوزر يغيّر التاب)
+  final ProductsFilter filter;
+
   const CollectionProductsState({
     this.selectedCollectionId = '',
     this.status = CollectionProductsStatus.initial,
     this.list = const PagedList(),
     this.failure,
+    this.filter = ProductsFilter.empty,
   });
 
   /// عشان الـ UI القديمة اللي بتقرا state.products تفضل شغالة
@@ -32,15 +36,23 @@ class CollectionProductsState extends Equatable {
     CollectionProductsStatus? status,
     PagedList<ProductItemModel>? list,
     AppFailure? failure,
+    ProductsFilter? filter,
   }) {
     return CollectionProductsState(
       selectedCollectionId: selectedCollectionId ?? this.selectedCollectionId,
       status: status ?? this.status,
       list: list ?? this.list,
       failure: failure,
+      filter: filter ?? this.filter,
     );
   }
 
   @override
-  List<Object?> get props => [selectedCollectionId, status, list, failure];
+  List<Object?> get props => [
+    selectedCollectionId,
+    status,
+    list,
+    failure,
+    filter,
+  ];
 }

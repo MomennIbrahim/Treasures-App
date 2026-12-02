@@ -49,6 +49,19 @@
         "no_perfumes_found": "No perfumes found for this collection"
       },
 
+    "filters": {
+        "title": "Filters and Sorting",
+        "sort_by": "Sort By",
+        "sort_default": "Default",
+        "sort_rating_desc": "Highest Rated",
+        "sort_rating_asc": "Lowest Rated",
+        "discount": "Discount",
+        "any": "Any",
+        "discount_from": "Discount {}% or more",
+        "apply": "Apply",
+        "reset": "Reset"
+    },
+
     "me": {
         "personal_data": "Personal Data",
         "orders": "Orders",

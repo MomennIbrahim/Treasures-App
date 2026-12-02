@@ -53,9 +53,21 @@ class CollectionProductsList extends StatelessWidget {
           return SliverFillRemaining(
             hasScrollBody: false,
             child: Center(
-              child: Text(
-                LocaleKeys.collections_no_perfumes_found.tr(),
-                style: AppTextStyles.text12Regular,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    LocaleKeys.collections_no_perfumes_found.tr(),
+                    style: AppTextStyles.text12Regular,
+                  ),
+                  // لو النتيجة فاضية بسبب الفلتر، نسيب اليوزر يشيله بضغطة
+                  if (state.filter.isActive)
+                    TextButton(
+                      onPressed: () =>
+                          context.read<CollectionProductsCubit>().resetFilter(),
+                      child: Text(LocaleKeys.filters_reset.tr()),
+                    ),
+                ],
               ),
             ),
           );
@@ -86,8 +98,10 @@ class CollectionProductsList extends StatelessWidget {
                 }
 
                 return ZoomIn(
-                  // الـ key بيخلي الأنيميشن يتعاد عند تغيير التاب
-                  key: ValueKey('${state.selectedCollectionId}-$index'),
+                  // الـ key بيخلي الأنيميشن يتعاد عند تغيير التاب أو الفلتر
+                  key: ValueKey(
+                    '${state.selectedCollectionId}-${state.filter.cacheKey}-$index',
+                  ),
                   // الدلاي على أول صفحة بس، عشان صفحات التحميل المتأخرة متستناش
                   delay: Duration(milliseconds: 25 * (index % 10)),
                   child: CollectionProductItem(
