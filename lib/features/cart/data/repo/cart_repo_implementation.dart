@@ -54,6 +54,15 @@ class CartRepoImplementation implements CartRepo {
   Future<Either<AppFailure, CartModel>> removeItem(int itemId) =>
       _run(() => _api.deleteData(endPoint: EndPoint.cartItem(itemId)));
 
+  @override
+  Future<Either<AppFailure, CartModel>> applyCoupon(String code) => _run(
+    () => _api.postData(endPoint: EndPoint.coupon, data: {'code': code}),
+  );
+
+  @override
+  Future<Either<AppFailure, CartModel>> removeCoupon() =>
+      _run(() => _api.deleteData(endPoint: EndPoint.coupon));
+
   // ───────── helpers ─────────
 
   /// بينفّذ الطلب، ولو الرد مش فيه السلة (مثلًا DELETE رجّع فاضي)

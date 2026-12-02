@@ -133,7 +133,12 @@ class CodegenLoader extends AssetLoader{
     "discount": "Discount",
     "total": "Total",
     "empty_cart": "Your shopping cart is currently empty, You can start browsing products to add items to your cart",
-    "out_of_stock_notice": "One of your items is out of stock. Remove it to continue."
+    "out_of_stock_notice": "One of your items is out of stock. Remove it to continue.",
+    "promo_have_code": "Have a promo code?",
+    "promo_hint": "Enter code",
+    "promo_apply": "Apply",
+    "promo_empty": "Please enter a code",
+    "promo_applied": "Code applied"
   },
   "errors": {
     "errors_timeout": "Connection timed out. Please try again.",
@@ -509,7 +514,12 @@ static const Map<String,dynamic> _ar = {
     "discount": "الخصم",
     "total": "الأجمالي",
     "empty_cart": "عربة التسوق الخاصة بك فارغة حالياً. يمكنك البدء بتصفح المنتجات لإضافة عناصر إلى العربة.",
-    "out_of_stock_notice": "فيه منتج غير متاح في السلة، احذفه عشان تكمّل الشراء"
+    "out_of_stock_notice": "فيه منتج غير متاح في السلة، احذفه عشان تكمّل الشراء",
+    "promo_have_code": "عندك كود خصم؟",
+    "promo_hint": "أدخل الكود",
+    "promo_apply": "تطبيق",
+    "promo_empty": "من فضلك أدخل الكود",
+    "promo_applied": "تم تطبيق الكود"
   },
   "errors": {
     "errors_timeout": "انتهت مهلة الاتصال. حاول مرة أخرى.",

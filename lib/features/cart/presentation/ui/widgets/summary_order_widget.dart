@@ -47,7 +47,6 @@ class _SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: paddingVertical(16),
       padding: paddingAll(16),
       decoration: BoxDecoration(
         color: Colors.white10,

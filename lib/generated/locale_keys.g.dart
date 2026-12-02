@@ -114,6 +114,11 @@ abstract class  LocaleKeys {
   static const cart_total = 'cart.total';
   static const cart_empty_cart = 'cart.empty_cart';
   static const cart_out_of_stock_notice = 'cart.out_of_stock_notice';
+  static const cart_promo_have_code = 'cart.promo_have_code';
+  static const cart_promo_hint = 'cart.promo_hint';
+  static const cart_promo_apply = 'cart.promo_apply';
+  static const cart_promo_empty = 'cart.promo_empty';
+  static const cart_promo_applied = 'cart.promo_applied';
   static const cart = 'cart';
   static const errors_errors_timeout = 'errors.errors_timeout';
   static const errors_errors_no_internet = 'errors.errors_no_internet';

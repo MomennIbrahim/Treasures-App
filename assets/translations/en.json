@@ -125,7 +125,12 @@
         "discount": "Discount",
         "total": "Total",
         "empty_cart": "Your shopping cart is currently empty, You can start browsing products to add items to your cart",
-        "out_of_stock_notice": "One of your items is out of stock. Remove it to continue."
+        "out_of_stock_notice": "One of your items is out of stock. Remove it to continue.",
+        "promo_have_code": "Have a promo code?",
+        "promo_hint": "Enter code",
+        "promo_apply": "Apply",
+        "promo_empty": "Please enter a code",
+        "promo_applied": "Code applied"
     },
 
     "errors": {

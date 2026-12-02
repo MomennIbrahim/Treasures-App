@@ -26,4 +26,10 @@ abstract class CartRepo {
   });
 
   Future<Either<AppFailure, CartModel>> removeItem(int itemId);
+
+  /// بيطبّق كود خصم على السلة ويرجّع السلة بعد الخصم.
+  Future<Either<AppFailure, CartModel>> applyCoupon(String code);
+
+  /// بيشيل كود الخصم من السلة ويرجّع السلة.
+  Future<Either<AppFailure, CartModel>> removeCoupon();
 }

@@ -66,13 +66,14 @@ class CheckoutScreen extends StatelessWidget {
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
                     _sectionTitle(LocaleKeys.checkout_delivery_address),
-                    10.verticalSpace,
+                    12.verticalSpace,
                     const CheckoutAddressSection(),
                     const CheckoutPhoneSection(),
                     24.verticalSpace,
                     const PaymentMethodSection(),
                     24.verticalSpace,
                     _sectionTitle(LocaleKeys.cart_summary_order),
+                    12.verticalSpace,
                     const SummaryOrderWidget(),
                   ]),
                 ),

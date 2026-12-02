@@ -43,6 +43,30 @@ class CartCubit extends SafeCubit<CartState> {
   /// alias لو في أماكن (زي CheckoutCubit) لسه بتنادي loadCart
   Future<void> loadCart() => getCart();
 
+  // ───────── كود الخصم ─────────
+  // الـ loading والـ error بتتعامل معاهم الـ UI نفسها من الـ Either المرتجع،
+  // والكود المطبّق نفسه بييجي من state.summary.couponCode.
+
+  /// بيطبّق كود الخصم. السيرفر بيرجّع السلة بعد الخصم، فبنطبّقها كلها.
+  Future<Either<AppFailure, Unit>> applyCoupon(String code) =>
+      _couponCall(() => _repo.applyCoupon(code.trim()));
+
+  /// بيشيل كود الخصم من السلة.
+  Future<Either<AppFailure, Unit>> removeCoupon() =>
+      _couponCall(_repo.removeCoupon);
+
+  Future<Either<AppFailure, Unit>> _couponCall(
+    Future<Either<AppFailure, CartModel>> Function() call,
+  ) async {
+    final result = await call();
+    return result.fold<Either<AppFailure, Unit>>(Left.new, (cart) {
+      // رد السيرفر هنا أحدث حاجة، فأي رد قديم لسه راجع يتجاهل
+      _mutation++;
+      emit(_withCart(cart, status: CartStatus.success));
+      return const Right(unit);
+    });
+  }
+
   // ───────── إضافة ─────────
   // null = الضغطة اتجاهلت لأن فيه إضافة شغالة
 

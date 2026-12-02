@@ -45,7 +45,7 @@ class PaymentMethodSection extends StatelessWidget {
               LocaleKeys.checkout_payment_method.tr(),
               style: AppTextStyles.text16Bold,
             ),
-            10.verticalSpace,
+            12.verticalSpace,
             for (var i = 0; i < payments.length; i++) ...[
               if (i > 0) 8.verticalSpace,
               PaymentMethodItem(

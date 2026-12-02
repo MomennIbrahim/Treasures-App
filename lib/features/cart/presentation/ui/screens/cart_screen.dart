@@ -11,6 +11,7 @@ import 'package:konoz/core/widgets/app_toast.dart';
 import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
 import 'package:konoz/features/cart/presentation/ui/widgets/cart_items_list.dart';
 import 'package:konoz/features/cart/presentation/ui/widgets/cart_total_header.dart';
+import 'package:konoz/features/cart/presentation/ui/widgets/promo_code_field.dart';
 import 'package:konoz/features/cart/presentation/ui/widgets/summary_order_widget.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 
@@ -47,6 +48,8 @@ class _CartScreenState extends State<CartScreen> {
         body: Padding(
           padding: paddingOnly(left: 16, right: 16, bottom: 16),
           child: CustomScrollView(
+            // اقفل الكيبورد لما اليوزر يسحب الشاشة
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             slivers: [
               if (cartCount != 0) ...[
                 CartTotalHeader(onShowDetails: _scrollToSummary),
@@ -79,6 +82,7 @@ class _CartScreenState extends State<CartScreen> {
                 ),
               ],
               CartItemsList(),
+              const SliverToBoxAdapter(child: PromoCodeField()),
               SliverToBoxAdapter(child: SummaryOrderWidget(key: _summaryKey)),
             ],
           ),

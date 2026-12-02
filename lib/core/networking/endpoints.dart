@@ -24,6 +24,7 @@ class EndPoint {
   static const String googleLogin = '/auth/google';
 
   static const String appleLogin = '/auth/apple';
+
   /// POST - refresh_token
   static const String refreshToken = '/auth/refresh';
 
@@ -117,6 +118,7 @@ class EndPoint {
 
   /// GET عرض السلة / POST إضافة (product_id, size, quantity)
   static const String cart = '/cart';
+  static const String coupon = '/coupon';
 
   /// PATCH تعديل الكمية / DELETE حذف السطر
   static String cartItem(int itemId) => '/cart/$itemId';
@@ -141,5 +143,4 @@ class EndPoint {
   static const searchTrending = '/search/trending'; // مقترح للباك إند
   static const searchLog = '/search/log'; // مقترح للباك إند
   static const String perfumeMatch = '/perfume-match';
-
 }
