@@ -85,6 +85,7 @@ class CollectionProductItem extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.text12Bold,
                         ),
+                        4.verticalSpace,
                         Row(
                           children: [
                             CustomRatingWidget(
@@ -102,16 +103,20 @@ class CollectionProductItem extends StatelessWidget {
                             ),
                           ],
                         ),
-                        2.verticalSpace,
-                        Text(
-                          '$priceAfter EGP',
-                          style: AppTextStyles.text14Bold,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        if (hasDiscount)
-                          Row(
-                            children: [
+                        4.verticalSpace,
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                '$priceAfter ${LocaleKeys.general_egp.tr()}',
+                                style: AppTextStyles.text14Bold,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            if (hasDiscount) ...[
+                              6.horizontalSpace,
                               Flexible(
                                 child: Text(
                                   '${size!.price} ${LocaleKeys.general_egp.tr()}',
@@ -140,7 +145,8 @@ class CollectionProductItem extends StatelessWidget {
                                 ),
                               ),
                             ],
-                          ),
+                          ],
+                        ),
                         2.verticalSpace,
                         Text(
                           "${LocaleKeys.product_details_sillage.tr()}: ${product.sillage} | ${LocaleKeys.product_details_longevity.tr()}: ${product.longevity}",
