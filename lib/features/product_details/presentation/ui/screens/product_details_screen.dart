@@ -13,6 +13,7 @@ import 'package:konoz/features/product_details/presentation/ui/widgets/add_to_ca
 import 'package:konoz/features/product_details/presentation/ui/widgets/product_details_error_view.dart';
 import 'package:konoz/features/product_details/presentation/ui/widgets/product_images_and_sizing_section.dart';
 import 'package:konoz/features/product_details/presentation/ui/widgets/product_information_section.dart';
+import 'package:konoz/features/product_details/presentation/ui/widgets/product_reviews_section.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -25,15 +26,40 @@ class ProductDetailsScreen extends StatefulWidget {
 }
 
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
+  final ScrollController _scrollController = ScrollController();
+  final GlobalKey _reviewsKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   void _load() {
     context.read<ProductDetailsCubit>().getProductDetails(
       productId: widget.productId,
+    );
+  }
+
+  Future<void> _scrollToReviews() async {
+    // الـ sliver اللي تحت ممكن لسه ما اتبناش، فننزل لآخر الصفحة الأول
+    if (_reviewsKey.currentContext == null && _scrollController.hasClients) {
+      _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    final ctx = _reviewsKey.currentContext;
+    if (ctx == null || !ctx.mounted) return;
+    await Scrollable.ensureVisible(
+      ctx,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOutCubic,
+      alignment: 0.05,
     );
   }
 
@@ -49,7 +75,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           final isLoading = state.isLoading || state.isInitial;
 
           // فشل أو product = null بعد التحميل: واجهة خطأ + رجوع + Retry.
-          // (الـ empty() بيتستخدم وقت التحميل بس، مش بيانات وهمية في الفشل)
           if (!isLoading && state.product == null) {
             return ProductDetailsErrorView(onRetry: _load);
           }
@@ -62,6 +87,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             child: Stack(
               children: [
                 CustomScrollView(
+                  controller: _scrollController,
                   slivers: [
                     ProductImagesAndSizingSection(productDetails: product),
                     SliverPadding(
@@ -82,24 +108,31 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         style: AppTextStyles.text18Bold,
                                       ),
                                       6.verticalSpace,
-                                      Row(
-                                        children: [
-                                          CustomRatingWidget(
-                                            initialRating: double.parse(
-                                              product.rate.toString(),
-                                            ),
-                                          ),
-                                          2.horizontalSpace,
-                                          Flexible(
-                                            child: FittedBox(
-                                              fit: BoxFit.scaleDown,
-                                              child: Text(
-                                                "${product.rate} | ${product.reviewCount} ${LocaleKeys.product_details_reviews.tr()}",
-                                                style: AppTextStyles.text12Bold,
+                                      GestureDetector(
+                                        behavior: HitTestBehavior.opaque,
+                                        onTap: isLoading
+                                            ? null
+                                            : _scrollToReviews,
+                                        child: Row(
+                                          children: [
+                                            CustomRatingWidget(
+                                              initialRating: double.parse(
+                                                product.rate.toString(),
                                               ),
                                             ),
-                                          ),
-                                        ],
+                                            2.horizontalSpace,
+                                            Flexible(
+                                              child: FittedBox(
+                                                fit: BoxFit.scaleDown,
+                                                child: Text(
+                                                  "${product.rate} | ${product.reviewCount} ${LocaleKeys.product_details_reviews.tr()}",
+                                                  style:
+                                                      AppTextStyles.text12Bold,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -133,11 +166,21 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       padding: paddingOnly(
                         left: 16,
                         right: 16,
-                        bottom: 170,
+                        bottom: 24,
                         top: 12,
                       ),
                       sliver: SliverToBoxAdapter(
                         child: ProductInformationSection(product: product),
+                      ),
+                    ),
+
+                    SliverPadding(
+                      padding: paddingOnly(left: 16, right: 16, bottom: 200),
+                      sliver: SliverToBoxAdapter(
+                        child: KeyedSubtree(
+                          key: _reviewsKey,
+                          child: ProductReviewsSection(product: product),
+                        ),
                       ),
                     ),
                   ],
@@ -239,7 +282,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         Text(
                           "$currentText ${LocaleKeys.general_egp.tr()}",
                           style: AppTextStyles.text16Bold.copyWith(
-                            color: hasDiscount ? AppColors.white : null,
+                            color: hasDiscount ? colorScheme.secondary : null,
                           ),
                         ),
                       ],

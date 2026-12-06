@@ -90,27 +90,32 @@ class OnboardingSlideView extends StatelessWidget {
                     offset: Offset(0, 28.h * (1 - visibility)),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Text.rich(
-                          TextSpan(
-                            style: titleStyle,
-                            children: _titleSpans(
-                              slide.titleKey.tr(),
-                              titleStyle?.copyWith(
-                                color: kOnboardingHighlight,
-                                fontSize: 24.sp,
+                        Center(
+                          child: Text.rich(
+                            TextSpan(
+                              style: titleStyle,
+                              children: _titleSpans(
+                                slide.titleKey.tr(),
+                                titleStyle?.copyWith(
+                                  color: kOnboardingHighlight,
+                                  fontSize: 24.sp,
+                                ),
                               ),
                             ),
                           ),
                         ),
                         12.verticalSpace,
-                        Text(
-                          slide.subtitleKey.tr(),
-                          style: AppTextStyles.text12Bold.copyWith(
-                            color: AppColors.white,
+                        Center(
+                          child: Text(
+                            slide.subtitleKey.tr(),
+
+                            style: AppTextStyles.text12Bold.copyWith(
+                              color: AppColors.white,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
                         ),
                       ],
                     ),

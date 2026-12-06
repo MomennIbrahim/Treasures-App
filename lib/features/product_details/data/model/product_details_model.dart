@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
@@ -60,7 +59,7 @@ class ProductDetailsModel extends Equatable {
   final String description;
   final List<String> howToUse;
   final FragranceNotesModel notes;
-  final List<dynamic> reviewList;
+  final List<ProductReviewModel> reviewList;
 
   const ProductDetailsModel({
     required this.id,
@@ -151,7 +150,14 @@ class ProductDetailsModel extends Equatable {
       notes: FragranceNotesModel.fromJson(
         _asMap(data['notes']),
       ),
-      reviewList: _asList(data['review_list']),
+      reviewList: _asList(data['review_list'])
+          .whereType<Map>()
+          .map(
+            (item) => ProductReviewModel.fromJson(
+              Map<String, dynamic>.from(item),
+            ),
+          )
+          .toList(),
     );
   }
 
@@ -170,7 +176,7 @@ class ProductDetailsModel extends Equatable {
       'description': description,
       'how_to_use': howToUse,
       'notes': notes.toJson(),
-      'review_list': reviewList,
+      'review_list': reviewList.map((item) => item.toJson()).toList(),
     };
   }
 
@@ -191,6 +197,45 @@ class ProductDetailsModel extends Equatable {
     notes,
     reviewList,
   ];
+}
+
+class ProductReviewModel extends Equatable {
+  final int id;
+  final String name;
+  final int rating;
+  final String review;
+  final DateTime? createdAt;
+
+  const ProductReviewModel({
+    required this.id,
+    required this.name,
+    required this.rating,
+    required this.review,
+    this.createdAt,
+  });
+
+  factory ProductReviewModel.fromJson(Map<String, dynamic> json) {
+    return ProductReviewModel(
+      id: _toInt(json['id']),
+      name: _toStringValue(json['name']),
+      rating: _toInt(json['rating']).clamp(0, 5),
+      review: _toStringValue(json['review']),
+      createdAt: DateTime.tryParse(_toStringValue(json['created_at'])),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'rating': rating,
+      'review': review,
+      'created_at': createdAt?.toIso8601String(),
+    };
+  }
+
+  @override
+  List<Object?> get props => [id, name, rating, review, createdAt];
 }
 
 class ProductSizeModel extends Equatable {

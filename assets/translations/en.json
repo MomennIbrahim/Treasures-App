@@ -28,7 +28,8 @@
         "cart": "Cart",
         "me": "Me",
         "let_koko_choose": "Let KOKO choose your perfume, Koko will ask you to recommend the best for you.",
-        "shop": "Shop"
+        "shop": "Shop",
+        "press_back_again_to_exit": "Press back again to exit"
     },
     "home": {
         "a_better_mood_starts_with_konooz": "A Better Mood Starts With KONOOZ",
@@ -122,11 +123,21 @@
         "how_to_use": "How To Use",
         "details": "Details",
         "reviews": "Reviews",
+        "no_reviews": "No reviews yet",
         "notes": "Notes",
         "base_notes": "Base Notes",
         "heart_notes": "Heart Notes",
         "top_notes": "Top Notes",
         "menu_price": "Menu price: {} EGP"
+    },
+
+    "promotion": {
+        "percentage": "Discount {}%",
+        "bundle": "Package price {} {}",
+        "buy_x_get_y": "Buy {} and get {} free",
+        "included_products": "Included Products",
+        "gifts": "Gifts",
+        "badge": "Promotion"
     },
 
     "cart":{

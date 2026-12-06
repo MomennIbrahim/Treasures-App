@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:konoz/core/helper/app_padding.dart';
+import 'package:konoz/core/helper/require_login.dart';
 import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
@@ -48,12 +49,32 @@ class _PerfumeResultCardState extends State<PerfumeResultCard> {
     final size = product.firstAvailableSize;
     if (size == null || _adding) return;
 
+    // 1. لازم يكون لوجين (لو لأ بيفتح شيت اللوجين)
+    if (!await requireLogin(context)) return;
+    if (!mounted) return;
+
     setState(() => _adding = true);
-    final res = await context.read<CartCubit>().addToCart(
+    var res = await context.read<CartCubit>().addToCart(
       productId: product.id,
       size: size.label,
     );
     if (!mounted) return;
+
+    // 2. الجلسة كانت منتهية: ApiService جرّب الـ refresh وفشل ومسح التوكن،
+    // يعني اليوزر ضيف فعلاً. نفتح شيت اللوجين ونعيد المحاولة مرة واحدة.
+    if (res != null && res.isLeft() && !isLoggedIn) {
+      setState(() => _adding = false);
+      if (!await requireLogin(context)) return;
+      if (!mounted) return;
+
+      setState(() => _adding = true);
+      res = await context.read<CartCubit>().addToCart(
+        productId: product.id,
+        size: size.label,
+      );
+      if (!mounted) return;
+    }
+
     setState(() => _adding = false);
     if (res == null) return; // ignored by the cubit
 

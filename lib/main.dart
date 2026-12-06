@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:konoz/app_update_config.dart';
 import 'package:konoz/core/di/dependency_injection.dart';
 import 'package:konoz/core/helper/bloc_observe.dart';
 import 'package:konoz/core/local_storage/app_cache.dart';
@@ -17,6 +18,7 @@ import 'package:konoz/core/router/app_router.dart';
 import 'package:konoz/features/onboarding/presentation/ui/widgets/onboarding_storage.dart';
 import 'package:konoz/firebase_options.dart';
 import 'package:konoz/treasures_app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
@@ -29,10 +31,18 @@ void main() async {
   // MaterialApp's router is mounted, including localization initialization.
   binding.deferFirstFrame();
   await ScreenUtil.ensureScreenSize();
+  final prefs = await SharedPreferences.getInstance();
+
+  prefs.remove("onboarding_seen"); // TODO: remove this line after testing
+
   AppRouter.onboardingSeen = await OnboardingStorage.isSeen();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);
+
+  // Remote Config (min app version for forced updates).
+  // Safe: never throws, and gives up after a few seconds on a bad network.
+  await AppUpdateConfig.init();
 
   await EasyLocalization.ensureInitialized();
 

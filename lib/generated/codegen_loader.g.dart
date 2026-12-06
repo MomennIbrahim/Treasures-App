@@ -43,7 +43,8 @@ class CodegenLoader extends AssetLoader{
     "cart": "Cart",
     "me": "Me",
     "let_koko_choose": "Let KOKO choose your perfume, Koko will ask you to recommend the best for you.",
-    "shop": "Shop"
+    "shop": "Shop",
+    "press_back_again_to_exit": "Press back again to exit"
   },
   "home": {
     "a_better_mood_starts_with_konooz": "A Better Mood Starts With KONOOZ",
@@ -130,11 +131,20 @@ class CodegenLoader extends AssetLoader{
     "how_to_use": "How To Use",
     "details": "Details",
     "reviews": "Reviews",
+    "no_reviews": "No reviews yet",
     "notes": "Notes",
     "base_notes": "Base Notes",
     "heart_notes": "Heart Notes",
     "top_notes": "Top Notes",
     "menu_price": "Menu price: {} EGP"
+  },
+  "promotion": {
+    "percentage": "Discount {}%",
+    "bundle": "Package price {} {}",
+    "buy_x_get_y": "Buy {} and get {} free",
+    "included_products": "Included Products",
+    "gifts": "Gifts",
+    "badge": "Promotion"
   },
   "cart": {
     "proceed_to_buy": "Proceed to Buy",
@@ -437,7 +447,8 @@ static const Map<String,dynamic> _ar = {
     "cart": "السلة",
     "me": "أنا",
     "let_koko_choose": "دَع كوكو تختار لك عطرك؛ فهي ستطلب منك ما يساعدها على اقتراح الأنسب لك.",
-    "shop": "المتجر"
+    "shop": "المتجر",
+    "press_back_again_to_exit": "اضغط رجوع مرة أخرى للخروج"
   },
   "home": {
     "a_better_mood_starts_with_konooz": "مزاج أفضل يبدأ مع كنوز",
@@ -525,10 +536,19 @@ static const Map<String,dynamic> _ar = {
     "notes": "المكونات",
     "details": "التفاصيل",
     "reviews": "التقييمات",
+    "no_reviews": "لا توجد تقييمات",
     "top_notes": "المكونات العليا",
     "heart_notes": "قلب العطر",
     "base_notes": "المكونات الأساسية",
     "menu_price": "سعر القائمة: {} جنيه"
+  },
+  "promotion": {
+    "percentage": "خصم {}%",
+    "bundle": "سعر الباقة {} {}",
+    "buy_x_get_y": "اشترِ {} واحصل على {} هدية",
+    "included_products": "المنتجات المشمولة",
+    "gifts": "الهدايا",
+    "badge": "عرض ترويجي"
   },
   "cart": {
     "proceed_to_buy": "المتابعة للشراء",

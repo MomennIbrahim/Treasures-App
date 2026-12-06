@@ -9,6 +9,7 @@ import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_button.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
+import 'package:konoz/core/widgets/custom_back_icon.dart';
 import 'package:konoz/core/widgets/show_blurred_confirmation_dialog.dart';
 import 'package:konoz/core/widgets/show_loading_dialog.dart';
 import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
@@ -53,12 +54,18 @@ class CheckoutScreen extends StatelessWidget {
           top: false,
           child: CustomScrollView(
             slivers: [
-              SliverAppBar(
-                pinned: true,
-                backgroundColor: colorScheme.onSecondary,
-                title: Text(
-                  LocaleKeys.checkout_checkout.tr(),
-                  style: AppTextStyles.text18Bold,
+              SliverPadding(
+                padding: paddingHorizontal(16),
+                sliver: SliverAppBar(
+                  pinned: true,
+                  backgroundColor: colorScheme.onSecondary,
+                  leading: CustomBackIcon(),
+                  automaticallyImplyLeading: false,
+
+                  title: Text(
+                    LocaleKeys.checkout_checkout.tr(),
+                    style: AppTextStyles.text18Bold,
+                  ),
                 ),
               ),
               SliverPadding(

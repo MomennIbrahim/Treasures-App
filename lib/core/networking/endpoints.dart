@@ -69,7 +69,7 @@ class EndPoint {
   static const String promotions = '/promotions';
 
   /// GET
-  static String promotionDetails(int promotionId) => '/promotions/$promotionId';
+  static String promotionDetails(String promotionId) => '/promotions/$promotionId';
 
   /// POST - customer_id, lines, gifts
   static String promotionQuote(int promotionId) =>

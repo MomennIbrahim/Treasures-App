@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:go_router/go_router.dart';
+import 'package:konoz/core/constance/app_keys.dart';
 import 'package:konoz/core/helper/require_login.dart';
 import 'package:konoz/core/router/routes.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
@@ -17,9 +18,12 @@ Future<void> addProductToCart({
   required VoidCallback onLoadingStart,
   required VoidCallback onLoadingEnd,
 }) async {
+  // TEMP debug: شيله بعد ما تتأكد. لو طبع null يبقى الضيف الحقيقي،
+  // ولو طبع توكن وانت مش لوجين يبقى الجلسة قديمة (stale).
+  debugPrint('addProductToCart | userToken = ${AppConstance.userToken}');
+
   // 1. Require login
   if (!await requireLogin(context)) return;
-
   if (!context.mounted) return;
 
   // 2. Start loading only after login succeeds
@@ -27,12 +31,26 @@ Future<void> addProductToCart({
 
   try {
     // 3. Add product to cart
-    final res = await context.read<CartCubit>().addToCart(
+    var res = await context.read<CartCubit>().addToCart(
       productId: productId,
       size: size,
     );
-
     if (!context.mounted || res == null) return;
+
+    // 3.b الجلسة كانت منتهية: ApiService جرّب الـ refresh وفشل ومسح التوكن،
+    // يعني اليوزر ضيف فعلاً. نفتح شيت اللوجين ونعيد المحاولة مرة واحدة.
+    if (res.isLeft() && AppConstance.userToken == null) {
+      onLoadingEnd();
+      if (!await requireLogin(context)) return;
+      if (!context.mounted) return;
+
+      onLoadingStart();
+      res = await context.read<CartCubit>().addToCart(
+        productId: productId,
+        size: size,
+      );
+      if (!context.mounted || res == null) return;
+    }
 
     // 4. Handle success and failure
     res.fold(

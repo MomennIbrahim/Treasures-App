@@ -2,7 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:konoz/core/helper/app_padding.dart';
+import 'package:konoz/core/router/routes.dart';
 import 'package:konoz/core/theme/app_shimmer.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_slider.dart';
@@ -24,6 +26,15 @@ class _HomeOffersSectionState extends State<HomeOffersSection> {
   void initState() {
     super.initState();
     context.read<BannersCubit>().getBanners();
+  }
+
+  void _openPromotion(BuildContext context, BannerData banner) {
+    final id = banner.promotionId;
+    if (id == null) return;
+    context.push(
+      "${Routes.home}/${Routes.promotionDetails}",
+      extra: id.toString(),
+    );
   }
 
   @override
@@ -76,7 +87,10 @@ class _HomeOffersSectionState extends State<HomeOffersSection> {
                             title: e.title,
                             subtitle: e.subtitle,
                             buttonLabel: LocaleKeys.home_explore.tr(),
-                            onPressed: () {},
+                            onPressed: () {
+                              if (isLoading) return;
+                              _openPromotion(context, e);
+                            },
                           ),
                         )
                         .toList(),

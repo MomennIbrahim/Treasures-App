@@ -68,7 +68,6 @@ class AppBottomNavBar extends StatelessWidget {
                   type: BottomNavigationBarType.fixed,
                   backgroundColor: Colors.transparent,
                   elevation: 0,
-
                   selectedItemColor: colorScheme.primary,
                   unselectedItemColor: colorScheme.onSurface.withValues(
                     alpha: 0.55,

@@ -24,5 +24,6 @@ class Routes {
   static const String spin = '/spin';
   static const String perfumeMatch = '/perfume-match';
   static const String onboarding = '/onboarding';
+  static const String promotionDetails = 'promotions-products';
 
 }

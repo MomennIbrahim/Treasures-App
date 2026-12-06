@@ -19,7 +19,10 @@ class CustomBackIcon extends StatelessWidget {
             context.go('/home');
           }
         },
-        child: Icon(Icons.arrow_back, color: color ?? colorScheme.onSurface),
+        child: CircleAvatar(
+          backgroundColor: colorScheme.onSurface.withValues(alpha: .1),
+          child: Icon(Icons.arrow_back, color: color ?? colorScheme.onSurface),
+        ),
       ),
     );
   }

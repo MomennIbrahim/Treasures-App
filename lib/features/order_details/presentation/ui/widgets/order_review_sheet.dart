@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_button.dart';
 import 'package:konoz/core/widgets/app_text_form_field.dart';
@@ -23,10 +22,8 @@ Future<void> showOrderReviewSheet(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => Padding(
-      padding: paddingOnly(bottom: MediaQuery.of(context).viewInsets.bottom),
-      child: _OrderReviewSheet(item: item, onSubmit: onSubmit),
-    ),
+    useSafeArea: true,
+    builder: (_) => _OrderReviewSheet(item: item, onSubmit: onSubmit),
   );
 }
 
@@ -97,62 +94,70 @@ class _OrderReviewSheetState extends State<_OrderReviewSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: paddingOnly(left: 16.w, right: 16.w, bottom: 16.h),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              LocaleKeys.order_details_rate_product.tr(),
-              style: AppTextStyles.text16Bold,
-            ),
-            6.verticalSpace,
-            Text(
-              widget.item.name,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.text14Regular.copyWith(
-                color: Theme.of(context).colorScheme.outline,
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
+    return AnimatedPadding(
+      duration: const Duration(milliseconds: 150),
+      curve: Curves.easeOut,
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                LocaleKeys.order_details_rate_product.tr(),
+                style: AppTextStyles.text16Bold,
               ),
-            ),
-            12.verticalSpace,
-            Center(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var star = 1; star <= 5; star++)
-                    IconButton(
-                      onPressed: _sending
-                          ? null
-                          : () => setState(() => _rating = star),
-                      iconSize: 24.sp,
-                      color: Colors.amber,
-                      icon: Icon(
-                        star <= _rating
-                            ? Icons.star_rounded
-                            : Icons.star_border_rounded,
+              6.verticalSpace,
+              Text(
+                widget.item.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.text14Regular.copyWith(
+                  color: Theme.of(context).colorScheme.outline,
+                ),
+              ),
+              12.verticalSpace,
+              Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var star = 1; star <= 5; star++)
+                      IconButton(
+                        onPressed: _sending
+                            ? null
+                            : () => setState(() => _rating = star),
+                        iconSize: 24.sp,
+                        color: Colors.amber,
+                        icon: Icon(
+                          star <= _rating
+                              ? Icons.star_rounded
+                              : Icons.star_border_rounded,
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            8.verticalSpace,
-            AppTextFormField(
-              controller: _controller,
-              enabled: !_sending,
-              maxLines: 4,
-              hint: LocaleKeys.order_details_write_review_optional.tr(),
-            ),
-            8.verticalSpace,
-            AppButton(
-              label: LocaleKeys.order_details_submit_review,
+              8.verticalSpace,
+              AppTextFormField(
+                controller: _controller,
+                enabled: !_sending,
+                maxLines: 4,
+                hint: LocaleKeys.order_details_write_review_optional.tr(),
+              ),
+              8.verticalSpace,
+              AppButton(
+                label: LocaleKeys.order_details_submit_review,
               onPressed: _submit,
-              isLoading: _sending,
-              height: 48,
-            ),
-          ],
+                isLoading: _sending,
+                height: 48,
+              ),
+            ],
+          ),
         ),
       ),
     );

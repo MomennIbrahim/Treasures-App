@@ -54,6 +54,9 @@ import 'package:konoz/features/product_details/presentation/controllers/product_
 import 'package:konoz/features/profile/data/repo/profile_repo.dart';
 import 'package:konoz/features/profile/data/repo/profile_repo_implementation.dart';
 import 'package:konoz/features/profile/presentation/controllers/profile/profile_cubit.dart';
+import 'package:konoz/features/promotion/data/repo/promotion_repo.dart';
+import 'package:konoz/features/promotion/data/repo/promotion_repo_implementation.dart';
+import 'package:konoz/features/promotion/presentation/controller/promotion_details_cubit.dart';
 import 'package:konoz/features/search/data/repo/search_repo.dart';
 import 'package:konoz/features/search/data/repo/search_repo_implmentation.dart';
 import 'package:konoz/features/search/presentation/controllers/search/search_cubit.dart';
@@ -153,6 +156,12 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<PerfumeMatchRepo>(
     () => PerfumeMatchRepoImplementation(getIt()),
   );
+
+  // Promotion Repository
+  getIt.registerLazySingleton<PromotionRepo>(
+    () => PromotionRepoImplementation(getIt()),
+  );
+  
   //ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
 
   /// All Cubits ====>
@@ -164,7 +173,7 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt()));
   getIt.registerFactory<AppleSignInCubit>(() => AppleSignInCubit(getIt()));
   getIt.registerFactory<LayoutCubit>(() => LayoutCubit());
-   // Home Cubits
+  // Home Cubits
   getIt.registerLazySingleton<BannersCubit>(() => BannersCubit(getIt()));
   getIt.registerLazySingleton<BestSellingCubit>(
     () => BestSellingCubit(getIt()),
@@ -224,5 +233,11 @@ Future<void> setupGetIt() async {
   // Faq Cubit
   getIt.registerFactory<FaqCubit>(() => FaqCubit(getIt<FaqRepo>()));
 
+  // Perfume Match Cubit
   getIt.registerFactory<PerfumeMatchCubit>(() => PerfumeMatchCubit(getIt()));
+
+  // Promotion Cubit
+  getIt.registerFactory<PromotionDetailsCubit>(
+    () => PromotionDetailsCubit(getIt()),
+  );
 }

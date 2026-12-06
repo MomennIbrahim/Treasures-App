@@ -1,10 +1,11 @@
-import 'dart:ui';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:konoz/core/extension/locale_extension.dart';
+import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/theme/app_colors.dart';
+import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_button.dart';
 import 'package:konoz/features/onboarding/presentation/ui/widgets/onboarding_page_indicator.dart';
 import 'package:konoz/features/onboarding/presentation/ui/widgets/onboarding_slide.dart';
@@ -26,12 +27,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final PageController _controller = PageController();
   int _index = 0;
+  bool _precached = false;
 
   bool get _isLast => _index == _slides.length - 1;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // Only once: this method also runs on every locale change, and
+    // re-decoding all the slide images then makes the switch janky.
+    if (_precached) return;
+    _precached = true;
     for (final slide in _slides) {
       precacheImage(AssetImage(slide.image), context, onError: (_, _) {});
     }
@@ -56,9 +62,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isArabic = context.locale.languageCode == 'ar';
-
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
@@ -76,7 +79,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
 
-            // Top bar: brand + skip.
+            // Top bar: language switch + skip.
             Positioned(
               top: 0,
               left: 0,
@@ -84,19 +87,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: SafeArea(
                 bottom: false,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 24.w,
-                    vertical: 12.h,
-                  ),
+                  padding: paddingSymmetric(24, 12),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        LocaleKeys.onboarding_brand.tr(),
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: isArabic ? 0 : 6,
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => context.isArabic
+                            ? context.setLocale(const Locale('en'))
+                            : context.setLocale(const Locale('ar')),
+                        child: Row(
+                          children: [
+                            Text(
+                              context.isArabic ? "English" : "العربية",
+                              style: AppTextStyles.text14Bold.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
+                            4.horizontalSpace,
+                            Icon(Icons.language, color: AppColors.white),
+                          ],
                         ),
                       ),
                       AnimatedOpacity(
@@ -124,14 +134,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: SafeArea(
                 top: false,
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 16.h),
+                  padding: paddingOnly(
+                    left: 24,
+                    top: 24,
+                    right: 24,
+                    bottom: 16,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      OnboardingPageIndicator(
-                        controller: _controller,
-                        count: _slides.length,
+                      // The indicator repaints on every scroll frame; isolate
+                      // it so the rest of the screen isn't repainted with it.
+                      RepaintBoundary(
+                        child: OnboardingPageIndicator(
+                          controller: _controller,
+                          count: _slides.length,
+                        ),
                       ),
                       24.verticalSpace,
                       AnimatedSwitcher(
@@ -158,7 +177,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
-/// Frosted "glass" pill used for Skip.
+/// Translucent "glass" pill used for Skip.
+///
+/// No BackdropFilter on purpose: a live blur over a PageView that is
+/// animating is re-computed every frame and is the heaviest thing on this
+/// screen. A translucent fill + hairline border looks almost the same and
+/// costs nothing.
 class _GlassButton extends StatelessWidget {
   const _GlassButton({required this.label, required this.onTap});
 
@@ -167,23 +191,21 @@ class _GlassButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20.r),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Material(
-          color: Colors.white.withValues(alpha: .14),
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+    return Material(
+      color: Colors.black.withValues(alpha: .32),
+      shape: StadiumBorder(
+        side: BorderSide(color: Colors.white.withValues(alpha: .22)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: paddingSymmetric(16, 8),
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ),

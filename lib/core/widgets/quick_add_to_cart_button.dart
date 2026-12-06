@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:konoz/core/helper/require_login.dart';
 import 'package:konoz/core/shared_model.dart/product_item_model.dart';
 import 'package:konoz/core/shared_model/product_item_ext.dart';
 import 'package:konoz/core/theme/app_colors.dart';
@@ -13,6 +14,7 @@ import 'package:konoz/generated/locale_keys.g.dart';
 
 /// زرار إضافة سريعة للسلة، مشترك بين كل كروت المنتجات.
 /// بيختار المقاس (product.cartSize) وبيدير الـ loading والـ toast بنفسه.
+/// لو اليوزر مش لوجين بيفتح شيت اللوجين الأول وبعدين بيكمل الإضافة.
 class QuickAddToCartButton extends StatefulWidget {
   final ProductItemModel product;
   final bool isLoading; // حالة الـ skeleton بتاعة الكارت
@@ -36,14 +38,34 @@ class _QuickAddToCartButtonState extends State<QuickAddToCartButton> {
     final size = widget.product.cartSize;
     if (size == null || _adding) return;
 
+    // 1. لازم يكون لوجين (لو لأ بيفتح شيت اللوجين)
+    if (!await requireLogin(context)) return;
+    if (!mounted) return;
+
     setState(() => _adding = true);
 
-    final result = await context.read<CartCubit>().addToCart(
+    var result = await context.read<CartCubit>().addToCart(
       productId: widget.product.id,
       size: size.label,
     );
 
     if (!mounted) return;
+
+    // 2. الجلسة كانت منتهية: ApiService جرّب الـ refresh وفشل ومسح التوكن،
+    // يعني اليوزر ضيف فعلاً. نفتح شيت اللوجين ونعيد المحاولة مرة واحدة.
+    if (result != null && result.isLeft() && !isLoggedIn) {
+      setState(() => _adding = false);
+      if (!await requireLogin(context)) return;
+      if (!mounted) return;
+
+      setState(() => _adding = true);
+      result = await context.read<CartCubit>().addToCart(
+        productId: widget.product.id,
+        size: size.label,
+      );
+      if (!mounted) return;
+    }
+
     setState(() => _adding = false);
 
     // null = الضغطة اتجاهلت لأن فيه إضافة شغالة
