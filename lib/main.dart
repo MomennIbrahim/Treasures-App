@@ -18,7 +18,6 @@ import 'package:konoz/core/router/app_router.dart';
 import 'package:konoz/features/onboarding/presentation/ui/widgets/onboarding_storage.dart';
 import 'package:konoz/firebase_options.dart';
 import 'package:konoz/treasures_app.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
@@ -31,9 +30,6 @@ void main() async {
   // MaterialApp's router is mounted, including localization initialization.
   binding.deferFirstFrame();
   await ScreenUtil.ensureScreenSize();
-  final prefs = await SharedPreferences.getInstance();
-
-  prefs.remove("onboarding_seen"); // TODO: remove this line after testing
 
   AppRouter.onboardingSeen = await OnboardingStorage.isSeen();
 
