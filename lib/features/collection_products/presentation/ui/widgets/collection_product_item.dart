@@ -45,6 +45,7 @@ class CollectionProductItem extends StatelessWidget {
     final bool isLastFew =
         size?.status == "available" || size?.status == "out_of_stock";
     final colorScheme = Theme.of(context).colorScheme;
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
     // المسار الحالي (/collections أو /collection-products)، عشان تفاصيل المنتج
     // تتفتح كـ child للصفحة اللي إحنا فيها، سواء التاب الرئيسي أو كولكشن معيّن.
     final basePath = GoRouterState.of(context).uri.path;
@@ -60,15 +61,17 @@ class CollectionProductItem extends StatelessWidget {
         padding: paddingAll(12),
         decoration: BoxDecoration(
           borderRadius: AppRadius.br8,
-          color: colorScheme.surfaceBright.withValues(alpha: 0.1),
-          boxShadow: [
-            BoxShadow(
-              blurRadius: 1,
-              spreadRadius: 1,
-              color: AppColors.neutral500.withValues(alpha: .02),
-              offset: const Offset(0, 2),
-            ),
-          ],
+          color: colorScheme.surfaceBright.withValues(alpha: 0.05),
+          boxShadow: isDarkTheme
+              ? const []
+              : [
+                  BoxShadow(
+                    blurRadius: 1,
+                    spreadRadius: 1,
+                    color: AppColors.neutral500.withValues(alpha: .06),
+                    offset: const Offset(0, 3),
+                  ),
+                ],
           border: Border.all(color: AppColors.neutral500.withAlpha(40)),
         ),
         child: Stack(
