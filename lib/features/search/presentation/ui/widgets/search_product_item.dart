@@ -162,7 +162,7 @@ class SearchProductItem extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                            ],
+                            ], 
                           ),
                           if (product.sizes.isNotEmpty) ...[
                             6.verticalSpace,

@@ -193,7 +193,7 @@ class BestSellingItem extends StatelessWidget {
                           2.verticalSpace,
                           Text(
                             product.name,
-                            style: AppTextStyles.text12Bold.copyWith(
+                            style: AppTextStyles.text14Bold.copyWith(
                               color: AppColors.white,
                             ),
                             maxLines: 1,

@@ -51,8 +51,8 @@ class CurrentlyTrendingListviewHorizontal extends StatelessWidget {
 
         // نسبة ارتفاع الكارت لعرضه على التصميم الأصلي (230/150 موبايل، 280/100 تابلت)
         final heightToWidth = constrains.responsive(
-          mobile: 230 / 150,
-          tablet: 280 / 100,
+          mobile: 280 / 150,
+          tablet: 330 / 100,
         );
 
         // الارتفاع بيتبني على العرض مش على .h، فبيتناسب مع أي طول شاشة

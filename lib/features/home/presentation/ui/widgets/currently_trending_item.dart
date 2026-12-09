@@ -54,14 +54,14 @@ class CurrentlyTrendingItem extends StatelessWidget {
               children: [
                 AppImage.cachedNetwork(
                   product.image ?? "",
-                  height: constraints.responsive(mobile: 145, tablet: 250),
+                  height: constraints.responsive(mobile: 200, tablet: 300),
                   width: double.infinity,
+                  fit: BoxFit.cover,
                   borderRadius: AppRadius.only(
-                    topLeft: const Radius.circular(12),
-                    bottomRight: const Radius.circular(12),
+                    topLeft: AppRadius.radius12,
+                    bottomRight: AppRadius.radius12,
                   ),
                 ),
-
                 if (hasDiscount)
                   Positioned(
                     top: 6,
@@ -82,14 +82,14 @@ class CurrentlyTrendingItem extends StatelessWidget {
                   ),
               ],
             ),
-            6.verticalSpace,
+            8.verticalSpace,
             Padding(
               padding: paddingHorizontal(8),
               child: Text(
                 product.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.text12Bold,
+                style: AppTextStyles.text14Bold,
               ),
             ),
             Padding(

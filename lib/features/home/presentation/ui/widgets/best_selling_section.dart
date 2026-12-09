@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,7 +40,6 @@ class _BestSellingSectionState extends State<BestSellingSection> {
                   LocaleKeys.errors_errors_unexpected.tr(),
               type: AppToastType.error,
             );
-            log(state.failure?.getAllError() ?? "");
           }
         },
         builder: (context, state) {
