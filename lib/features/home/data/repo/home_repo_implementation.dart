@@ -69,6 +69,28 @@ class HomeRepoImplementation extends HomeRepo {
   }
 
   @override
+  Future<Either<AppFailure, Paginated<ProductItemModel>>> getNewArrivals({
+    int page = 1,
+  }) async {
+    try {
+      final res = await _apiService.getData(
+        endPoint: EndPoint.newArrivals,
+        query: _pageQuery(page),
+      );
+
+      return Right(
+        Paginated.fromBody(
+          res.data,
+          ProductItemModel.fromApi,
+          itemsKey: 'products',
+        ),
+      );
+    } catch (e) {
+      return Left(toFailure(e));
+    }
+  }
+
+  @override
   Future<Either<AppFailure, Paginated<ProductItemModel>>> getCurrentlyTrending({
     int page = 1,
   }) async {

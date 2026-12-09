@@ -60,14 +60,13 @@ class CollectionProductItem extends StatelessWidget {
         padding: paddingAll(12),
         decoration: BoxDecoration(
           borderRadius: AppRadius.br8,
-          color: colorScheme.surfaceBright.withValues(),
+          color: colorScheme.surfaceBright.withValues(alpha: 0.1),
           boxShadow: [
             BoxShadow(
               blurRadius: 1,
               spreadRadius: 1,
-              blurStyle: BlurStyle.normal,
-              color: AppColors.neutral500.withValues(alpha: .07),
-              offset: const Offset(0, 3),
+              color: AppColors.neutral500.withValues(alpha: .02),
+              offset: const Offset(0, 2),
             ),
           ],
           border: Border.all(color: AppColors.neutral500.withAlpha(40)),

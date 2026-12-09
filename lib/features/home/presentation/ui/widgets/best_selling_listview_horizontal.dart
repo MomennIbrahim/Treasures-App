@@ -9,6 +9,7 @@ import 'package:konoz/features/home/presentation/ui/widgets/best_selling_item.da
 class BestSellingListviewHorizontal extends StatelessWidget {
   final List<ProductItemModel> products;
   final bool isLoading;
+  final String? badgeLabel;
 
   /// بيتنادى لما اليوزر يقرّب من آخر الليست
   final VoidCallback onLoadMore;
@@ -21,6 +22,7 @@ class BestSellingListviewHorizontal extends StatelessWidget {
     required this.products,
     required this.isLoading,
     required this.onLoadMore,
+    this.badgeLabel,
     this.footer,
   });
 
@@ -51,6 +53,7 @@ class BestSellingListviewHorizontal extends StatelessWidget {
                   constraints: constrains,
                   product: displayProducts[index],
                   isLoading: isLoading,
+                  badgeLabel: badgeLabel,
                 );
               },
             ),

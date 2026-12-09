@@ -74,7 +74,7 @@ class _BestSellingSectionState extends State<BestSellingSection> {
                     children: [
                       Text(
                         LocaleKeys.home_best_selling.tr(),
-                        style: AppTextStyles.text14Bold,
+                        style: AppTextStyles.text16Bold,
                       ),
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
@@ -102,10 +102,7 @@ class _BestSellingSectionState extends State<BestSellingSection> {
                                       ),
                             ),
                         child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 8.h,
-                          ),
+                          padding: paddingAll(8),
                           child: Text(
                             LocaleKeys.home_view_all.tr(),
                             style: AppTextStyles.text12Bold.copyWith(

@@ -77,7 +77,7 @@ class _CurrenttlyTrendingSectionState extends State<CurrenttlyTrendingSection> {
                     children: [
                       Text(
                         LocaleKeys.home_currently_trending.tr(),
-                        style: AppTextStyles.text14Bold,
+                        style: AppTextStyles.text16Bold,
                       ),
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,

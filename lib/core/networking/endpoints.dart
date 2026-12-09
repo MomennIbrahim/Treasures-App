@@ -58,6 +58,9 @@ class EndPoint {
   static const String topSellers = '/top-sellers';
 
   /// GET
+  static const String newArrivals = '/new-arrivals';
+
+  /// GET
   static const String welcomeSentences = '/welcome-sentences';
 
   // ───────────────── البانرات والعروض والترويجات ─────────────────

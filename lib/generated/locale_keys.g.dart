@@ -36,6 +36,7 @@ abstract class  LocaleKeys {
   static const home_exclusive_offers = 'home.exclusive_offers';
   static const home_currently_trending = 'home.currently_trending';
   static const home_best_selling = 'home.best_selling';
+  static const home_new_arrival = 'home.new_arrival';
   static const home_packages = 'home.packages';
   static const home_products_included = 'home.products_included';
   static const home_explore = 'home.explore';

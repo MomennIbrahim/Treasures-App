@@ -33,6 +33,7 @@ import 'package:konoz/features/home/data/repo/home_repo_implementation.dart';
 import 'package:konoz/features/home/presentation/controllers/banners_cubit/banners_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/best_selling/best_selling_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/currently_trending/currently_trending_cubit.dart';
+import 'package:konoz/features/home/presentation/controllers/new_arrival/new_arrival_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/packages_cubit.dart';
 import 'package:konoz/features/layout/presentation/controller/layout_cubit.dart';
 import 'package:konoz/features/order_details/data/repo/order_details_repo.dart';
@@ -161,7 +162,7 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<PromotionRepo>(
     () => PromotionRepoImplementation(getIt()),
   );
-  
+
   //ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
 
   /// All Cubits ====>
@@ -181,6 +182,7 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<CurrentlyTrendingCubit>(
     () => CurrentlyTrendingCubit(getIt()),
   );
+  getIt.registerLazySingleton<NewArrivalCubit>(() => NewArrivalCubit(getIt()));
   getIt.registerLazySingleton<PackagesCubit>(() => PackagesCubit(getIt()));
 
   // Collections Cubits

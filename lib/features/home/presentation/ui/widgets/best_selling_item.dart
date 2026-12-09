@@ -18,12 +18,14 @@ class BestSellingItem extends StatelessWidget {
   final ProductItemModel product;
   final bool isLoading;
   final BoxConstraints constraints;
+  final String? badgeLabel;
 
   const BestSellingItem({
     super.key,
     required this.product,
     required this.isLoading,
     required this.constraints,
+    this.badgeLabel,
   });
 
   @override
@@ -122,7 +124,7 @@ class BestSellingItem extends StatelessWidget {
                             2.horizontalSpace,
                             Flexible(
                               child: Text(
-                                LocaleKeys.home_best_selling.tr(),
+                                badgeLabel ?? LocaleKeys.home_best_selling.tr(),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTextStyles.text10Bold.copyWith(

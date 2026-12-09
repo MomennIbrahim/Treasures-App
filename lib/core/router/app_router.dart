@@ -15,6 +15,7 @@ import 'package:konoz/features/faq/presentation/ui/faq_screen.dart';
 import 'package:konoz/features/home/presentation/controllers/banners_cubit/banners_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/best_selling/best_selling_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/currently_trending/currently_trending_cubit.dart';
+import 'package:konoz/features/home/presentation/controllers/new_arrival/new_arrival_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/packages_cubit.dart';
 import 'package:konoz/features/home/presentation/ui/screens/home_screen.dart';
 import 'package:konoz/features/layout/presentation/ui/screens/layout_screen.dart';
@@ -157,6 +158,7 @@ class AppRouter {
                       value: getIt.get<CurrentlyTrendingCubit>(),
                     ),
                     BlocProvider.value(value: getIt.get<PackagesCubit>()),
+                    BlocProvider.value(value: getIt.get<NewArrivalCubit>()),
                   ],
                   child: HomeScreen(),
                 ),

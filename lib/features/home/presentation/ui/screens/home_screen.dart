@@ -5,9 +5,11 @@ import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart
 import 'package:konoz/features/home/presentation/controllers/banners_cubit/banners_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/best_selling/best_selling_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/currently_trending/currently_trending_cubit.dart';
+import 'package:konoz/features/home/presentation/controllers/new_arrival/new_arrival_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/packages_cubit.dart';
 import 'package:konoz/features/home/presentation/ui/widgets/best_selling_section.dart';
 import 'package:konoz/features/home/presentation/ui/widgets/currenttly_trending_section.dart';
+import 'package:konoz/features/home/presentation/ui/widgets/new_arrival_section.dart';
 import 'package:konoz/features/home/presentation/ui/widgets/home_header.dart';
 import 'package:konoz/features/home/presentation/ui/widgets/home_offers_section.dart';
 import 'package:konoz/features/home/presentation/ui/widgets/packages_section.dart';
@@ -39,6 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
     context.read<BannersCubit>().getBanners();
     context.read<BestSellingCubit>().getBestSelling();
     context.read<CurrentlyTrendingCubit>().getCurrentlyTrending();
+    context.read<NewArrivalCubit>().getNewArrivals();
     context.read<PackagesCubit>().getPackages();
     setState(() => _refreshTick++);
     await Future<void>.delayed(const Duration(milliseconds: 700));
@@ -62,6 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
             HomeOffersSection(key: ValueKey('offers-$tag')),
             CurrenttlyTrendingSection(key: ValueKey('trending-$tag')),
             BestSellingSection(key: ValueKey('best-$tag')),
+            NewArrivalSection(key: ValueKey('new-arrival-$tag')),
             PackagesSection(key: ValueKey('packages-$tag')),
             const SliverToBoxAdapter(
               child: SafeArea(top: false, child: SizedBox.shrink()),

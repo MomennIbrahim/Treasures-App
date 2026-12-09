@@ -14,6 +14,11 @@ abstract class HomeRepo {
     int page = 1,
   });
 
+  // Get New Arrivals List (صفحات)
+  Future<Either<AppFailure, Paginated<ProductItemModel>>> getNewArrivals({
+    int page = 1,
+  });
+
   // Get Currently Trending List (صفحات)
   Future<Either<AppFailure, Paginated<ProductItemModel>>> getCurrentlyTrending({
     int page = 1,
