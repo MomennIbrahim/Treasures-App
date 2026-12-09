@@ -18,12 +18,14 @@ class CurrentlyTrendingItem extends StatelessWidget {
   final ProductItemModel product;
   final bool isLoading;
   final BoxConstraints constraints;
+  final double? imageHeight;
 
   const CurrentlyTrendingItem({
     super.key,
     required this.product,
     required this.isLoading,
     required this.constraints,
+    this.imageHeight,
   });
 
   @override
@@ -54,7 +56,9 @@ class CurrentlyTrendingItem extends StatelessWidget {
               children: [
                 AppImage.cachedNetwork(
                   product.image ?? "",
-                  height: constraints.responsive(mobile: 200, tablet: 300),
+                  height:
+                      imageHeight ??
+                      constraints.responsive(mobile: 175.h, tablet: 300.h),
                   width: double.infinity,
                   fit: BoxFit.cover,
                   borderRadius: AppRadius.only(

@@ -53,7 +53,8 @@ class CodegenLoader extends AssetLoader{
     "best_selling": "Best Selling",
     "packages": "Packages",
     "products_included": "Products Included",
-    "explore": "Explore"
+    "explore": "Explore",
+    "view_all": "View All"
   },
   "collections": {
     "featured_collections": "FEATURED COLLECTIONS",
@@ -457,7 +458,8 @@ static const Map<String,dynamic> _ar = {
     "best_selling": "الأكثر مبيعًا",
     "packages": "الباقات",
     "products_included": "المنتجات المضافة",
-    "explore": "اكتشف"
+    "explore": "اكتشف",
+    "view_all": "عرض الكل"
   },
   "collections": {
     "featured_collections": "مجموعات مميزة",

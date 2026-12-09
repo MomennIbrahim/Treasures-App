@@ -5,10 +5,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/pagination/load_more_footer.dart';
 import 'package:konoz/core/shared_model.dart/product_item_model.dart';
+import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_shimmer.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
 import 'package:konoz/features/home/presentation/controllers/best_selling/best_selling_cubit.dart';
+import 'package:konoz/features/home/presentation/ui/widgets/all_home_products_sheet.dart';
+import 'package:konoz/features/home/presentation/ui/widgets/best_selling_item.dart';
 import 'package:konoz/features/home/presentation/ui/widgets/best_selling_listview_horizontal.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -66,9 +69,52 @@ class _BestSellingSectionState extends State<BestSellingSection> {
               children: [
                 Padding(
                   padding: paddingOnly(left: 16, right: 16, top: 16, bottom: 4),
-                  child: Text(
-                    LocaleKeys.home_best_selling.tr(),
-                    style: AppTextStyles.text14Bold,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        LocaleKeys.home_best_selling.tr(),
+                        style: AppTextStyles.text14Bold,
+                      ),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () =>
+                            showAllHomeProductsSheet<
+                              BestSellingCubit,
+                              BestSellingState
+                            >(
+                              context: context,
+                              cubit: cubit,
+                              title: LocaleKeys.home_best_selling.tr(),
+                              productsOf: (state) => state.products,
+                              listOf: (state) => state.list,
+                              isLoadingOf: (state) =>
+                                  state.isLoading || state.isInitial,
+                              onLoadMore: cubit.loadMore,
+                              onLoadMoreRetry: cubit.loadMore,
+                              gridChildAspectRatio: 0.75,
+                              itemBuilder:
+                                  (context, product, isLoading, constraints) =>
+                                      BestSellingItem(
+                                        product: product,
+                                        isLoading: isLoading,
+                                        constraints: constraints,
+                                      ),
+                            ),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8.w,
+                            vertical: 8.h,
+                          ),
+                          child: Text(
+                            LocaleKeys.home_view_all.tr(),
+                            style: AppTextStyles.text12Bold.copyWith(
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 10.verticalSpace,

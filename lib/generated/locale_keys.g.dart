@@ -39,6 +39,7 @@ abstract class  LocaleKeys {
   static const home_packages = 'home.packages';
   static const home_products_included = 'home.products_included';
   static const home_explore = 'home.explore';
+  static const home_view_all = 'home.view_all';
   static const home = 'home';
   static const collections_featured_collections = 'collections.featured_collections';
   static const collections_featured_collections_description = 'collections.featured_collections_description';

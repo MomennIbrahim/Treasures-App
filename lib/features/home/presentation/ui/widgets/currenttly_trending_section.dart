@@ -7,10 +7,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/pagination/load_more_footer.dart';
 import 'package:konoz/core/shared_model.dart/product_item_model.dart';
+import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_shimmer.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
 import 'package:konoz/features/home/presentation/controllers/currently_trending/currently_trending_cubit.dart';
+import 'package:konoz/features/home/presentation/ui/widgets/all_home_products_sheet.dart';
+import 'package:konoz/features/home/presentation/ui/widgets/currently_trending_item.dart';
 import 'package:konoz/features/home/presentation/ui/widgets/currently_trending_listview_horizontal.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -69,9 +72,50 @@ class _CurrenttlyTrendingSectionState extends State<CurrenttlyTrendingSection> {
               children: [
                 Padding(
                   padding: paddingOnly(left: 16, right: 16, top: 16, bottom: 4),
-                  child: Text(
-                    LocaleKeys.home_currently_trending.tr(),
-                    style: AppTextStyles.text14Bold,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        LocaleKeys.home_currently_trending.tr(),
+                        style: AppTextStyles.text14Bold,
+                      ),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () =>
+                            showAllHomeProductsSheet<
+                              CurrentlyTrendingCubit,
+                              CurrentlyTrendingState
+                            >(
+                              context: context,
+                              cubit: cubit,
+                              title: LocaleKeys.home_currently_trending.tr(),
+                              productsOf: (state) => state.products,
+                              listOf: (state) => state.list,
+                              isLoadingOf: (state) =>
+                                  state.isLoading || state.isInitial,
+                              onLoadMore: cubit.loadMore,
+                              onLoadMoreRetry: cubit.loadMore,
+                              gridChildAspectRatio: 0.60,
+                              itemBuilder:
+                                  (context, product, isLoading, constraints) =>
+                                      CurrentlyTrendingItem(
+                                        product: product,
+                                        isLoading: isLoading,
+                                        constraints: constraints,
+                                        imageHeight: 160.h,
+                                      ),
+                            ),
+                        child: Padding(
+                          padding: paddingAll(8),
+                          child: Text(
+                            LocaleKeys.home_view_all.tr(),
+                            style: AppTextStyles.text12Bold.copyWith(
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 10.verticalSpace,
