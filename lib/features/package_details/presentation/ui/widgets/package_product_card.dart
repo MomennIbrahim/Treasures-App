@@ -25,24 +25,32 @@ class PackageProductCard extends StatelessWidget {
             ),
       child: SizedBox(
         width: 110.w,
+        height: 150.h,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppImage.cachedNetwork(
-              product.image,
-              height: 110,
-              width: 110.w,
-              borderRadius: AppRadius.br12,
+            Expanded(
+              child: AppImage.cachedNetwork(
+                product.image,
+                width: double.infinity,
+                fit: BoxFit.contain,
+                borderRadius: AppRadius.br12,
+              ),
             ),
-            6.verticalSpace,
+            4.verticalSpace,
             Text(
               product.name,
-              maxLines: 2,
+              maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTextStyles.text12Bold,
             ),
             2.verticalSpace,
-            Text(product.label, style: AppTextStyles.text10Regular),
+            Text(
+              product.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.text10Regular,
+            ),
           ],
         ),
       ),

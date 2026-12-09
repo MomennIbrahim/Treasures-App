@@ -28,6 +28,8 @@ class PackageItem extends StatelessWidget {
     const radius = Radius.circular(12);
 
     final productsCount = package.items.length;
+    final visibleItems = package.items.take(2).toList();
+    final moreCount = productsCount - visibleItems.length;
 
     return GestureDetector(
       onTap: () => context.push(
@@ -91,30 +93,48 @@ class PackageItem extends StatelessWidget {
                     ),
                     6.verticalSpace,
 
-                    // الأصناف جنب بعض، ولما السطر يتملي بتنزل سطر جديد،
-                    // فطول الكارد مبيكبرش لو الباكدج فيها أصناف كتير
-                    Wrap(
-                      spacing: 6.w,
-                      runSpacing: 4.h,
-                      children: package.items
-                          .map(
-                            (item) => Container(
-                              padding: paddingSymmetric(6, 2),
-                              decoration: BoxDecoration(
-                                color: colorScheme.onSurface.withValues(
-                                  alpha: 0.06,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (
+                          var index = 0;
+                          index < visibleItems.length;
+                          index++
+                        ) ...[
+                          if (index > 0) 4.verticalSpace,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _PackageProductChip(
+                                  item: visibleItems[index],
+                                  color: colorScheme.onSurface,
                                 ),
-                                borderRadius: AppRadius.br8,
                               ),
-                              child: Text(
-                                '${item.quantity}× ${item.name}',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.text10Bold,
-                              ),
-                            ),
-                          )
-                          .toList(),
+                              if (index == visibleItems.length - 1 &&
+                                  moreCount > 0) ...[
+                                6.horizontalSpace,
+                                Container(
+                                  padding: paddingSymmetric(6, 2),
+                                  decoration: BoxDecoration(
+                                    color: colorScheme.onSurface.withValues(
+                                      alpha: 0.06,
+                                    ),
+                                    borderRadius: AppRadius.br8,
+                                  ),
+                                  child: Text(
+                                    LocaleKeys.orders_more_items.tr(
+                                      args: ['$moreCount'],
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTextStyles.text10Bold,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ],
+                      ],
                     ),
                   ],
                 ),
@@ -122,6 +142,30 @@ class PackageItem extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _PackageProductChip extends StatelessWidget {
+  const _PackageProductChip({required this.item, required this.color});
+
+  final PackageProductModel item;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: paddingSymmetric(6, 2),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.06),
+        borderRadius: AppRadius.br8,
+      ),
+      child: Text(
+        '${item.quantity}× ${item.name}',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTextStyles.text10Bold,
       ),
     );
   }
