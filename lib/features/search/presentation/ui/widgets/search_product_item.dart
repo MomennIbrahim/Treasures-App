@@ -14,7 +14,7 @@ import 'package:konoz/core/widgets/custom_rating_widget.dart';
 import 'package:konoz/core/widgets/quick_add_to_cart_button.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 
-class SearchProductItem extends StatelessWidget {
+class SearchProductItem extends StatefulWidget {
   final ProductItemModel product;
   final bool isLoading;
 
@@ -24,15 +24,54 @@ class SearchProductItem extends StatelessWidget {
     required this.isLoading,
   });
 
-  /// أقصى عدد مقاسات بيتعرضوا في الكارد، والباقي بيتلخص في "+N".
-  static const int _maxVisibleSizes = 3;
+  @override
+  State<SearchProductItem> createState() => _SearchProductItemState();
+}
 
-  bool get _inStock => product.sizes.any((size) => size.isSellable);
+class _SearchProductItemState extends State<SearchProductItem> {
+  ProductSizeModel? _selectedSize;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedSize = _initialSize(widget.product);
+  }
+
+  @override
+  void didUpdateWidget(covariant SearchProductItem oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.product.id != widget.product.id) {
+      _selectedSize = _initialSize(widget.product);
+    } else {
+      _selectedSize =
+          _sizeByLabel(widget.product, _selectedSize?.label) ??
+          _initialSize(widget.product);
+    }
+  }
+
+  ProductSizeModel? _initialSize(ProductItemModel product) {
+    for (final size in product.sizes) {
+      if (size.label.trim().toLowerCase() == '30 ml') return size;
+    }
+    return product.displaySize;
+  }
+
+  ProductSizeModel? _sizeByLabel(ProductItemModel product, String? label) {
+    if (label == null) return null;
+    for (final size in product.sizes) {
+      if (size.label == label) return size;
+    }
+    return null;
+  }
+
+  bool get _inStock => widget.product.sizes.any((size) => size.isSellable);
 
   @override
   Widget build(BuildContext context) {
+    final product = widget.product;
+    final isLoading = widget.isLoading;
     final colorScheme = Theme.of(context).colorScheme;
-    final size = product.displaySize;
+    final size = _selectedSize;
     final hasDiscount = size?.hasDiscount ?? false;
 
     // فيه خصم: السعر بعد الخصم + السعر الأصلي متشطب. مفيش خصم: السعر العادي بس.
@@ -146,7 +185,7 @@ class SearchProductItem extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.text14Bold,
                           ),
-                          4.verticalSpace,
+                          6.verticalSpace,
                           Row(
                             children: [
                               CustomRatingWidget(
@@ -162,19 +201,56 @@ class SearchProductItem extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                            ], 
+                            ],
                           ),
-                          if (product.sizes.isNotEmpty) ...[
+                          if (product.description.trim().isNotEmpty) ...[
                             6.verticalSpace,
+                            Text(
+                              product.description.trim(),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.text10Regular,
+                            ),
+                          ],
+                          if (product.longevity.trim().isNotEmpty ||
+                              product.sillage.trim().isNotEmpty) ...[
+                            6.verticalSpace,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (product.longevity.trim().isNotEmpty)
+                                  Text(
+                                    '${LocaleKeys.product_details_longevity.tr()}: ${product.longevity}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTextStyles.text10Regular,
+                                  ),
+                                if (product.longevity.trim().isNotEmpty &&
+                                    product.sillage.trim().isNotEmpty)
+                                  4.verticalSpace,
+                                if (product.sillage.trim().isNotEmpty)
+                                  Text(
+                                    '${LocaleKeys.product_details_sillage.tr()}: ${product.sillage}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTextStyles.text10Regular,
+                                  ),
+                              ],
+                            ),
+                          ],
+                          if (product.sizes.isNotEmpty) ...[
+                            10.verticalSpace,
                             _SizeChips(
-                              labels: product.sizes
-                                  .map((s) => s.label.toString())
-                                  .toList(),
-                              maxVisible: _maxVisibleSizes,
+                              sizes: product.sizes,
+                              selectedSize: size,
+                              enabled: !isLoading,
+                              onSelected: (selectedSize) {
+                                setState(() => _selectedSize = selectedSize);
+                              },
                             ),
                           ],
                           if (showLowStock) ...[
-                            4.verticalSpace,
+                            6.verticalSpace,
                             Text(
                               LocaleKeys.general_only_few_left.tr(),
                               style: AppTextStyles.text10Bold.copyWith(
@@ -185,7 +261,7 @@ class SearchProductItem extends StatelessWidget {
                         ],
                       ),
 
-                      6.verticalSpace,
+                      10.verticalSpace,
 
                       // ── السعر + زرار الكارت
                       Row(
@@ -201,7 +277,7 @@ class SearchProductItem extends StatelessWidget {
                                     '${size!.price} ${LocaleKeys.general_egp.tr()}',
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: AppTextStyles.text10Regular.copyWith(
+                                    style: AppTextStyles.text12Regular.copyWith(
                                       decoration: TextDecoration.lineThrough,
                                       decorationColor: colorScheme.onSurface
                                           .withValues(alpha: .6),
@@ -215,19 +291,19 @@ class SearchProductItem extends StatelessWidget {
                                   '$price ${LocaleKeys.general_egp.tr()}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: AppTextStyles.text12Bold.copyWith(
-                                    fontSize: 14.sp,
+                                  style: AppTextStyles.text16Bold.copyWith(
                                     color: AppColors.primary,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          if (_inStock) ...[
+                          if (_inStock && (size?.isSellable ?? true)) ...[
                             6.horizontalSpace,
                             QuickAddToCartButton(
                               product: product,
                               isLoading: isLoading,
+                              selectedSize: size,
                             ),
                           ],
                         ],
@@ -244,35 +320,50 @@ class SearchProductItem extends StatelessWidget {
   }
 }
 
-/// شيبس صغيرة للمقاسات (أول [maxVisible] بس + "+N" للباقي).
 class _SizeChips extends StatelessWidget {
-  final List<String> labels;
-  final int maxVisible;
+  final List<ProductSizeModel> sizes;
+  final ProductSizeModel? selectedSize;
+  final bool enabled;
+  final ValueChanged<ProductSizeModel> onSelected;
 
-  const _SizeChips({required this.labels, required this.maxVisible});
+  const _SizeChips({
+    required this.sizes,
+    required this.selectedSize,
+    required this.enabled,
+    required this.onSelected,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final visible = labels.take(maxVisible).toList();
-    final extra = labels.length - visible.length;
-
-    Widget chip(String text) => Container(
-      padding: paddingSymmetric(6, 2),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Colors.amber.withValues(alpha: .7)),
-      ),
-      child: Text(
-        text,
-        maxLines: 1,
-        style: AppTextStyles.text10Bold.copyWith(color: Colors.amber),
-      ),
-    );
-
     return Wrap(
       spacing: 4,
       runSpacing: 4,
-      children: [...visible.map(chip), if (extra > 0) chip('+$extra')],
+      children: sizes.map((size) {
+        final isSelected = size.label == selectedSize?.label;
+
+        return GestureDetector(
+          onTap: enabled ? () => onSelected(size) : null,
+          child: Container(
+            padding: paddingSymmetric(6, 2),
+            decoration: BoxDecoration(
+              color: isSelected ? AppColors.primary : Colors.transparent,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(
+                color: isSelected
+                    ? AppColors.primary
+                    : Colors.amber.withValues(alpha: .7),
+              ),
+            ),
+            child: Text(
+              size.label,
+              maxLines: 1,
+              style: AppTextStyles.text10Bold.copyWith(
+                color: isSelected ? AppColors.white : Colors.amber,
+              ),
+            ),
+          ),
+        );
+      }).toList(),
     );
   }
 }

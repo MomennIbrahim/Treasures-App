@@ -13,18 +13,20 @@ import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart
 import 'package:konoz/generated/locale_keys.g.dart';
 
 /// زرار إضافة سريعة للسلة، مشترك بين كل كروت المنتجات.
-/// بيختار المقاس (product.cartSize) وبيدير الـ loading والـ toast بنفسه.
+/// بيضيف المقاس المختار أو المقاس الافتراضي المتاح، وبيدير الـ loading والـ toast.
 /// لو اليوزر مش لوجين بيفتح شيت اللوجين الأول وبعدين بيكمل الإضافة.
 class QuickAddToCartButton extends StatefulWidget {
   final ProductItemModel product;
   final bool isLoading; // حالة الـ skeleton بتاعة الكارت
   final double? size;
+  final ProductSizeModel? selectedSize;
 
   const QuickAddToCartButton({
     super.key,
     required this.product,
     this.isLoading = false,
     this.size,
+    this.selectedSize,
   });
 
   @override
@@ -35,8 +37,8 @@ class _QuickAddToCartButtonState extends State<QuickAddToCartButton> {
   bool _adding = false;
 
   Future<void> _addToCart() async {
-    final size = widget.product.cartSize;
-    if (size == null || _adding) return;
+    final size = widget.selectedSize ?? widget.product.cartSize;
+    if (size == null || !size.isSellable || _adding) return;
 
     // 1. لازم يكون لوجين (لو لأ بيفتح شيت اللوجين)
     if (!await requireLogin(context)) return;
@@ -86,7 +88,9 @@ class _QuickAddToCartButtonState extends State<QuickAddToCartButton> {
   @override
   Widget build(BuildContext context) {
     final dimension = widget.size ?? 34.r;
-    final enabled = !widget.isLoading && widget.product.cartSize != null;
+    final selectedSize = widget.selectedSize ?? widget.product.cartSize;
+    final enabled =
+        !widget.isLoading && selectedSize != null && selectedSize.isSellable;
 
     return !enabled
         ? SizedBox.shrink()

@@ -140,8 +140,11 @@ class AppRouter {
       // ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return BlocProvider(
-            create: (context) => getIt.get<SpinCubit>(),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => getIt.get<SpinCubit>()),
+              BlocProvider(create: (_) => getIt<SearchCubit>()..loadTrending()),
+            ],
             child: LayoutScreen(navigationShell: navigationShell),
           );
         },
@@ -212,28 +215,19 @@ class AppRouter {
                       ),
                     ),
                   ),
-                  ShellRoute(
-                    builder: (context, state, child) => BlocProvider(
-                      create: (_) => getIt<SearchCubit>()..loadTrending(),
-                      child: child,
+                  GoRoute(
+                    path: Routes.search,
+                    pageBuilder: (context, state) => AppPageTransition.fade(
+                      state: state,
+                      child: const SearchScreen(),
                     ),
                     routes: [
                       GoRoute(
-                        path: Routes.search,
+                        path: Routes.searchResult,
                         pageBuilder: (context, state) => AppPageTransition.fade(
                           state: state,
-                          child: const SearchScreen(),
+                          child: const SearchProductsScreen(),
                         ),
-                        routes: [
-                          GoRoute(
-                            path: Routes.searchResult,
-                            pageBuilder: (context, state) =>
-                                AppPageTransition.fade(
-                                  state: state,
-                                  child: const SearchProductsScreen(),
-                                ),
-                          ),
-                        ],
                       ),
                     ],
                   ),

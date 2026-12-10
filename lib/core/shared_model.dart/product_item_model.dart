@@ -5,6 +5,7 @@ class ProductItemModel {
   final String name;
   final String collectionId;
   final String collection;
+  final String description;
   final double rating;
   final int reviews;
   final String longevity;
@@ -18,6 +19,7 @@ class ProductItemModel {
     required this.name,
     required this.collectionId,
     required this.collection,
+    required this.description,
     required this.rating,
     required this.reviews,
     required this.longevity,
@@ -38,6 +40,7 @@ class ProductItemModel {
       name: json['name']?.toString() ?? '',
       collectionId: json['collection_id']?.toString() ?? '',
       collection: json['collection']?.toString() ?? '',
+      description: json['description']?.toString() ?? '',
       rating: _toDouble(json['rating']),
       reviews: _toInt(json['reviews']),
       longevity: json['longevity']?.toString() ?? '',
@@ -54,27 +57,28 @@ class ProductItemModel {
   /// بيانات وهمية للـ Skeletonizer. النصوص بطول معقول عشان شكل الـ skeleton
   /// يطلع قريب من الشكل الحقيقي.
   factory ProductItemModel.empty() => const ProductItemModel(
-        id: '',
-        name: 'Product name here',
-        collectionId: '',
-        collection: 'Collection',
-        rating: 0,
-        reviews: 0,
-        longevity: '12+',
-        sillage: 'High',
-        image: null,
-        fromPrice: 999,
-        sizes: [
-          ProductSizeModel(
-            label: '50 ml',
-            price: 999,
-            discountPercent: 0,
-            priceAfter: 999,
-            quantity: 1,
-            status: 'available',
-          ),
-        ],
-      );
+    id: '',
+    name: 'Product name here',
+    collectionId: '',
+    collection: 'Collection',
+    description: 'Product description placeholder',
+    rating: 0,
+    reviews: 0,
+    longevity: '12+',
+    sillage: 'High',
+    image: null,
+    fromPrice: 999,
+    sizes: [
+      ProductSizeModel(
+        label: '50 ml',
+        price: 999,
+        discountPercent: 0,
+        priceAfter: 999,
+        quantity: 1,
+        status: 'available',
+      ),
+    ],
+  );
 
   /// أول مقاس متاح للبيع، أو null لو كله خلص.
   ProductSizeModel? get firstAvailableSize {
