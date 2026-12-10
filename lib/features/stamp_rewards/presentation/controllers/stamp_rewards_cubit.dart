@@ -11,6 +11,7 @@ part 'stamp_rewards_state.dart';
 class StampRewardsCubit extends SafeCubit<StampRewardsState> {
   final StampRewardsRepo _repo;
   final CollectionProductsRepo _productsRepo;
+  int _productsRequestId = 0;
 
   StampRewardsCubit(this._repo, this._productsRepo)
     : super(const StampRewardsState());
@@ -28,20 +29,27 @@ class StampRewardsCubit extends SafeCubit<StampRewardsState> {
     );
   }
 
-  Future<void> loadRewardProducts() async {
-    if (state.card == null || !state.card!.canClaim || state.loadingProducts) {
-      return;
-    }
+  Future<void> loadRewardProducts({String? collectionId}) async {
+    final card = state.card;
+    if (card == null || !card.canClaim) return;
+
+    final selectedCollectionId = collectionId ?? state.selectedCollectionId;
+    final requestId = ++_productsRequestId;
     emit(
       state.copyWith(
         loadingProducts: true,
         productsFailure: null,
         productsPage: 1,
         products: const [],
+        productsHasMore: false,
+        selectedCollectionId: selectedCollectionId,
       ),
     );
-    final result = await _productsRepo.getCollectionProducts(page: 1);
-    if (isClosed) return;
+    final result = await _productsRepo.getCollectionProducts(
+      collectionId: selectedCollectionId.isEmpty ? null : selectedCollectionId,
+      page: 1,
+    );
+    if (isClosed || requestId != _productsRequestId) return;
     result.fold(
       (failure) => emit(
         state.copyWith(loadingProducts: false, productsFailure: failure),
@@ -49,7 +57,7 @@ class StampRewardsCubit extends SafeCubit<StampRewardsState> {
       (page) => emit(
         state.copyWith(
           loadingProducts: false,
-          products: _eligible(page.items, state.card!.rewardSize),
+          products: _eligible(page.items, card.rewardSize),
           productsPage: page.meta.currentPage,
           productsHasMore: page.meta.hasMore,
         ),
@@ -65,11 +73,14 @@ class StampRewardsCubit extends SafeCubit<StampRewardsState> {
         !card.canClaim) {
       return;
     }
+    final requestId = _productsRequestId;
+    final selectedCollectionId = state.selectedCollectionId;
     emit(state.copyWith(loadingProducts: true, productsFailure: null));
     final result = await _productsRepo.getCollectionProducts(
+      collectionId: selectedCollectionId.isEmpty ? null : selectedCollectionId,
       page: state.productsPage + 1,
     );
-    if (isClosed) return;
+    if (isClosed || requestId != _productsRequestId) return;
     result.fold(
       (failure) => emit(
         state.copyWith(loadingProducts: false, productsFailure: failure),

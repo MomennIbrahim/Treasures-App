@@ -64,7 +64,7 @@ class _SummaryCard extends StatelessWidget {
               title: LocaleKeys.cart_shipping,
               value: _fmt(summary.shipping!),
             ),
-          if (summary.tax != null)
+          if (summary.tax != null && summary.tax! > 0)
             _buildListTileSummaryOrder(
               title: LocaleKeys.cart_tax,
               value: _fmt(summary.tax!),

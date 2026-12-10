@@ -11,6 +11,7 @@ class StampRewardsState extends Equatable {
   final AppFailure? productsFailure;
   final int productsPage;
   final bool productsHasMore;
+  final String selectedCollectionId;
 
   const StampRewardsState({
     this.status = StampCardStatus.initial,
@@ -21,6 +22,7 @@ class StampRewardsState extends Equatable {
     this.productsFailure,
     this.productsPage = 0,
     this.productsHasMore = false,
+    this.selectedCollectionId = '',
   });
 
   bool get isLoading => status == StampCardStatus.loading;
@@ -34,6 +36,7 @@ class StampRewardsState extends Equatable {
     AppFailure? productsFailure,
     int? productsPage,
     bool? productsHasMore,
+    String? selectedCollectionId,
   }) => StampRewardsState(
     status: status ?? this.status,
     failure: failure,
@@ -43,6 +46,7 @@ class StampRewardsState extends Equatable {
     productsFailure: productsFailure,
     productsPage: productsPage ?? this.productsPage,
     productsHasMore: productsHasMore ?? this.productsHasMore,
+    selectedCollectionId: selectedCollectionId ?? this.selectedCollectionId,
   );
 
   @override
@@ -55,5 +59,6 @@ class StampRewardsState extends Equatable {
     productsFailure,
     productsPage,
     productsHasMore,
+    selectedCollectionId,
   ];
 }

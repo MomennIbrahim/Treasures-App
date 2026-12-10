@@ -156,7 +156,7 @@ class CheckoutScreen extends StatelessWidget {
       barrierDismissible: false,
       title: LocaleKeys.checkout_order_placed_successfully.tr(),
       message: LocaleKeys.checkout_order_placed_message.tr(
-        args: [order.orderId.toString()],
+        args: ['${order.orderId}'],
       ),
       confirmText: LocaleKeys.checkout_track_order.tr(),
       secondaryText: LocaleKeys.checkout_continue_shopping.tr(),

@@ -82,6 +82,7 @@
     "stamp_rewards": {
         "title": "Order Stamp Rewards",
         "description": "Every delivered order earns one stamp. Collect {} stamps to get a free {} perfume on your next order.",
+        "stamp_timing": "A stamp is added two days after the order is delivered. Returned orders do not earn a stamp.",
         "progress": "{} of {} stamps collected",
         "eligible": "Your free perfume is ready!",
         "choose_reward": "Choose your free perfume",
@@ -238,7 +239,7 @@
     "place_order": "Place Order",
     "change_address": "Change Address",
     "order_placed_successfully": "Order Placed Successfully",
-    "order_placed_message": "Your order #{0} has been placed successfully.",
+    "order_placed_message": "Your order #{} has been placed successfully.",
     "track_order": "Track Order",
     "continue_shopping": "Continue Shopping",
     "phone_title": "Phone number",

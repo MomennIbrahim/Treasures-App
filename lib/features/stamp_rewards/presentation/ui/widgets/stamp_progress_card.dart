@@ -51,6 +51,15 @@ class StampProgressCard extends StatelessWidget {
             ),
             textAlign: TextAlign.center,
           ),
+          8.verticalSpace,
+          Text(
+            LocaleKeys.stamp_rewards_stamp_timing.tr(),
+            style: AppTextStyles.text12Regular.copyWith(
+              color: scheme.onSurfaceVariant,
+              height: 1.5,
+            ),
+            textAlign: TextAlign.center,
+          ),
           20.verticalSpace,
           Wrap(
             alignment: WrapAlignment.center,

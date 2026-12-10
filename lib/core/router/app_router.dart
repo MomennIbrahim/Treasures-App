@@ -351,8 +351,16 @@ class AppRouter {
                     pageBuilder: (context, state) => AppPageTransition.fade(
                       state: state,
                       child: AuthGate(
-                        child: BlocProvider(
-                          create: (_) => getIt<StampRewardsCubit>()..loadCard(),
+                        child: MultiBlocProvider(
+                          providers: [
+                            BlocProvider(
+                              create: (_) =>
+                                  getIt<StampRewardsCubit>()..loadCard(),
+                            ),
+                            BlocProvider.value(
+                              value: getIt<CollectionsCubit>(),
+                            ),
+                          ],
                           child: const StampRewardsScreen(),
                         ),
                       ),

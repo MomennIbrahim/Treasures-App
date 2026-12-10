@@ -7,8 +7,10 @@ import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_button.dart';
 import 'package:konoz/core/widgets/app_loading.dart';
 import 'package:konoz/core/widgets/custom_back_icon.dart';
+import 'package:konoz/features/collections/presentation/controllers/collections/collections_cubit.dart';
 import 'package:konoz/features/stamp_rewards/presentation/controllers/stamp_rewards_cubit.dart';
 import 'package:konoz/features/stamp_rewards/presentation/ui/widgets/stamp_progress_card.dart';
+import 'package:konoz/features/stamp_rewards/presentation/ui/widgets/stamp_reward_collection_tabs.dart';
 import 'package:konoz/features/stamp_rewards/presentation/ui/widgets/stamp_reward_product_tile.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 
@@ -21,6 +23,16 @@ class StampRewardsScreen extends StatefulWidget {
 
 class _StampRewardsScreenState extends State<StampRewardsScreen> {
   bool _choosingReward = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final collectionsCubit = context.read<CollectionsCubit>();
+    if (!collectionsCubit.state.isSuccess &&
+        !collectionsCubit.state.isLoading) {
+      collectionsCubit.getCollections();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,18 +69,20 @@ class _StampRewardsScreenState extends State<StampRewardsScreen> {
                     child: StampProgressCard(card: card),
                   ),
                 ),
-                if (card.canClaim && !_choosingReward)
+                if (!_choosingReward)
                   SliverPadding(
                     padding: paddingHorizontal(16),
                     sliver: SliverToBoxAdapter(
                       child: AppButton(
                         label: LocaleKeys.stamp_rewards_choose_reward.tr(),
-                        onPressed: () {
-                          setState(() => _choosingReward = true);
-                          context
-                              .read<StampRewardsCubit>()
-                              .loadRewardProducts();
-                        },
+                        onPressed: card.canClaim
+                            ? () {
+                                setState(() => _choosingReward = true);
+                                context
+                                    .read<StampRewardsCubit>()
+                                    .loadRewardProducts();
+                              }
+                            : null,
                       ),
                     ),
                   ),
@@ -89,12 +103,14 @@ class _StampRewardsScreenState extends State<StampRewardsScreen> {
                       ),
                     ),
                   ),
+                  SliverToBoxAdapter(child: StampRewardCollectionTabs()),
+                  SliverToBoxAdapter(child: 12.verticalSpace),
                   if (state.loadingProducts && state.products.isEmpty)
-                    const SliverToBoxAdapter(
+                    SliverToBoxAdapter(
                       child: Center(
                         child: Padding(
-                          padding: EdgeInsets.all(24),
-                          child: CircularProgressIndicator(),
+                          padding: paddingAll(24),
+                          child: AppLoading(),
                         ),
                       ),
                     )
@@ -103,9 +119,9 @@ class _StampRewardsScreenState extends State<StampRewardsScreen> {
                     SliverToBoxAdapter(
                       child: _RetryView(
                         message: state.productsFailure!.getAllError(),
-                        onRetry: context
+                        onRetry: () => context
                             .read<StampRewardsCubit>()
-                            .loadRewardProducts,
+                            .loadRewardProducts(),
                       ),
                     )
                   else if (state.products.isEmpty && !state.productsHasMore)
@@ -145,7 +161,7 @@ class _StampRewardsScreenState extends State<StampRewardsScreen> {
                       ),
                     ),
                 ],
-                SliverToBoxAdapter(child: 24.verticalSpace),
+                SliverToBoxAdapter(child: SafeArea(child: SizedBox.shrink())),
               ],
             ),
           );
@@ -194,11 +210,8 @@ class _LoadMore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (loading) {
-      return const Center(
-        child: Padding(
-          padding: EdgeInsets.all(16),
-          child: CircularProgressIndicator(),
-        ),
+      return Center(
+        child: Padding(padding: paddingAll(16), child: AppLoading()),
       );
     }
     return TextButton(
