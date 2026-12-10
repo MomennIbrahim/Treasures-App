@@ -7,6 +7,7 @@ import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_shimmer.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/custom_rating_widget.dart';
+import 'package:konoz/core/widgets/similar_products_section.dart';
 import 'package:konoz/features/product_details/data/model/product_details_model.dart';
 import 'package:konoz/features/product_details/presentation/controllers/product_details/product_details_cubit.dart';
 import 'package:konoz/features/product_details/presentation/ui/widgets/add_to_cart_button.dart';
@@ -179,7 +180,15 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       sliver: SliverToBoxAdapter(
                         child: KeyedSubtree(
                           key: _reviewsKey,
-                          child: ProductReviewsSection(product: product),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ProductReviewsSection(product: product),
+                              SimilarProductsSection(
+                                products: product.similarProducts,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

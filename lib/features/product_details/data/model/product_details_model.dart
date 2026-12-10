@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
+import 'package:konoz/core/shared_model.dart/product_item_model.dart';
 
 List<dynamic> _asList(dynamic value) {
   if (value is List) return value;
@@ -60,6 +61,7 @@ class ProductDetailsModel extends Equatable {
   final List<String> howToUse;
   final FragranceNotesModel notes;
   final List<ProductReviewModel> reviewList;
+  final List<ProductItemModel> similarProducts;
 
   const ProductDetailsModel({
     required this.id,
@@ -76,6 +78,7 @@ class ProductDetailsModel extends Equatable {
     required this.howToUse,
     required this.notes,
     required this.reviewList,
+    required this.similarProducts,
   });
 
   factory ProductDetailsModel.empty() {
@@ -104,6 +107,7 @@ class ProductDetailsModel extends Equatable {
       howToUse: const ['Placeholder step one'],
       notes: FragranceNotesModel.empty(),
       reviewList: const [],
+      similarProducts: const [],
     );
   }
 
@@ -158,6 +162,14 @@ class ProductDetailsModel extends Equatable {
             ),
           )
           .toList(),
+      similarProducts: _asList(data['similar_products'])
+          .whereType<Map>()
+          .map(
+            (item) => ProductItemModel.fromApi(
+              Map<String, dynamic>.from(item),
+            ),
+          )
+          .toList(),
     );
   }
 
@@ -177,6 +189,34 @@ class ProductDetailsModel extends Equatable {
       'how_to_use': howToUse,
       'notes': notes.toJson(),
       'review_list': reviewList.map((item) => item.toJson()).toList(),
+      'similar_products': similarProducts
+          .map(
+            (product) => {
+              'id': product.id,
+              'name': product.name,
+              'collection_id': product.collectionId,
+              'collection': product.collection,
+              'rating': product.rating,
+              'reviews': product.reviews,
+              'longevity': product.longevity,
+              'sillage': product.sillage,
+              'image': product.image,
+              'from_price': product.fromPrice,
+              'sizes': product.sizes
+                  .map(
+                    (size) => {
+                      'label': size.label,
+                      'price': size.price,
+                      'discount_percent': size.discountPercent,
+                      'price_after': size.priceAfter,
+                      'quantity': size.quantity,
+                      'status': size.status,
+                    },
+                  )
+                  .toList(),
+            },
+          )
+          .toList(),
     };
   }
 
@@ -196,6 +236,7 @@ class ProductDetailsModel extends Equatable {
     howToUse,
     notes,
     reviewList,
+    similarProducts,
   ];
 }
 

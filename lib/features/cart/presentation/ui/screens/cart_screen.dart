@@ -7,6 +7,7 @@ import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/router/routes.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_button.dart';
+import 'package:konoz/core/widgets/similar_products_section.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
 import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
 import 'package:konoz/features/cart/presentation/ui/widgets/cart_items_list.dart';
@@ -82,6 +83,14 @@ class _CartScreenState extends State<CartScreen> {
                 ),
               ],
               CartItemsList(),
+              SliverToBoxAdapter(
+                child: BlocBuilder<CartCubit, CartState>(
+                  buildWhen: (previous, current) =>
+                      previous.similarProducts != current.similarProducts,
+                  builder: (context, state) =>
+                      SimilarProductsSection(products: state.similarProducts),
+                ),
+              ),
               const SliverToBoxAdapter(child: PromoCodeField()),
               SliverToBoxAdapter(child: SummaryOrderWidget(key: _summaryKey)),
             ],

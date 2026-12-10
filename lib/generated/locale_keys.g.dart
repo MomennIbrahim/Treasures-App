@@ -114,6 +114,7 @@ abstract class  LocaleKeys {
   static const product_details_details = 'product_details.details';
   static const product_details_reviews = 'product_details.reviews';
   static const product_details_no_reviews = 'product_details.no_reviews';
+  static const product_details_similar_products = 'product_details.similar_products';
   static const product_details_notes = 'product_details.notes';
   static const product_details_base_notes = 'product_details.base_notes';
   static const product_details_heart_notes = 'product_details.heart_notes';

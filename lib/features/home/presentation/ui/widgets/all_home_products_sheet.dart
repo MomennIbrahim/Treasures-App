@@ -39,8 +39,8 @@ Future<void> showAllHomeProductsSheet<B extends StateStreamableSource<S>, S>({
     useSafeArea: true,
     builder: (sheetContext) => ClipRRect(
       borderRadius: AppRadius.only(
-        topLeft: AppRadius.radius24,
-        topRight: AppRadius.radius24,
+        topLeft: AppRadius.radius16,
+        topRight: AppRadius.radius16,
       ),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
@@ -50,8 +50,8 @@ Future<void> showAllHomeProductsSheet<B extends StateStreamableSource<S>, S>({
                 ? AppColors.darkBackground.withValues(alpha: 0.78)
                 : AppColors.white.withValues(alpha: 0.82),
             borderRadius: AppRadius.only(
-              topLeft: AppRadius.radius24,
-              topRight: AppRadius.radius24,
+              topLeft: AppRadius.radius16,
+              topRight: AppRadius.radius16,
             ),
             border: Border(
               top: BorderSide(

@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart' show Either, Left, Right, Unit, unit;
 import 'package:konoz/core/constance/app_keys.dart';
 import 'package:konoz/core/cubits/safe_cubit.dart';
 import 'package:konoz/core/error/app_failure.dart';
+import 'package:konoz/core/shared_model.dart/product_item_model.dart';
 import 'package:konoz/features/cart/data/model/cart_item_model.dart';
 import 'package:konoz/features/cart/data/model/cart_model.dart';
 import 'package:konoz/features/cart/data/model/cart_summary_model.dart';
@@ -114,11 +115,7 @@ class CartCubit extends SafeCubit<CartState> {
     required String size,
     int quantity = 1,
   }) => _add(
-    () => _repo.addToCart(
-      productId: productId,
-      size: size,
-      quantity: quantity,
-    ),
+    () => _repo.addToCart(productId: productId, size: size, quantity: quantity),
   );
 
   /// إضافة باكدج كاملة بـ id بتاعها (السيرفر بيفرد منتجاتها).
@@ -274,6 +271,7 @@ class CartCubit extends SafeCubit<CartState> {
       items: cart.items,
       count: cart.itemCount,
       summary: cart.summary,
+      similarProducts: cart.similarProducts,
       actionStatus: actionStatus,
       action: action,
     );
