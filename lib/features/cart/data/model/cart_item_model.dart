@@ -114,6 +114,15 @@ class CartItemModel {
     double num_(dynamic v) => v is num ? v.toDouble() : 0;
     final type = json['type']?.toString() ?? 'product';
     final isPackage = type == 'package';
+    final rawName = json['name']?.toString() ?? '';
+    final sizeInName = isPackage
+        ? null
+        : RegExp(
+            r'\s+(\d+\s*ml)\s*$',
+            caseSensitive: false,
+          ).firstMatch(rawName);
+    final sizeFromName = sizeInName?.group(1)?.trim();
+    final rawSize = json['size']?.toString().trim() ?? '';
     final quantity = json['quantity'] is num
         ? (json['quantity'] as num).toInt()
         : 1;
@@ -140,9 +149,11 @@ class CartItemModel {
       type: type,
       productId: json['product_id']?.toString(),
       packageId: json['package_id']?.toString(),
-      name: json['name']?.toString() ?? '',
+      name: sizeInName == null
+          ? rawName
+          : rawName.substring(0, sizeInName.start).trimRight(),
       image: json['image']?.toString() ?? '',
-      sizeLabel: json['size']?.toString() ?? '',
+      sizeLabel: rawSize.isNotEmpty ? rawSize : sizeFromName ?? '',
       unitPrice: unitPrice,
       quantity: quantity,
       total: json['total'] is num ? num_(json['total']) : unitPrice * quantity,

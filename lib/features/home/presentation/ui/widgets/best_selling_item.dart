@@ -75,7 +75,7 @@ class BestSellingItem extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      stops: const [0.0, 0.45, 1.0],
+                      stops: const [0.0, 0.38, 1.0],
                       colors: [
                         isLoading
                             ? Colors.transparent
@@ -164,83 +164,77 @@ class BestSellingItem extends StatelessWidget {
                 bottom: 8,
                 start: 8,
                 end: 8,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(
-                                Icons.star_rounded,
-                                color: Colors.amber,
-                                size: 14.sp,
-                              ),
-                              2.horizontalSpace,
-                              Expanded(
-                                child: Text(
-                                  '${product.rating.toStringAsFixed(1)} (${product.reviews})',
-                                  style: AppTextStyles.text10Regular.copyWith(
-                                    color: AppColors.white,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                          2.verticalSpace,
-                          Text(
-                            product.name,
-                            style: AppTextStyles.text14Bold.copyWith(
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.star_rounded,
+                          color: Colors.amber,
+                          size: 14.sp,
+                        ),
+                        2.horizontalSpace,
+                        Expanded(
+                          child: Text(
+                            '${product.rating.toStringAsFixed(1)} (${product.reviews})',
+                            style: AppTextStyles.text10Regular.copyWith(
                               color: AppColors.white,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          2.verticalSpace,
-                          Row(
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  '$priceAfter ${LocaleKeys.general_egp.tr()}',
-                                  style: AppTextStyles.text12Bold.copyWith(
-                                    color: AppColors.white,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                        ),
+                      ],
+                    ),
+                    2.verticalSpace,
+                    Text(
+                      product.name,
+                      style: AppTextStyles.text14Bold.copyWith(
+                        color: AppColors.white,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    2.verticalSpace,
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            '$priceAfter ${LocaleKeys.general_egp.tr()}',
+                            style: AppTextStyles.text12Bold.copyWith(
+                              color: AppColors.white,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (hasDiscount) ...[
+                          4.horizontalSpace,
+                          Flexible(
+                            child: Text(
+                              '${size!.price}',
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                              style: AppTextStyles.text10Regular.copyWith(
+                                decoration: TextDecoration.lineThrough,
+                                decorationColor: AppColors.white,
+                                decorationThickness: 1.5,
+                                color: AppColors.white.withValues(alpha: .65),
                               ),
-                              if (hasDiscount) ...[
-                                4.horizontalSpace,
-                                Flexible(
-                                  child: Text(
-                                    '${size!.price}',
-                                    overflow: TextOverflow.ellipsis,
-                                    maxLines: 1,
-                                    style: AppTextStyles.text10Regular.copyWith(
-                                      decoration: TextDecoration.lineThrough,
-                                      decorationColor: AppColors.white,
-                                      decorationThickness: 1.5,
-                                      color: AppColors.white.withValues(
-                                        alpha: .65,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ],
+                            ),
                           ),
                         ],
-                      ),
+                      ],
                     ),
-                    6.horizontalSpace,
-                    QuickAddToCartButton(
-                      product: product,
-                      isLoading: isLoading,
+                    6.verticalSpace,
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: QuickAddToCartButton(
+                        product: product,
+                        isLoading: isLoading,
+                      ),
                     ),
                   ],
                 ),

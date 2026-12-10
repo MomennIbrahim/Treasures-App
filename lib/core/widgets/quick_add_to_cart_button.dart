@@ -9,10 +9,11 @@ import 'package:konoz/core/shared_model/product_item_ext.dart';
 import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/widgets/app_loading.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
+import 'package:konoz/core/widgets/cart_product_quantity_control.dart';
 import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 
-/// زرار إضافة سريعة للسلة، مشترك بين كل كروت المنتجات.
+/// زر الإضافة السريعة أو عداد الكمية لو المنتج والمقاس موجودين في السلة.
 /// بيضيف المقاس المختار أو المقاس الافتراضي المتاح، وبيدير الـ loading والـ toast.
 /// لو اليوزر مش لوجين بيفتح شيت اللوجين الأول وبعدين بيكمل الإضافة.
 class QuickAddToCartButton extends StatefulWidget {
@@ -92,41 +93,56 @@ class _QuickAddToCartButtonState extends State<QuickAddToCartButton> {
     final enabled =
         !widget.isLoading && selectedSize != null && selectedSize.isSellable;
 
-    return !enabled
-        ? SizedBox.shrink()
-        : Material(
-            color: widget.isLoading
-                ? Colors.transparent
-                : (enabled
-                      ? AppColors.primary
-                      : AppColors.white.withValues(alpha: .25)),
-            shape: const CircleBorder(),
-            elevation: (widget.isLoading || !enabled) ? 0 : 1,
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: (enabled && !_adding) ? _addToCart : null,
-              child: SizedBox(
-                width: dimension,
-                height: dimension,
-                child: Center(
-                  child: _adding
-                      ? SizedBox(
-                          width: dimension * .47,
-                          height: dimension * .47,
-                          child: const AppLoading(
-                            color: AppColors.white,
-                            size: 16,
-                          ),
-                        )
-                      : HugeIcon(
-                          icon: HugeIcons.strokeRoundedShoppingCartAdd02,
-                          size: dimension * .5,
-                          strokeWidth: 2.2,
+    return BlocBuilder<CartCubit, CartState>(
+      buildWhen: (previous, current) =>
+          previous.items != current.items || previous.status != current.status,
+      builder: (context, state) {
+        final cartItem = findCartItemForProductSize(
+          widget.product,
+          selectedSize,
+          state.items,
+        );
+        if (cartItem != null) {
+          return CartProductQuantityControl(
+            item: cartItem,
+            isLoading: widget.isLoading || state.isLoading,
+            buttonSize: dimension < 30.r ? 18.r : 22.r,
+          );
+        }
+
+        if (!enabled) return const SizedBox.shrink();
+
+        return Material(
+          color: AppColors.primary,
+          shape: const CircleBorder(),
+          elevation: 1,
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: _adding ? null : _addToCart,
+            child: SizedBox(
+              width: dimension,
+              height: dimension,
+              child: Center(
+                child: _adding
+                    ? SizedBox(
+                        width: dimension * .47,
+                        height: dimension * .47,
+                        child: const AppLoading(
                           color: AppColors.white,
+                          size: 16,
                         ),
-                ),
+                      )
+                    : HugeIcon(
+                        icon: HugeIcons.strokeRoundedShoppingCartAdd02,
+                        size: dimension * .5,
+                        strokeWidth: 2.2,
+                        color: AppColors.white,
+                      ),
               ),
             ),
-          );
+          ),
+        );
+      },
+    );
   }
 }
