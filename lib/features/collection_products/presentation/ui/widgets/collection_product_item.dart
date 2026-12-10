@@ -10,9 +10,10 @@ import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_image.dart';
 import 'package:konoz/core/widgets/custom_rating_widget.dart';
+import 'package:konoz/core/widgets/quick_add_to_cart_button.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 
-class CollectionProductItem extends StatelessWidget {
+class CollectionProductItem extends StatefulWidget {
   final ProductItemModel product;
   final bool isLoading;
 
@@ -22,26 +23,60 @@ class CollectionProductItem extends StatelessWidget {
     required this.isLoading,
   });
 
-  /// المقاس اللي بيتعرض سعره في البطاقة: الأرخص بعد الخصم (نفس from_price).
-  ProductSizeModel? get _displaySize {
+  @override
+  State<CollectionProductItem> createState() => _CollectionProductItemState();
+}
+
+class _CollectionProductItemState extends State<CollectionProductItem> {
+  ProductSizeModel? _selectedSize;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedSize = _initialSize(widget.product);
+  }
+
+  @override
+  void didUpdateWidget(covariant CollectionProductItem oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.product.id != widget.product.id) {
+      _selectedSize = _initialSize(widget.product);
+    } else {
+      _selectedSize =
+          _sizeByLabel(widget.product, _selectedSize?.label) ??
+          _initialSize(widget.product);
+    }
+  }
+
+  ProductSizeModel? _initialSize(ProductItemModel product) {
+    for (final size in product.sizes) {
+      if (size.label.trim().toLowerCase() == '30 ml') return size;
+    }
     if (product.sizes.isEmpty) return null;
     return product.sizes.reduce((a, b) => b.priceAfter < a.priceAfter ? b : a);
   }
 
-  bool get _inStock => product.sizes.any((size) => size.isSellable);
-
-  /// نسبة الخصم (٪) على المقاس المعروض
-  int get _discountPercent {
-    final size = _displaySize;
-    if (size == null || size.price <= 0) return 0;
-    return (((size.price - size.priceAfter) / size.price) * 100).round();
+  ProductSizeModel? _sizeByLabel(ProductItemModel product, String? label) {
+    if (label == null) return null;
+    for (final size in product.sizes) {
+      if (size.label == label) return size;
+    }
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
-    final size = _displaySize;
+    final product = widget.product;
+    final isLoading = widget.isLoading;
+    final size = _selectedSize;
     final hasDiscount = size?.hasDiscount ?? false;
-    final priceAfter = size?.priceAfter ?? product.fromPrice;
+    final price = hasDiscount
+        ? size!.priceAfter
+        : (size?.price ?? product.fromPrice);
+    final isInStock = product.sizes.any((size) => size.isSellable);
+    final discountPercent = size == null || size.price <= 0
+        ? 0
+        : (((size.price - size.priceAfter) / size.price) * 100).round();
     final bool isLastFew =
         size?.status == "available" || size?.status == "out_of_stock";
     final colorScheme = Theme.of(context).colorScheme;
@@ -120,7 +155,7 @@ class CollectionProductItem extends StatelessWidget {
                           children: [
                             Flexible(
                               child: Text(
-                                '$priceAfter ${LocaleKeys.general_egp.tr()}',
+                                '$price ${LocaleKeys.general_egp.tr()}',
                                 style: AppTextStyles.text14Bold,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -149,7 +184,7 @@ class CollectionProductItem extends StatelessWidget {
                                   borderRadius: AppRadius.br4,
                                 ),
                                 child: Text(
-                                  '-$_discountPercent%',
+                                  '-$discountPercent%',
                                   style: AppTextStyles.text10Bold.copyWith(
                                     color: AppColors.error700,
                                   ),
@@ -174,7 +209,7 @@ class CollectionProductItem extends StatelessWidget {
                             ),
                           ),
                         2.verticalSpace,
-                        if (!_inStock)
+                        if (!isInStock || (size != null && !size.isSellable))
                           Text(
                             LocaleKeys.general_out_of_stock.tr(),
                             style: AppTextStyles.text12Bold.copyWith(
@@ -183,30 +218,30 @@ class CollectionProductItem extends StatelessWidget {
                           ),
                         4.verticalSpace,
                         if (product.sizes.isNotEmpty)
-                          SizedBox(
-                            height: 15.h,
-                            child: ListView.separated(
-                              physics: const NeverScrollableScrollPhysics(),
-                              padding: EdgeInsets.zero,
-                              scrollDirection: Axis.horizontal,
-                              separatorBuilder: (_, _) => Text(
-                                " / ",
-                                style: AppTextStyles.text10Bold.copyWith(
-                                  color: AppColors.neutral600,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _SizeSelector(
+                                  sizes: product.sizes,
+                                  selectedSize: size,
+                                  enabled: !isLoading,
+                                  onSelected: (selectedSize) {
+                                    setState(
+                                      () => _selectedSize = selectedSize,
+                                    );
+                                  },
                                 ),
                               ),
-                              itemCount: product.sizes.length,
-                              itemBuilder: (context, index) {
-                                return Center(
-                                  child: Text(
-                                    product.sizes[index].label.toUpperCase(),
-                                    style: AppTextStyles.text10Bold.copyWith(
-                                      color: colorScheme.onSurface,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
+                              if (size?.isSellable ?? false) ...[
+                                6.horizontalSpace,
+                                QuickAddToCartButton(
+                                  product: product,
+                                  isLoading: isLoading,
+                                  size: 28.r,
+                                  selectedSize: size,
+                                ),
+                              ],
+                            ],
                           ),
                       ],
                     ),
@@ -235,6 +270,53 @@ class CollectionProductItem extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _SizeSelector extends StatelessWidget {
+  final List<ProductSizeModel> sizes;
+  final ProductSizeModel? selectedSize;
+  final bool enabled;
+  final ValueChanged<ProductSizeModel> onSelected;
+
+  const _SizeSelector({
+    required this.sizes,
+    required this.selectedSize,
+    required this.enabled,
+    required this.onSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 4.w,
+      runSpacing: 4.h,
+      children: sizes.map((size) {
+        final isSelected = size.label == selectedSize?.label;
+        return GestureDetector(
+          onTap: enabled ? () => onSelected(size) : null,
+          child: Container(
+            padding: paddingSymmetric(6, 2),
+            decoration: BoxDecoration(
+              color: isSelected ? AppColors.primary : Colors.transparent,
+              borderRadius: AppRadius.br4,
+              border: Border.all(
+                color: isSelected
+                    ? AppColors.primary
+                    : AppColors.neutral500.withValues(alpha: .5),
+              ),
+            ),
+            child: Text(
+              size.label.toUpperCase(),
+              maxLines: 1,
+              style: AppTextStyles.text10Bold.copyWith(
+                color: isSelected ? AppColors.white : AppColors.neutral600,
+              ),
+            ),
+          ),
+        );
+      }).toList(),
     );
   }
 }
