@@ -22,10 +22,16 @@ class CartRepoImplementation implements CartRepo {
     required String productId,
     required String size,
     int quantity = 1,
+    bool isStampReward = false,
   }) => _run(
     () => _api.postData(
       endPoint: EndPoint.cart,
-      data: {'product_id': productId, 'size': size, 'quantity': quantity},
+      data: {
+        'product_id': productId,
+        'size': size,
+        'quantity': quantity,
+        if (isStampReward) 'is_stamp_reward': true,
+      },
     ),
   );
 

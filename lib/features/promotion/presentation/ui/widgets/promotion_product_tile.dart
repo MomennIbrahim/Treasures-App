@@ -8,8 +8,8 @@ import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_image.dart';
-import 'package:konoz/features/product_details/data/model/product_details_model.dart';
 import 'package:konoz/features/promotion/data/model/promotion_model.dart';
+import 'package:konoz/features/promotion/presentation/ui/widgets/promotion_product_footer.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
 
 /// كارت منتج داخل العرض: نفس شكل PromotionItem (صورة + gradient + بيانات فوقها).
@@ -28,19 +28,12 @@ class PromotionProductTile extends StatelessWidget {
     this.percent,
   });
 
-  /// أول مقاس للمنتج.
-  ProductSizeModel? get _size =>
-      product.sizes.isEmpty ? null : product.sizes.first;
-
   String _fmt(num v) =>
       v % 1 == 0 ? v.toInt().toString() : v.toStringAsFixed(1);
 
   @override
   Widget build(BuildContext context) {
     final isAr = context.locale.languageCode == 'ar';
-    final size = _size;
-    final priceAfter = size?.discountPrice ?? '--';
-    final price = size?.price;
     final showPercent = percent != null && percent! > 0;
 
     return GestureDetector(
@@ -167,47 +160,12 @@ class PromotionProductTile extends StatelessWidget {
                 start: 8,
                 end: 8,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      product.localizedName(isAr),
-                      style: AppTextStyles.text12Bold.copyWith(
-                        color: AppColors.white,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    2.verticalSpace,
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            '$priceAfter ${LocaleKeys.general_egp.tr()}',
-                            style: AppTextStyles.text12Bold.copyWith(
-                              color: AppColors.white,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        if (price != null) ...[
-                          4.horizontalSpace,
-                          Flexible(
-                            child: Text(
-                              price,
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
-                              style: AppTextStyles.text10Regular.copyWith(
-                                decoration: TextDecoration.lineThrough,
-                                decorationColor: AppColors.white,
-                                decorationThickness: 1.5,
-                                color: AppColors.white.withValues(alpha: .65),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
+                    PromotionProductFooter(
+                      product: product,
+                      isLoading: isLoading,
+                      isArabic: isAr,
                     ),
                   ],
                 ),

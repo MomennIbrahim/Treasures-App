@@ -60,6 +60,7 @@ abstract class  LocaleKeys {
   static const filters = 'filters';
   static const me_personal_data = 'me.personal_data';
   static const me_orders = 'me.orders';
+  static const me_stamp_rewards = 'me.stamp_rewards';
   static const me_favorites = 'me.favorites';
   static const me_faq = 'me.faq';
   static const me_community = 'me.community';
@@ -70,6 +71,18 @@ abstract class  LocaleKeys {
   static const me_hi = 'me.hi';
   static const me_change_password = 'me.change_password';
   static const me = 'me';
+  static const stamp_rewards_title = 'stamp_rewards.title';
+  static const stamp_rewards_description = 'stamp_rewards.description';
+  static const stamp_rewards_progress = 'stamp_rewards.progress';
+  static const stamp_rewards_eligible = 'stamp_rewards.eligible';
+  static const stamp_rewards_choose_reward = 'stamp_rewards.choose_reward';
+  static const stamp_rewards_eligible_products = 'stamp_rewards.eligible_products';
+  static const stamp_rewards_no_products = 'stamp_rewards.no_products';
+  static const stamp_rewards_reward_item = 'stamp_rewards.reward_item';
+  static const stamp_rewards_free = 'stamp_rewards.free';
+  static const stamp_rewards_load_more = 'stamp_rewards.load_more';
+  static const stamp_rewards_retry = 'stamp_rewards.retry';
+  static const stamp_rewards = 'stamp_rewards';
   static const personal_data_name = 'personal_data.name';
   static const personal_data_email = 'personal_data.email';
   static const personal_data_phone = 'personal_data.phone';

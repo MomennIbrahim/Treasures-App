@@ -10,14 +10,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 CartItemModel? findCartItemForProductSize(
   ProductItemModel product,
   ProductSizeModel? selectedSize,
-  List<CartItemModel> items,
-) {
+  List<CartItemModel> items, {
+  bool isStampReward = false,
+}) {
   if (selectedSize == null || product.id.trim().isEmpty) return null;
   final productId = product.id.trim();
   final sizeLabel = _normalizeSizeLabel(selectedSize.label);
 
   for (final item in items) {
     if (item.type != 'package' &&
+        item.isStampReward == isStampReward &&
         item.productId?.trim() == productId &&
         _normalizeSizeLabel(item.sizeLabel) == sizeLabel) {
       return item;

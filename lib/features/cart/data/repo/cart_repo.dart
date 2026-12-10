@@ -12,6 +12,7 @@ abstract class CartRepo {
     required String productId,
     required String size,
     int quantity = 1,
+    bool isStampReward = false,
   });
 
   /// بيضيف باكدج كاملة بـ id بتاعها (السيرفر هو اللي بيفرد منتجاتها).

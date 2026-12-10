@@ -179,6 +179,15 @@ class _CartItemCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    if (item.isStampReward) ...[
+                      4.verticalSpace,
+                      Text(
+                        LocaleKeys.stamp_rewards_reward_item.tr(),
+                        style: AppTextStyles.text10Bold.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ],
                     6.verticalSpace,
                     Text(
                       '${item.total.toStringAsFixed(0)} EGP',

@@ -44,6 +44,13 @@ class ProfileTabWidget extends StatelessWidget {
                 icon: HugeIcons.strokeRoundedDeliveryBox01,
                 onTap: () => context.push("${Routes.profile}/${Routes.orders}"),
               ),
+              _buildCustomTab(
+                context: context,
+                title: LocaleKeys.me_stamp_rewards,
+                icon: HugeIcons.strokeRoundedAward01,
+                onTap: () =>
+                    context.push("${Routes.profile}/${Routes.stampRewards}"),
+              ),
             ],
             _buildCustomTab(
               context: context,

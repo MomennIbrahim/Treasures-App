@@ -72,7 +72,8 @@ class EndPoint {
   static const String promotions = '/promotions';
 
   /// GET
-  static String promotionDetails(String promotionId) => '/promotions/$promotionId';
+  static String promotionDetails(String promotionId) =>
+      '/promotions/$promotionId';
 
   /// POST - customer_id, lines, gifts
   static String promotionQuote(int promotionId) =>
@@ -122,6 +123,7 @@ class EndPoint {
   /// GET عرض السلة / POST إضافة (product_id, size, quantity)
   static const String cart = '/cart';
   static const String coupon = '/coupons';
+  static const String stampCard = '/stamp-card';
 
   /// PATCH تعديل الكمية / DELETE حذف السطر
   static String cartItem(int itemId) => '/cart/$itemId';

@@ -6,8 +6,14 @@ extension CartCubitActions on CartCubit {
     required String productId,
     required String size,
     int quantity = 1,
+    bool isStampReward = false,
   }) => _add(
-    () => _repo.addToCart(productId: productId, size: size, quantity: quantity),
+    () => _repo.addToCart(
+      productId: productId,
+      size: size,
+      quantity: quantity,
+      isStampReward: isStampReward,
+    ),
   );
 
   /// إضافة باكدج كاملة بـ id بتاعها (السيرفر بيفرد منتجاتها).

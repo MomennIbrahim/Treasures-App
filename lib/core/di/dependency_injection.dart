@@ -65,6 +65,9 @@ import 'package:konoz/features/settings/presentation/controllers/logout/logout_c
 import 'package:konoz/features/spin/data/repo/spin_repo.dart';
 import 'package:konoz/features/spin/data/repo/spin_repo_implementation.dart';
 import 'package:konoz/features/spin/presentation/controllers/spin/spin_cubit.dart';
+import 'package:konoz/features/stamp_rewards/data/repo/stamp_rewards_repo.dart';
+import 'package:konoz/features/stamp_rewards/data/repo/stamp_rewards_repo_implementation.dart';
+import 'package:konoz/features/stamp_rewards/presentation/controllers/stamp_rewards_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -151,6 +154,9 @@ Future<void> setupGetIt() async {
 
   // Spin Repository
   getIt.registerLazySingleton<SpinRepo>(() => SpinRepoImplementation(getIt()));
+  getIt.registerLazySingleton<StampRewardsRepo>(
+    () => StampRewardsRepoImplementation(getIt<ApiService>()),
+  );
 
   getIt.registerLazySingleton<FaqRepo>(() => FaqRepoImpl(getIt<Dio>()));
 
@@ -231,6 +237,9 @@ Future<void> setupGetIt() async {
 
   // Spin Cubit
   getIt.registerFactory<SpinCubit>(() => SpinCubit(getIt()));
+  getIt.registerFactory<StampRewardsCubit>(
+    () => StampRewardsCubit(getIt(), getIt()),
+  );
 
   // Faq Cubit
   getIt.registerFactory<FaqCubit>(() => FaqCubit(getIt<FaqRepo>()));

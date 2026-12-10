@@ -21,6 +21,7 @@ class QuickAddToCartButton extends StatefulWidget {
   final bool isLoading; // حالة الـ skeleton بتاعة الكارت
   final double? size;
   final ProductSizeModel? selectedSize;
+  final bool isStampReward;
 
   const QuickAddToCartButton({
     super.key,
@@ -28,6 +29,7 @@ class QuickAddToCartButton extends StatefulWidget {
     this.isLoading = false,
     this.size,
     this.selectedSize,
+    this.isStampReward = false,
   });
 
   @override
@@ -50,6 +52,7 @@ class _QuickAddToCartButtonState extends State<QuickAddToCartButton> {
     var result = await context.read<CartCubit>().addToCart(
       productId: widget.product.id,
       size: size.label,
+      isStampReward: widget.isStampReward,
     );
 
     if (!mounted) return;
@@ -65,6 +68,7 @@ class _QuickAddToCartButtonState extends State<QuickAddToCartButton> {
       result = await context.read<CartCubit>().addToCart(
         productId: widget.product.id,
         size: size.label,
+        isStampReward: widget.isStampReward,
       );
       if (!mounted) return;
     }
@@ -101,6 +105,7 @@ class _QuickAddToCartButtonState extends State<QuickAddToCartButton> {
           widget.product,
           selectedSize,
           state.items,
+          isStampReward: widget.isStampReward,
         );
         if (cartItem != null) {
           return CartProductQuantityControl(

@@ -23,6 +23,30 @@ void main() {
     expect(cart.items.single.sizeLabel, '30 ml');
   });
 
+  test('parses stamp reward cart items and disallows increasing quantity', () {
+    final cart = CartModel.fromApi({
+      'data': {
+        'items': [
+          {
+            'id': 90,
+            'type': 'product',
+            'product_id': 'reward-product',
+            'name': 'Free fragrance 50 ml',
+            'price': 0,
+            'quantity': 1,
+            'stock': 5,
+            'is_stamp_reward': true,
+          },
+        ],
+      },
+    });
+
+    expect(cart.items.single.isStampReward, isTrue);
+    expect(cart.items.single.unitPrice, 0);
+    expect(cart.items.single.sizeLabel, '50 ml');
+    expect(cart.items.single.canIncrease, isFalse);
+  });
+
   test('parses similar products from the cart response', () {
     final cart = CartModel.fromApi({
       'data': {

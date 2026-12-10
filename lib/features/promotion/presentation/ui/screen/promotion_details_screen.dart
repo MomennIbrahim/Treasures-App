@@ -132,7 +132,7 @@ class _PromotionDetailsScreenState extends State<PromotionDetailsScreen> {
             crossAxisCount: 2,
             mainAxisSpacing: 12.h,
             crossAxisSpacing: 12.w,
-            childAspectRatio: 0.8,
+            childAspectRatio: 0.67,
           ),
           delegate: SliverChildBuilderDelegate(
             (context, i) => PromotionProductTile(

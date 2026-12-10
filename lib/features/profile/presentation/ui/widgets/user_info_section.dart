@@ -9,6 +9,7 @@ import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_shimmer.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_image.dart';
+import 'package:konoz/core/widgets/app_text_rich.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
 import 'package:konoz/features/auth/presentation/ui/widgets/auth_sheet.dart';
 import 'package:konoz/features/profile/data/model/profile_model.dart';
@@ -100,21 +101,21 @@ class UserInfoSection extends StatelessWidget {
                       ],
                     ),
                   ),
-                  // Container(
-                  //   padding: paddingSymmetric(8, 4),
-                  //   decoration: BoxDecoration(
-                  //     color: colorScheme.onSurface.withValues(alpha: 0.05),
-                  //     borderRadius: AppRadius.br12,
-                  //   ),
-                  //   child: AppRichText(
-                  //     label: "${LocaleKeys.personal_data_points.tr()}: ",
-                  //     value: profile.points.toString(),
-                  //     normalStyle: AppTextStyles.text14Regular,
-                  //     actionStyle: AppTextStyles.text14Bold.copyWith(
-                  //       color: AppColors.primary,
-                  //     ),
-                  //   ),
-                  // ),
+                  Container(
+                    padding: paddingSymmetric(8, 4),
+                    decoration: BoxDecoration(
+                      color: colorScheme.onSurface.withValues(alpha: 0.05),
+                      borderRadius: AppRadius.br12,
+                    ),
+                    child: AppRichText(
+                      label: "${LocaleKeys.personal_data_points.tr()}: ",
+                      value: profile.points.toString(),
+                      normalStyle: AppTextStyles.text14Regular,
+                      actionStyle: AppTextStyles.text14Bold.copyWith(
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

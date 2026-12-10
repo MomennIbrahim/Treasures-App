@@ -65,6 +65,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
     final isCommunityScreen = currentPath.contains(Routes.community);
     final isFaqScreen = currentPath.contains(Routes.faq);
     final isPackageDetails = currentPath.contains(Routes.packageDetails);
+    final isStampRewards = currentPath.contains(Routes.stampRewards);
 
     final hideSearchBar =
         isOrdersScreen ||
@@ -75,6 +76,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
         isCommunityScreen ||
         isFaqScreen ||
         isPersonalDataScreen ||
+        isStampRewards ||
         isPackageDetails;
 
     return PopScope(

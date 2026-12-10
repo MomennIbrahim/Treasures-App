@@ -68,6 +68,7 @@
     "me": {
         "personal_data": "Personal Data",
         "orders": "Orders",
+        "stamp_rewards": "Order Stamp Rewards",
         "favorites": "Favorites",
         "faq": "FAQ",
         "community": "Community",
@@ -77,6 +78,19 @@
         "delivery_addresses": "Delivery Addresses",
         "hi": "Hi",
         "change_password": "Change Password"
+    },
+    "stamp_rewards": {
+        "title": "Order Stamp Rewards",
+        "description": "Every delivered order earns one stamp. Collect {} stamps to get a free {} perfume on your next order.",
+        "progress": "{} of {} stamps collected",
+        "eligible": "Your free perfume is ready!",
+        "choose_reward": "Choose your free perfume",
+        "eligible_products": "Choose an available {} perfume",
+        "no_products": "No available perfumes in this size right now.",
+        "reward_item": "Order stamp reward",
+        "free": "FREE",
+        "load_more": "Load more",
+        "retry": "Try again"
     },
 
     "personal_data": {

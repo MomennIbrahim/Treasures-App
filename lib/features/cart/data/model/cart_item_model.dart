@@ -38,6 +38,7 @@ class CartItemModel {
   final int quantity;
   final double total;
   final bool isAvailable;
+  final bool isStampReward;
   final int inStock;
   final List<CartPackageContentModel> packageItems;
 
@@ -53,13 +54,14 @@ class CartItemModel {
     required this.quantity,
     required this.total,
     required this.isAvailable,
+    this.isStampReward = false,
     required this.inStock,
     this.packageItems = const [],
   });
 
   /// بتتحسب من الكمية والمخزون، فتفضل صح بعد copyWith
   bool get exceedsStock => quantity > inStock;
-  bool get canIncrease => quantity < inStock;
+  bool get canIncrease => !isStampReward && quantity < inStock;
 
   CartItemModel copyWith({
     int? id,
@@ -73,6 +75,7 @@ class CartItemModel {
     int? quantity,
     double? total,
     bool? isAvailable,
+    bool? isStampReward,
     int? inStock,
     List<CartPackageContentModel>? packageItems,
   }) {
@@ -91,6 +94,7 @@ class CartItemModel {
       // لو الكمية اتغيرت والـ total مش متبعت، نحسبه من جديد
       total: total ?? newUnitPrice * newQuantity,
       isAvailable: isAvailable ?? this.isAvailable,
+      isStampReward: isStampReward ?? this.isStampReward,
       inStock: inStock ?? this.inStock,
       packageItems: packageItems ?? this.packageItems,
     );
@@ -106,6 +110,7 @@ class CartItemModel {
     quantity: 1,
     total: 0,
     isAvailable: true,
+    isStampReward: false,
     inStock: 999,
     packageItems: [],
   );
@@ -158,6 +163,10 @@ class CartItemModel {
       quantity: quantity,
       total: json['total'] is num ? num_(json['total']) : unitPrice * quantity,
       isAvailable: json['is_available'] ?? json['available'] ?? true,
+      isStampReward:
+          json['is_stamp_reward'] == true ||
+          json['is_stamp_reward'] == 1 ||
+          json['is_stamp_reward']?.toString() == '1',
       inStock: inStock,
       packageItems: packageItems,
     );

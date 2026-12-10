@@ -66,6 +66,7 @@ class _FakeCartRepo implements CartRepo {
     required String productId,
     required String size,
     int quantity = 1,
+    bool isStampReward = false,
   }) => throw UnimplementedError();
 
   @override

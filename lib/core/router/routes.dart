@@ -12,6 +12,7 @@ class Routes {
   static const String favorites = 'favorites';
   static const String search = 'search';
   static const String orders = 'orders';
+  static const String stampRewards = 'stamp-rewards';
   static const String orderDetails = '/order-details';
   static const String settings = 'settings';
   static const String searchResult = 'search-products';
@@ -25,5 +26,4 @@ class Routes {
   static const String perfumeMatch = '/perfume-match';
   static const String onboarding = '/onboarding';
   static const String promotionDetails = 'promotions-products';
-
 }

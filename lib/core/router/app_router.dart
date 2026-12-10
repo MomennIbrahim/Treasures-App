@@ -44,6 +44,8 @@ import 'package:konoz/features/settings/presentation/controllers/logout/logout_c
 import 'package:konoz/features/settings/presentation/ui/screens/settings_screen.dart';
 import 'package:konoz/features/spin/presentation/controllers/spin/spin_cubit.dart';
 import 'package:konoz/features/spin/presentation/ui/screens/spin_screen.dart';
+import 'package:konoz/features/stamp_rewards/presentation/controllers/stamp_rewards_cubit.dart';
+import 'package:konoz/features/stamp_rewards/presentation/ui/screens/stamp_rewards_screen.dart';
 
 import '../../../../../core/router/routes.dart';
 
@@ -343,6 +345,18 @@ class AppRouter {
                         ),
                       );
                     },
+                  ),
+                  GoRoute(
+                    path: Routes.stampRewards,
+                    pageBuilder: (context, state) => AppPageTransition.fade(
+                      state: state,
+                      child: AuthGate(
+                        child: BlocProvider(
+                          create: (_) => getIt<StampRewardsCubit>()..loadCard(),
+                          child: const StampRewardsScreen(),
+                        ),
+                      ),
+                    ),
                   ),
                   GoRoute(
                     path: Routes.personalData,
