@@ -9,6 +9,7 @@ import 'package:konoz/core/widgets/app_loading.dart';
 import 'package:konoz/core/widgets/custom_back_icon.dart';
 import 'package:konoz/features/collections/presentation/controllers/collections/collections_cubit.dart';
 import 'package:konoz/features/stamp_rewards/presentation/controllers/stamp_rewards_cubit.dart';
+import 'package:konoz/features/stamp_rewards/presentation/ui/widgets/stamp_locked_reward_card.dart';
 import 'package:konoz/features/stamp_rewards/presentation/ui/widgets/stamp_progress_card.dart';
 import 'package:konoz/features/stamp_rewards/presentation/ui/widgets/stamp_reward_collection_tabs.dart';
 import 'package:konoz/features/stamp_rewards/presentation/ui/widgets/stamp_reward_product_tile.dart';
@@ -69,6 +70,13 @@ class _StampRewardsScreenState extends State<StampRewardsScreen> {
                     child: StampProgressCard(card: card),
                   ),
                 ),
+                if (!card.canClaim)
+                  SliverPadding(
+                    padding: paddingOnly(left: 16, right: 16, bottom: 16),
+                    sliver: SliverToBoxAdapter(
+                      child: StampLockedRewardCard(card: card),
+                    ),
+                  ),
                 if (!_choosingReward)
                   SliverPadding(
                     padding: paddingHorizontal(16),

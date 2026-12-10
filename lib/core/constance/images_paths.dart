@@ -13,6 +13,9 @@ abstract class ImagesPaths {
   static const String aiLottie = "assets/lottie/ai_lottie.json";
   static const String loginLottie = "assets/lottie/login_lottie.json";
   static const String errorLottie = "assets/lottie/error_lottie.json";
+  static const String giftBoxLottie = "assets/lottie/gift_box_lottie.json";
+  static const String giftPremiumLottie =
+      "assets/lottie/gift_premium_lottie.json";
   static const String onboarding1 = "assets/images/onboarding1.jpg";
   static const String onboarding2 = "assets/images/onboarding2.jpg";
   static const String onboarding3 = "assets/images/onboarding3.jpg";
@@ -21,5 +24,6 @@ abstract class ImagesPaths {
   static const String store = "assets/images/store.png";
   static const String storeOutline = "assets/images/store-outline.png";
   static const String shoppingBag = "assets/images/shopping-bag.png";
-  static const String shoppingBagOutline = "assets/images/shopping-bag-outline.png";
+  static const String shoppingBagOutline =
+      "assets/images/shopping-bag-outline.png";
 }

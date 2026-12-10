@@ -1,12 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:konoz/core/constance/images_paths.dart';
 import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/theme/app_colors.dart';
 import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/features/stamp_rewards/data/model/stamp_card_model.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
+import 'package:lottie/lottie.dart';
 
 class StampProgressCard extends StatelessWidget {
   final StampCardModel card;
@@ -33,7 +35,15 @@ class StampProgressCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(Icons.card_giftcard_rounded, color: scheme.primary, size: 38.sp),
+          Lottie.asset(
+            card.canClaim
+                ? ImagesPaths.giftPremiumLottie
+                : ImagesPaths.giftBoxLottie,
+            key: ValueKey(card.canClaim),
+            height: 100.h,
+            fit: BoxFit.cover,
+            repeat: !card.canClaim,
+          ),
           10.verticalSpace,
           Text(
             LocaleKeys.stamp_rewards_title.tr(),

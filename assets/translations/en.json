@@ -83,6 +83,8 @@
         "title": "Order Stamp Rewards",
         "description": "Every delivered order earns one stamp. Collect {} stamps to get a free {} perfume on your next order.",
         "stamp_timing": "A stamp is added two days after the order is delivered. Returned orders do not earn a stamp.",
+        "locked_reward_title": "A free {} perfume after collecting {} stamps",
+        "locked_reward_remaining": "{} stamps left until your reward",
         "progress": "{} of {} stamps collected",
         "eligible": "Your free perfume is ready!",
         "choose_reward": "Choose your free perfume",

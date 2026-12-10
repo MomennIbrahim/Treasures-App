@@ -74,6 +74,8 @@ abstract class  LocaleKeys {
   static const stamp_rewards_title = 'stamp_rewards.title';
   static const stamp_rewards_description = 'stamp_rewards.description';
   static const stamp_rewards_stamp_timing = 'stamp_rewards.stamp_timing';
+  static const stamp_rewards_locked_reward_title = 'stamp_rewards.locked_reward_title';
+  static const stamp_rewards_locked_reward_remaining = 'stamp_rewards.locked_reward_remaining';
   static const stamp_rewards_progress = 'stamp_rewards.progress';
   static const stamp_rewards_eligible = 'stamp_rewards.eligible';
   static const stamp_rewards_choose_reward = 'stamp_rewards.choose_reward';
