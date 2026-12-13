@@ -36,10 +36,7 @@ class StampProgressCard extends StatelessWidget {
       child: Column(
         children: [
           Lottie.asset(
-            !card.canClaim
-                ? ImagesPaths.giftPremiumLottie
-                : ImagesPaths.giftBoxLottie,
-            key: ValueKey(!card.canClaim),
+            ImagesPaths.giftPremiumLottie,
             height: 100.h,
             fit: BoxFit.cover,
             repeat: !card.canClaim,
