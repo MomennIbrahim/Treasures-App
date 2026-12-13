@@ -34,7 +34,7 @@ class CurrentlyTrendingListviewHorizontal extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constrains) {
         final itemWidth = constrains.responsive(mobile: 150.w, tablet: 100.w);
-        final itemHeight = constrains.responsive(mobile: 285.h, tablet: 360.h);
+        final itemHeight = constrains.responsive(mobile: 315.h, tablet: 380.h);
 
         return SizedBox(
           height: itemHeight,

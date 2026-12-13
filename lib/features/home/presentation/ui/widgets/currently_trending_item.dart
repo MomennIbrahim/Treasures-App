@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:konoz/core/extension/layout_builder.dart';
@@ -12,6 +13,7 @@ import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_image.dart';
 import 'package:konoz/core/widgets/quick_add_to_cart_button.dart';
+import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
 import 'package:konoz/generated/locale_keys.g.dart' show LocaleKeys;
 
 class CurrentlyTrendingItem extends StatelessWidget {
@@ -34,6 +36,19 @@ class CurrentlyTrendingItem extends StatelessWidget {
     final size = product.displaySize;
     final hasDiscount = size?.hasDiscount ?? false;
     final priceAfter = size?.priceAfter ?? product.fromPrice;
+    final isProductInCart = context.select<CartCubit, bool>(
+      (cubit) => cubit.state.items.any(
+        (item) =>
+            item.type == 'product' &&
+            !item.isStampReward &&
+            item.productId?.trim() == product.id.trim(),
+      ),
+    );
+    final quickAddToCartButton = QuickAddToCartButton(
+      product: product,
+      isLoading: isLoading,
+      size: constraints.responsive(mobile: 26.r, tablet: 30.r),
+    );
 
     return GestureDetector(
       onTap: isLoading
@@ -138,7 +153,32 @@ class CurrentlyTrendingItem extends StatelessWidget {
                 ],
               ),
             ),
-            4.verticalSpace,
+            if (!isLoading && !isProductInCart && size != null) ...[
+              Padding(
+                padding: paddingSymmetric(8, 2),
+                child: Text(
+                  size.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.text10Regular.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              if (product.sillage.trim().isNotEmpty)
+                Padding(
+                  padding: paddingHorizontal(8),
+                  child: Text(
+                    '${LocaleKeys.product_details_sillage.tr()}: ${product.sillage}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.text10Regular.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+            ],
+            8.verticalSpace,
 
             // ── التقييم + زرار الإضافة للسلة في نفس الصف
             Padding(
@@ -155,17 +195,17 @@ class CurrentlyTrendingItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  4.horizontalSpace,
-                  QuickAddToCartButton(
-                    product: product,
-                    isLoading: isLoading,
-                    size: constraints.responsive(mobile: 26.r, tablet: 30.r),
-                  ),
+                  if (!isProductInCart) quickAddToCartButton,
                 ],
               ),
             ),
-
-            6.verticalSpace,
+            if (isProductInCart) ...[
+              8.verticalSpace,
+              Padding(
+                padding: paddingHorizontal(8),
+                child: quickAddToCartButton,
+              ),
+            ],
           ],
         ),
       ),

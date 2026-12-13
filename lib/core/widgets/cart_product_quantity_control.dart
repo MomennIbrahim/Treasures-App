@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/shared_model.dart/product_item_model.dart';
 import 'package:konoz/core/theme/app_colors.dart';
+import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/features/cart/data/model/cart_item_model.dart';
 import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 CartItemModel? findCartItemForProductSize(
   ProductItemModel product,
@@ -51,27 +54,45 @@ class CartProductQuantityControl extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CartCubit>();
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 4.h),
+      padding: paddingSymmetric(1, 0),
       decoration: BoxDecoration(
         color: Colors.white10,
-        borderRadius: BorderRadius.circular(24.r),
+        borderRadius: AppRadius.br24,
         border: Border.all(color: AppColors.neutral500.withValues(alpha: 0.4)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _QuantityButton(
-            icon: Icons.add,
+            icon: Icon(
+              Icons.add,
+              color: AppColors.white,
+              size: buttonSize * .80,
+            ),
             enabled: !isLoading && item.canIncrease,
             isLoading: isLoading,
             size: buttonSize,
             onTap: () => cubit.updateQuantity(item, item.quantity + 1),
           ),
-          4.horizontalSpace,
+          1.horizontalSpace,
           Text('${item.quantity}', style: AppTextStyles.text12Regular),
-          4.horizontalSpace,
+          1.horizontalSpace,
           _QuantityButton(
-            icon: item.quantity == 1 ? Icons.delete_outline : Icons.remove,
+            icon: item.quantity == 1
+                ? Padding(
+                    padding: paddingAll(4),
+                    child: HugeIcon(
+                      icon: HugeIcons.strokeRoundedDelete02,
+                      color: AppColors.white,
+                      size: buttonSize * .23,
+                    ),
+                  )
+                : Icon(
+                    Icons.remove,
+                    color: AppColors.white,
+                    size: buttonSize * .80,
+                  ),
             enabled: !isLoading,
             isLoading: isLoading,
             size: buttonSize,
@@ -84,7 +105,7 @@ class CartProductQuantityControl extends StatelessWidget {
 }
 
 class _QuantityButton extends StatelessWidget {
-  final IconData icon;
+  final Widget icon;
   final bool enabled;
   final bool isLoading;
   final double size;
@@ -101,19 +122,26 @@ class _QuantityButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: enabled ? onTap : null,
-      child: Opacity(
-        opacity: enabled ? 1 : 0.4,
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: isLoading
-                ? AppColors.neutral500.withAlpha(100)
-                : AppColors.primary,
-            shape: BoxShape.circle,
+      child: SizedBox(
+        width: 46,
+        height: 38,
+        child: Center(
+          child: Opacity(
+            opacity: enabled ? 1 : 0.4,
+            child: Container(
+              width: size,
+              height: size,
+              decoration: BoxDecoration(
+                color: isLoading
+                    ? AppColors.neutral500.withAlpha(100)
+                    : AppColors.primary,
+                shape: BoxShape.circle,
+              ),
+              child: icon,
+            ),
           ),
-          child: Icon(icon, color: AppColors.white, size: size * .65),
         ),
       ),
     );

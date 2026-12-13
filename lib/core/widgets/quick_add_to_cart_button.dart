@@ -111,7 +111,7 @@ class _QuickAddToCartButtonState extends State<QuickAddToCartButton> {
           return CartProductQuantityControl(
             item: cartItem,
             isLoading: widget.isLoading || state.isLoading,
-            buttonSize: dimension < 30.r ? 18.r : 22.r,
+            buttonSize: dimension < 30.r ? 24.r : 28.r,
           );
         }
 
