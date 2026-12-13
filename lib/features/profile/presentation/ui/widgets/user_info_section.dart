@@ -10,6 +10,7 @@ import 'package:konoz/core/theme/app_shimmer.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_image.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
+import 'package:konoz/core/widgets/no_internet_widget.dart';
 import 'package:konoz/features/auth/presentation/ui/widgets/auth_sheet.dart';
 import 'package:konoz/features/profile/data/model/profile_model.dart';
 import 'package:konoz/features/profile/presentation/controllers/profile/profile_cubit.dart';
@@ -25,7 +26,8 @@ class UserInfoSection extends StatelessWidget {
 
     return SliverToBoxAdapter(
       child: BlocConsumer<ProfileCubit, ProfileState>(
-        listenWhen: (p, c) => p.status != c.status && c.isFailure,
+        listenWhen: (p, c) =>
+            p.status != c.status && c.isFailure && c.failure?.statusCode != 0,
         listener: (context, state) {
           AppToast.show(
             context,
@@ -35,6 +37,12 @@ class UserInfoSection extends StatelessWidget {
         },
         builder: (context, state) {
           if (state.isGuest) return const _GuestCard();
+          if (state.failure?.statusCode == 0) {
+            return NoInternetWidget(
+              onRetry: () =>
+                  context.read<ProfileCubit>().getProfile(force: true),
+            );
+          }
 
           final isLoading = state.isLoading || state.isInitial;
           final profile = (isLoading || state.profile == null)

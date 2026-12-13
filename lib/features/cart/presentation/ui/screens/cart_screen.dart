@@ -7,6 +7,7 @@ import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/router/routes.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_button.dart';
+import 'package:konoz/core/widgets/no_internet_widget.dart';
 import 'package:konoz/core/widgets/similar_products_section.dart';
 import 'package:konoz/core/widgets/app_toast.dart';
 import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
@@ -42,6 +43,11 @@ class _CartScreenState extends State<CartScreen> {
     final hasOutOfStock = context.select<CartCubit, bool>(
       (c) => c.state.items.any((i) => i.inStock < 1 || i.quantity > i.inStock),
     );
+    final isOffline = context.select<CartCubit, bool>(
+      (c) =>
+          c.state.failure?.statusCode == 0 ||
+          c.state.actionFailure?.statusCode == 0,
+    );
 
     return SafeArea(
       top: false,
@@ -51,49 +57,62 @@ class _CartScreenState extends State<CartScreen> {
           child: CustomScrollView(
             // اقفل الكيبورد لما اليوزر يسحب الشاشة
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            slivers: [
-              if (cartCount != 0) ...[
-                CartTotalHeader(onShowDetails: _scrollToSummary),
-                SliverPadding(
-                  padding: paddingVertical(16),
-                  sliver: SliverAppBar(
-                    pinned: true,
-                    backgroundColor: Colors.transparent,
-                    toolbarHeight: 42.5.h,
-                    flexibleSpace: FlexibleSpaceBar(
-                      background: AppButton(
-                        label:
-                            "${LocaleKeys.cart_proceed_to_buy.tr()} ($cartCount ${LocaleKeys.cart_items.tr()})",
-                        labelStyle: AppTextStyles.text12Bold,
-                        icon: const Icon(Icons.arrow_forward),
-                        onPressed: () {
-                          if (hasOutOfStock) {
-                            AppToast.show(
-                              context,
-                              message: LocaleKeys.cart_out_of_stock_notice.tr(),
-                              type: AppToastType.error,
-                            );
-                            return;
-                          }
-                          context.push(Routes.checkout);
-                        },
+            slivers: isOffline
+                ? [
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: NoInternetWidget(
+                        onRetry: () => context.read<CartCubit>().getCart(),
                       ),
                     ),
-                  ),
-                ),
-              ],
-              CartItemsList(),
-              SliverToBoxAdapter(
-                child: BlocBuilder<CartCubit, CartState>(
-                  buildWhen: (previous, current) =>
-                      previous.similarProducts != current.similarProducts,
-                  builder: (context, state) =>
-                      SimilarProductsSection(products: state.similarProducts),
-                ),
-              ),
-              const SliverToBoxAdapter(child: PromoCodeField()),
-              SliverToBoxAdapter(child: SummaryOrderWidget(key: _summaryKey)),
-            ],
+                  ]
+                : [
+                    if (cartCount != 0) ...[
+                      CartTotalHeader(onShowDetails: _scrollToSummary),
+                      SliverPadding(
+                        padding: paddingVertical(16),
+                        sliver: SliverAppBar(
+                          pinned: true,
+                          backgroundColor: Colors.transparent,
+                          toolbarHeight: 42.5.h,
+                          flexibleSpace: FlexibleSpaceBar(
+                            background: AppButton(
+                              label:
+                                  "${LocaleKeys.cart_proceed_to_buy.tr()} ($cartCount ${LocaleKeys.cart_items.tr()})",
+                              labelStyle: AppTextStyles.text12Bold,
+                              icon: const Icon(Icons.arrow_forward),
+                              onPressed: () {
+                                if (hasOutOfStock) {
+                                  AppToast.show(
+                                    context,
+                                    message: LocaleKeys.cart_out_of_stock_notice
+                                        .tr(),
+                                    type: AppToastType.error,
+                                  );
+                                  return;
+                                }
+                                context.push(Routes.checkout);
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                    CartItemsList(),
+                    SliverToBoxAdapter(
+                      child: BlocBuilder<CartCubit, CartState>(
+                        buildWhen: (previous, current) =>
+                            previous.similarProducts != current.similarProducts,
+                        builder: (context, state) => SimilarProductsSection(
+                          products: state.similarProducts,
+                        ),
+                      ),
+                    ),
+                    const SliverToBoxAdapter(child: PromoCodeField()),
+                    SliverToBoxAdapter(
+                      child: SummaryOrderWidget(key: _summaryKey),
+                    ),
+                  ],
           ),
         ),
       ),

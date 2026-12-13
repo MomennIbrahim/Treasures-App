@@ -23,6 +23,8 @@ class ConnectionException extends AppException {
   const ConnectionException([
     super.message = LocaleKeys.errors_errors_no_internet,
   ]);
+
+  bool get isNoInternet => _raw == LocaleKeys.errors_errors_no_internet;
 }
 
 class RequestException extends AppException {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:konoz/core/helper/app_padding.dart';
+import 'package:konoz/core/widgets/no_internet_widget.dart';
 import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/banners_cubit/banners_cubit.dart';
 import 'package:konoz/features/home/presentation/controllers/best_selling/best_selling_cubit.dart';
@@ -53,6 +54,27 @@ class _HomeScreenState extends State<HomeScreen> {
     // (الـ Accept-Language بيتحدّث في TreasuresApp قبل ما الشاشة دي تتبني).
     final lang = Localizations.localeOf(context).languageCode;
     final tag = '$lang-$_refreshTick';
+    final bannersOffline = context.select<BannersCubit, bool>(
+      (cubit) => cubit.state.failure?.statusCode == 0,
+    );
+    final trendingOffline = context.select<CurrentlyTrendingCubit, bool>(
+      (cubit) => cubit.state.failure?.statusCode == 0,
+    );
+    final bestSellingOffline = context.select<BestSellingCubit, bool>(
+      (cubit) => cubit.state.failure?.statusCode == 0,
+    );
+    final newArrivalOffline = context.select<NewArrivalCubit, bool>(
+      (cubit) => cubit.state.failure?.statusCode == 0,
+    );
+    final packagesOffline = context.select<PackagesCubit, bool>(
+      (cubit) => cubit.state.failure?.statusCode == 0,
+    );
+    final isOffline =
+        bannersOffline ||
+        trendingOffline ||
+        bestSellingOffline ||
+        newArrivalOffline ||
+        packagesOffline;
 
     return Padding(
       padding: paddingOnly(bottom: 16),
@@ -60,17 +82,24 @@ class _HomeScreenState extends State<HomeScreen> {
         onRefresh: _onRefresh,
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            HomeHeader(),
-            HomeOffersSection(key: ValueKey('offers-$tag')),
-            CurrenttlyTrendingSection(key: ValueKey('trending-$tag')),
-            BestSellingSection(key: ValueKey('best-$tag')),
-            NewArrivalSection(key: ValueKey('new-arrival-$tag')),
-            PackagesSection(key: ValueKey('packages-$tag')),
-            const SliverToBoxAdapter(
-              child: SafeArea(top: false, child: SizedBox.shrink()),
-            ),
-          ],
+          slivers: isOffline
+              ? [
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: NoInternetWidget(onRetry: () => _onRefresh()),
+                  ),
+                ]
+              : [
+                  HomeHeader(),
+                  HomeOffersSection(key: ValueKey('offers-$tag')),
+                  CurrenttlyTrendingSection(key: ValueKey('trending-$tag')),
+                  BestSellingSection(key: ValueKey('best-$tag')),
+                  NewArrivalSection(key: ValueKey('new-arrival-$tag')),
+                  PackagesSection(key: ValueKey('packages-$tag')),
+                  const SliverToBoxAdapter(
+                    child: SafeArea(top: false, child: SizedBox.shrink()),
+                  ),
+                ],
         ),
       ),
     );

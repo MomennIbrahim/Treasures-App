@@ -140,6 +140,10 @@ List<Map<String, dynamic>> _listOf(dynamic body) {
 
 /// بتتستخدم في باقي الـ repos كمان (import ... show toFailure)
 AppFailure toFailure(Object error) {
+  if (error is ConnectionException && error.isNoInternet) {
+    return RemoteServerFailure.noInternet();
+  }
+
   if (error is AppException) {
     return RemoteServerFailure(
       error.message.isNotEmpty

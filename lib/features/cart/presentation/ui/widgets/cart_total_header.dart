@@ -24,8 +24,15 @@ class CartTotalHeader extends StatelessWidget {
         buildWhen: (p, c) =>
             p.summary != c.summary ||
             p.items != c.items ||
-            p.status != c.status,
+            p.status != c.status ||
+            p.failure != c.failure ||
+            p.actionFailure != c.actionFailure,
         builder: (context, state) {
+          if (state.failure?.statusCode == 0 ||
+              state.actionFailure?.statusCode == 0) {
+            return const SizedBox.shrink();
+          }
+
           final total = state.isLoading
               ? 5000
               : state.summary?.grandTotal ?? state.subtotal;

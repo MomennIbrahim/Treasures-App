@@ -8,6 +8,7 @@ import 'package:konoz/core/shared_model.dart/product_item_model.dart';
 import 'package:konoz/core/theme/app_shimmer.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_loading.dart';
+import 'package:konoz/core/widgets/no_internet_widget.dart';
 import 'package:konoz/features/collection_products/presentation/controllers/collection_products/collection_products_cubit.dart';
 import 'package:konoz/features/collection_products/presentation/ui/widgets/collection_product_item.dart';
 import 'package:konoz/generated/locale_keys.g.dart';
@@ -21,26 +22,29 @@ class CollectionProductsList extends StatelessWidget {
     return BlocBuilder<CollectionProductsCubit, CollectionProductsState>(
       builder: (context, state) {
         if (state.isFailure) {
+          void onRetry() => context.read<CollectionProductsCubit>().retry();
+
           return SliverFillRemaining(
             hasScrollBody: false,
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    state.failure?.getAllError() ??
-                        LocaleKeys.errors_errors_unexpected.tr(),
-                    style: AppTextStyles.text12Regular,
-                    textAlign: TextAlign.center,
+            child: state.failure?.statusCode == 0
+                ? NoInternetWidget(onRetry: onRetry)
+                : Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          state.failure?.getAllError() ??
+                              LocaleKeys.errors_errors_unexpected.tr(),
+                          style: AppTextStyles.text12Regular,
+                          textAlign: TextAlign.center,
+                        ),
+                        TextButton(
+                          onPressed: onRetry,
+                          child: Text(LocaleKeys.general_retry.tr()),
+                        ),
+                      ],
+                    ),
                   ),
-                  TextButton(
-                    onPressed: () =>
-                        context.read<CollectionProductsCubit>().retry(),
-                    child: Text(LocaleKeys.general_retry.tr()),
-                  ),
-                ],
-              ),
-            ),
           );
         }
 
@@ -90,6 +94,7 @@ class CollectionProductsList extends StatelessWidget {
                 if (index >= products.length) {
                   return _Footer(
                     isLoading: list.isLoadingMore,
+                    isNoInternet: list.loadMoreFailure?.statusCode == 0,
                     message: list.loadMoreFailure?.getAllError(),
                     onRetry: () => context
                         .read<CollectionProductsCubit>()
@@ -120,11 +125,13 @@ class CollectionProductsList extends StatelessWidget {
 
 class _Footer extends StatelessWidget {
   final bool isLoading;
+  final bool isNoInternet;
   final String? message;
   final VoidCallback onRetry;
 
   const _Footer({
     required this.isLoading,
+    required this.isNoInternet,
     required this.message,
     required this.onRetry,
   });
@@ -137,6 +144,8 @@ class _Footer extends StatelessWidget {
         child: SizedBox(width: 24.w, height: 24.w, child: AppLoading()),
       );
     }
+
+    if (isNoInternet) return NoInternetWidget(onRetry: onRetry);
 
     return Column(
       children: [

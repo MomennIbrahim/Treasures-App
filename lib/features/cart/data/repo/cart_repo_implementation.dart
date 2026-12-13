@@ -80,7 +80,7 @@ class CartRepoImplementation implements CartRepo {
         cart.copyWith(summary: CartSummaryModel.fromApi(couponData)),
       );
     } on AppException catch (e) {
-      return Left(RemoteServerFailure(e.message));
+      return Left(_failureFromException(e));
     } catch (e) {
       return Left(RemoteServerFailure(e.toString()));
     }
@@ -105,10 +105,18 @@ class CartRepoImplementation implements CartRepo {
       }
       return Right(CartModel.fromApi(body ?? const {}));
     } on AppException catch (e) {
-      return Left(RemoteServerFailure(e.message));
+      return Left(_failureFromException(e));
     } catch (e) {
       return Left(RemoteServerFailure(e.toString()));
     }
+  }
+
+  RemoteServerFailure _failureFromException(AppException error) {
+    if (error is ConnectionException && error.isNoInternet) {
+      return RemoteServerFailure.noInternet();
+    }
+
+    return RemoteServerFailure(error.message);
   }
 
   /// بيقبل Response أو Map مباشرة (حسب ApiService بيرجّع إيه)
