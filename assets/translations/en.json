@@ -7,6 +7,7 @@
         "show_details": "Show Details",
         "product_added_to_cart" : "Product added to cart, Press to go to cart",
         "out_of_stock": "Out of stock",
+        "coming_soon": "Coming soon",
         "available": "Available",
         "retry": "Retry",
         "login_required_title": "Login Required",

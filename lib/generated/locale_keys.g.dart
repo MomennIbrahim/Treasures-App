@@ -10,6 +10,7 @@ abstract class  LocaleKeys {
   static const general_show_details = 'general.show_details';
   static const general_product_added_to_cart = 'general.product_added_to_cart';
   static const general_out_of_stock = 'general.out_of_stock';
+  static const general_coming_soon = 'general.coming_soon';
   static const general_available = 'general.available';
   static const general_retry = 'general.retry';
   static const general_login_required_title = 'general.login_required_title';
