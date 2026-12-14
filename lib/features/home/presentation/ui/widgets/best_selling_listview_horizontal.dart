@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:konoz/core/extension/layout_builder.dart';
@@ -49,11 +50,14 @@ class BestSellingListviewHorizontal extends StatelessWidget {
               separatorBuilder: (context, index) => 10.horizontalSpace,
               itemBuilder: (context, index) {
                 if (index >= displayProducts.length) return footer!;
-                return BestSellingItem(
-                  constraints: constrains,
-                  product: displayProducts[index],
-                  isLoading: isLoading,
-                  badgeLabel: badgeLabel,
+                return FadeIn(
+                  duration: Duration(milliseconds: 800 + (index * 100)),
+                  child: BestSellingItem(
+                    constraints: constrains,
+                    product: displayProducts[index],
+                    isLoading: isLoading,
+                    badgeLabel: badgeLabel,
+                  ),
                 );
               },
             ),

@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:konoz/core/extension/layout_builder.dart';
@@ -55,12 +56,14 @@ class CurrentlyTrendingListviewHorizontal extends StatelessWidget {
                     child: footer,
                   );
                 }
-                return SizedBox(
-                  width: itemWidth,
-                  child: CurrentlyTrendingItem(
-                    product: displayProducts[index],
-                    isLoading: isLoading,
-                    constraints: constrains,
+                return ZoomInDown(
+                  child: SizedBox(
+                    width: itemWidth,
+                    child: CurrentlyTrendingItem(
+                      product: displayProducts[index],
+                      isLoading: isLoading,
+                      constraints: constrains,
+                    ),
                   ),
                 );
               },
