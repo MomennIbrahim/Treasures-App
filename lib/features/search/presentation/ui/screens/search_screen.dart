@@ -16,14 +16,31 @@ import 'package:konoz/features/search/presentation/ui/widgets/trending_search_se
 import 'package:konoz/generated/locale_keys.g.dart';
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+  final String? initialQuery;
+
+  const SearchScreen({super.key, this.initialQuery});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  final _controller = TextEditingController();
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    final initialQuery = widget.initialQuery?.trim();
+    _controller = TextEditingController(text: initialQuery ?? '');
+
+    final searchCubit = context.read<SearchCubit>();
+    searchCubit.loadTrending();
+    if (initialQuery == null || initialQuery.isEmpty) {
+      searchCubit.resetSearch();
+    } else {
+      searchCubit.onQueryChanged(initialQuery);
+    }
+  }
 
   @override
   void dispose() {

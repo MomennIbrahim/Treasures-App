@@ -21,12 +21,14 @@ class ProductImagesAndSizingSection extends StatefulWidget {
   /// صورة الكارت: بتتعرض أثناء التحميل بدل الصور الوهمية
   final String? heroImage;
   final bool isLoading;
+  final String? heroTag;
 
   const ProductImagesAndSizingSection({
     super.key,
     required this.productDetails,
     this.heroImage,
     this.isLoading = false,
+    this.heroTag,
   });
 
   @override
@@ -119,6 +121,7 @@ class _ProductImagesAndSizingSectionState
                           controller: _pageController,
                           onPageChanged: (i) => setState(() => _index = i),
                           onTap: _openFullscreen,
+                          heroTag: widget.heroTag,
                           padding: EdgeInsets.fromLTRB(
                             24.w,
                             topInset + 64.h,

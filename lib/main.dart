@@ -30,7 +30,6 @@ void main() async {
   // MaterialApp's router is mounted, including localization initialization.
   binding.deferFirstFrame();
   await ScreenUtil.ensureScreenSize();
-
   AppRouter.onboardingSeen = await OnboardingStorage.isSeen();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

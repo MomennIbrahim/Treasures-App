@@ -11,7 +11,7 @@ abstract class AppThemeData {
   static ThemeData get light => ThemeData(
     useMaterial3: true,
     colorScheme: lightColorScheme,
-    fontFamily: 'Cairo',
+    fontFamily: AppTextStyles.fontFamily,
 
     scaffoldBackgroundColor: lightColorScheme.surface,
 
@@ -58,7 +58,7 @@ abstract class AppThemeData {
   static ThemeData get dark => ThemeData(
     useMaterial3: true,
     colorScheme: darkColorScheme,
-    fontFamily: 'Cairo',
+    fontFamily: AppTextStyles.fontFamily,
 
     scaffoldBackgroundColor: AppColors.darkBackground,
 

@@ -7,7 +7,7 @@ class LayoutState extends Equatable {
 
   const LayoutState({
     this.selectedNavItem = AppNavItem.home,
-    this.themeMode = ThemeMode.light,
+    this.themeMode = ThemeMode.dark,
   });
 
   LayoutState copyWith({AppNavItem? selectedNavItem, ThemeMode? themeMode}) {

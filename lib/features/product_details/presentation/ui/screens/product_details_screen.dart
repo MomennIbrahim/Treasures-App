@@ -18,9 +18,32 @@ import 'package:konoz/features/product_details/presentation/ui/widgets/product_r
 import 'package:konoz/generated/locale_keys.g.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+class ProductDetailsArgs {
+  final String productId;
+  final String? heroImage;
+
+  const ProductDetailsArgs({required this.productId, this.heroImage});
+
+  String? get heroTag => ProductDetailsArgs.buildHeroTag(productId);
+
+  static String? buildHeroTag(String productId) {
+    final normalizedProductId = productId.trim();
+    if (normalizedProductId.isEmpty) return null;
+    return 'product-image-$normalizedProductId';
+  }
+}
+
 class ProductDetailsScreen extends StatefulWidget {
   final String productId;
-  const ProductDetailsScreen({super.key, required this.productId});
+  final String? heroImage;
+  final String? heroTag;
+
+  const ProductDetailsScreen({
+    super.key,
+    required this.productId,
+    this.heroImage,
+    this.heroTag,
+  });
 
   @override
   State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
@@ -90,7 +113,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 CustomScrollView(
                   controller: _scrollController,
                   slivers: [
-                    ProductImagesAndSizingSection(productDetails: product),
+                    ProductImagesAndSizingSection(
+                      productDetails: product,
+                      heroImage: widget.heroImage,
+                      heroTag: widget.heroTag,
+                      isLoading: isLoading,
+                    ),
                     SliverPadding(
                       padding: paddingAll(16),
                       sliver: SliverToBoxAdapter(

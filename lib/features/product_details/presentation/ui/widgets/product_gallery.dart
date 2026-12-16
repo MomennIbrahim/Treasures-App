@@ -45,6 +45,7 @@ class ProductGalleryPager extends StatelessWidget {
   final ValueChanged<int> onPageChanged;
   final ValueChanged<int> onTap;
   final EdgeInsets padding;
+  final String? heroTag;
 
   const ProductGalleryPager({
     super.key,
@@ -53,6 +54,7 @@ class ProductGalleryPager extends StatelessWidget {
     required this.onPageChanged,
     required this.onTap,
     required this.padding,
+    this.heroTag,
   });
 
   double _currentPage() {
@@ -107,7 +109,30 @@ class ProductGalleryPager extends StatelessWidget {
                     ),
                   ),
                 ),
-                Positioned.fill(child: GalleryImage(url: images[i])),
+                Positioned.fill(
+                  child: i == 0 && heroTag != null
+                      ? Hero(
+                          tag: heroTag!,
+                          flightShuttleBuilder:
+                              (
+                                flightContext,
+                                animation,
+                                flightDirection,
+                                fromHeroContext,
+                                toHeroContext,
+                              ) {
+                                return AppImage.cachedNetwork(
+                                  images[i],
+                                  fit: BoxFit.contain,
+                                );
+                              },
+                          child: AppImage.cachedNetwork(
+                            images[i],
+                            fit: BoxFit.contain,
+                          ),
+                        )
+                      : GalleryImage(url: images[i]),
+                ),
               ],
             ),
           ),

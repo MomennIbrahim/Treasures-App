@@ -13,23 +13,7 @@ class LayoutCubit extends Cubit<LayoutState> {
   }
 
   void _loadTheme() {
-    final theme = AppCache.getData(
-      key: AppCacheKeys.themeMode,
-    );
-
-    if (theme == 'dark') {
-      emit(
-        state.copyWith(
-          themeMode: ThemeMode.dark,
-        ),
-      );
-    } else if (theme == 'light') {
-      emit(
-        state.copyWith(
-          themeMode: ThemeMode.light,
-        ),
-      );
-    }
+    emit(state.copyWith(themeMode: ThemeMode.dark));
   }
 
   Future<void> changeTheme(ThemeMode mode) async {
@@ -38,10 +22,6 @@ class LayoutCubit extends Cubit<LayoutState> {
       value: mode == ThemeMode.dark ? 'dark' : 'light',
     );
 
-    emit(
-      state.copyWith(
-        themeMode: mode,
-      ),
-    );
+    emit(state.copyWith(themeMode: mode));
   }
 }

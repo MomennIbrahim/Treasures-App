@@ -15,10 +15,36 @@ class SearchCubit extends SafeCubit<SearchState> {
   Timer? _debounce;
   int _requestId = 0; // للبحث الكامل
   int _suggestId = 0; // للاقتراحات
+  bool _isLoadingTrending = false;
 
   Future<void> loadTrending() async {
-    final res = await _repo.getTrending();
-    res.fold((_) {}, (terms) => emit(state.copyWith(trending: terms)));
+    if (_isLoadingTrending || state.trending.isNotEmpty) return;
+
+    _isLoadingTrending = true;
+    try {
+      final res = await _repo.getTrending();
+      if (isClosed) return;
+      res.fold((_) {}, (terms) => emit(state.copyWith(trending: terms)));
+    } finally {
+      _isLoadingTrending = false;
+    }
+  }
+
+  void resetSearch() {
+    _debounce?.cancel();
+    _debounce = null;
+    _requestId++;
+    _suggestId++;
+    emit(
+      state.copyWith(
+        status: SearchStatus.initial,
+        query: '',
+        products: const [],
+        typing: '',
+        suggestions: const [],
+        suggestionsLoading: false,
+      ),
+    );
   }
 
   /// اقتراحات أثناء الكتابة (debounce 300ms، حد أدنى حرفين)

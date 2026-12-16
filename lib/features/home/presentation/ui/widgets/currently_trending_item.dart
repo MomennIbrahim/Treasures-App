@@ -14,6 +14,7 @@ import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_image.dart';
 import 'package:konoz/core/widgets/quick_add_to_cart_button.dart';
 import 'package:konoz/features/cart/presentation/controller/cart/cart_cubit.dart';
+import 'package:konoz/features/product_details/presentation/ui/screens/product_details_screen.dart';
 import 'package:konoz/generated/locale_keys.g.dart' show LocaleKeys;
 
 class CurrentlyTrendingItem extends StatelessWidget {
@@ -36,6 +37,7 @@ class CurrentlyTrendingItem extends StatelessWidget {
     final size = product.displaySize;
     final hasDiscount = size?.hasDiscount ?? false;
     final priceAfter = size?.priceAfter ?? product.fromPrice;
+    final heroTag = ProductDetailsArgs.buildHeroTag(product.id);
     final isProductInCart = context.select<CartCubit, bool>(
       (cubit) => cubit.state.items.any(
         (item) =>
@@ -49,13 +51,27 @@ class CurrentlyTrendingItem extends StatelessWidget {
       isLoading: isLoading,
       size: constraints.responsive(mobile: 26.r, tablet: 30.r),
     );
+    final productImage = AppImage.cachedNetwork(
+      product.image ?? "",
+      height:
+          imageHeight ?? constraints.responsive(mobile: 175.h, tablet: 300.h),
+      width: double.infinity,
+      fit: BoxFit.cover,
+      borderRadius: AppRadius.only(
+        topLeft: AppRadius.radius12,
+        bottomRight: AppRadius.radius12,
+      ),
+    );
 
     return GestureDetector(
       onTap: isLoading
           ? null
           : () => context.push(
               "${Routes.home}/${Routes.productDetails}",
-              extra: product.id,
+              extra: ProductDetailsArgs(
+                productId: product.id,
+                heroImage: product.image,
+              ),
             ),
       child: Container(
         width: constraints.responsive(mobile: 140.w, tablet: 100.w),
@@ -69,18 +85,9 @@ class CurrentlyTrendingItem extends StatelessWidget {
           children: [
             Stack(
               children: [
-                AppImage.cachedNetwork(
-                  product.image ?? "",
-                  height:
-                      imageHeight ??
-                      constraints.responsive(mobile: 175.h, tablet: 300.h),
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  borderRadius: AppRadius.only(
-                    topLeft: AppRadius.radius12,
-                    bottomRight: AppRadius.radius12,
-                  ),
-                ),
+                isLoading || heroTag == null
+                    ? productImage
+                    : Hero(tag: heroTag, child: productImage),
                 if (hasDiscount)
                   Positioned(
                     top: 6,

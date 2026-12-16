@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:konoz/core/extension/locale_extension.dart';
 import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/theme/app_colors.dart';
+import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_button.dart';
 import 'package:konoz/features/onboarding/presentation/ui/widgets/onboarding_page_indicator.dart';
@@ -130,7 +131,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: 0,
+              bottom: 4.h,
               child: SafeArea(
                 top: false,
                 child: Padding(
@@ -158,8 +159,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         duration: const Duration(milliseconds: 250),
                         child: AppButton(
                           height: 45,
+                          padding: paddingHorizontal(32),
                           buttonColor: AppColors.primary,
+                          borderRadius: AppRadius.br16,
                           onPressed: _onPrimary,
+
                           label: _isLast
                               ? LocaleKeys.onboarding_get_started.tr()
                               : LocaleKeys.onboarding_next.tr(),

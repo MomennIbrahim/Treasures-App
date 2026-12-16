@@ -155,6 +155,9 @@ flutter:
     - family: Cairo
       fonts:
         - asset: assets/fonts/cairo_regular.ttf
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-VariableFont_wdth,wght.ttf
  
   #   - family: Trajan Pro
   #     fonts:

@@ -29,7 +29,7 @@ class BannersState extends Equatable {
     return BannersState(
       status: status ?? this.status,
       banners: banners ?? this.banners,
-      failure: failure ?? this.failure,
+      failure: failure,
     );
   }
 

@@ -18,7 +18,8 @@ class SearchCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return GestureDetector(
-      onTap: () => context.push('${Routes.home}/${Routes.search}'),
+      onTap: () =>
+          context.push('${Routes.home}/${Routes.search}', extra: title),
       child: Container(
         margin: paddingSymmetric(16, 4),
         padding: paddingAll(14),
@@ -34,10 +35,14 @@ class SearchCard extends StatelessWidget {
               size: 16.sp,
             ),
             6.horizontalSpace,
-            Text(
-              title ?? LocaleKeys.general_search_hint.tr(),
-              style: AppTextStyles.text12Regular.copyWith(
-                color: AppColors.neutral500,
+            Flexible(
+              child: Text(
+                title ?? LocaleKeys.general_search_hint.tr(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.text12Regular.copyWith(
+                  color: AppColors.neutral500,
+                ),
               ),
             ),
           ],

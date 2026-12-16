@@ -61,7 +61,7 @@ class AppButton extends StatelessWidget {
         foregroundColor: AppColors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: borderRadius ?? AppRadius.br20,
+          borderRadius: borderRadius ?? AppRadius.br16,
         ),
       ),
       child: _buildChild(loaderColor: AppColors.white),

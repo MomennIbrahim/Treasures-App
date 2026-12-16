@@ -90,6 +90,7 @@ class CollectionProductDetails extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Flexible(
+              flex: 3,
               child: Text(
                 '$price ${LocaleKeys.general_egp.tr()}',
                 style: AppTextStyles.text16Bold,
@@ -100,6 +101,7 @@ class CollectionProductDetails extends StatelessWidget {
             if (hasDiscount) ...[
               6.horizontalSpace,
               Flexible(
+                flex: 2,
                 child: Text(
                   '${size!.price} ${LocaleKeys.general_egp.tr()}',
                   overflow: TextOverflow.ellipsis,
@@ -140,9 +142,7 @@ class CollectionProductDetails extends StatelessWidget {
         if (isComingSoon)
           Text(
             LocaleKeys.general_coming_soon.tr(),
-            style: AppTextStyles.text12Bold.copyWith(
-              color: AppColors.primary,
-            ),
+            style: AppTextStyles.text12Bold.copyWith(color: AppColors.primary),
           )
         else if (!isLastFew)
           Text(

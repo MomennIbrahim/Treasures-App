@@ -1,16 +1,17 @@
+import 'dart:ui' show ImageFilter;
+
+import 'package:animate_do/animate_do.dart';
 import 'package:easy_localization/easy_localization.dart'
     show StringTranslateExtension;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:konoz/core/extension/locale_extension.dart';
+import 'package:konoz/core/helper/app_padding.dart';
 import 'package:konoz/core/theme/app_colors.dart';
+import 'package:konoz/core/theme/app_radius.dart';
 import 'package:konoz/core/theme/app_text_style.dart';
 import 'package:konoz/core/widgets/app_image.dart';
 import 'package:konoz/features/onboarding/presentation/ui/widgets/onboarding_slide.dart';
 import 'package:konoz/features/onboarding/presentation/ui/widgets/page_controller_x.dart';
-
-/// Gold accent for the highlighted word. Change it to the brand color.
-const Color kOnboardingHighlight = Color(0xFFE3C16F);
 
 class OnboardingSlideView extends StatelessWidget {
   const OnboardingSlideView({
@@ -26,20 +27,10 @@ class OnboardingSlideView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final isArabic = context.isArabic;
     final width = MediaQuery.sizeOf(context).width;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
-
-    final titleStyle = theme.textTheme.displaySmall?.copyWith(
-      color: Colors.white,
-      fontSize: 38.sp,
-      height: 1.1,
-      fontWeight: FontWeight.w800,
-      // Letter spacing would break Arabic letter joining.
-      letterSpacing: isArabic ? 0 : -1,
-    );
+    final radius = AppRadius.br16;
 
     return AnimatedBuilder(
       animation: controller,
@@ -56,68 +47,63 @@ class OnboardingSlideView extends StatelessWidget {
               offset: Offset(delta * width * .12 * direction, 0),
               child: Transform.scale(
                 scale: 1.25,
-                child: AppImage.asset(slide.image),
+                child: AppImage.asset(slide.image, fit: BoxFit.fill),
               ),
             ),
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0.0, 0.25, 0.55, 1.0],
-                  colors: [
-                    Color(0x66000000),
-                    Color(0x00000000),
-                    Color(0x59000000),
-                    Color(0xF2000000),
-                  ],
-                ),
+            for (
+              var imageIndex = 0;
+              imageIndex < slide.foregroundImages.length;
+              imageIndex++
+            )
+              Positioned.fill(
+                child: visibility == 0
+                    ? const SizedBox.shrink()
+                    : _buildForegroundImage(
+                        context,
+                        image: slide.foregroundImages[imageIndex],
+                        imageIndex: imageIndex,
+                      ),
               ),
-            ),
-            Align(
-              alignment: AlignmentDirectional.bottomStart,
-              child: Padding(
-                // Leaves room for the indicator + button stacked above.
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  24.w,
-                  0,
-                  24.w,
-                  bottomInset + 150.h,
-                ),
-                child: Opacity(
-                  opacity: visibility,
-                  child: Transform.translate(
-                    offset: Offset(0, 28.h * (1 - visibility)),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Center(
-                          child: Text.rich(
-                            TextSpan(
-                              style: titleStyle,
-                              children: _titleSpans(
-                                slide.titleKey.tr(),
-                                titleStyle?.copyWith(
-                                  color: kOnboardingHighlight,
-                                  fontSize: 24.sp,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        12.verticalSpace,
-                        Center(
-                          child: Text(
-                            slide.subtitleKey.tr(),
-
-                            style: AppTextStyles.text12Bold.copyWith(
+            Positioned(
+              left: 14.w,
+              right: 14.w,
+              bottom: bottomInset + 6.h,
+              child: ClipRRect(
+                borderRadius: radius,
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+                  child: Container(
+                    padding: paddingOnly(
+                      left: 20,
+                      top: 20,
+                      right: 20,
+                      bottom: 130,
+                    ),
+                    color: const Color.fromARGB(88, 71, 60, 71),
+                    child: Opacity(
+                      opacity: visibility,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            slide.titleKey.tr().replaceAll('*', ''),
+                            style: AppTextStyles.text24Bold.copyWith(
                               color: AppColors.white,
+                              height: 1.25,
                             ),
                             textAlign: TextAlign.center,
                           ),
-                        ),
-                      ],
+                          10.verticalSpace,
+                          Text(
+                            slide.subtitleKey.tr(),
+                            style: AppTextStyles.text12Bold.copyWith(
+                              color: AppColors.white,
+                              height: 1.4,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -129,27 +115,54 @@ class OnboardingSlideView extends StatelessWidget {
     );
   }
 
-  /// "Discover *Perfumes* you'll love" -> the starred part gets [highlight].
-  List<InlineSpan> _titleSpans(String text, TextStyle? highlight) {
-    final spans = <InlineSpan>[];
-    var last = 0;
-    for (final m in RegExp(r'\*(.+?)\*').allMatches(text)) {
-      if (m.start > last) {
-        spans.add(
-          TextSpan(
-            text: text.substring(last, m.start),
-            style: AppTextStyles.text24Bold,
-          ),
-        );
-      }
-      spans.add(TextSpan(text: m.group(1), style: highlight));
-      last = m.end;
-    }
-    if (last < text.length) {
-      spans.add(
-        TextSpan(text: text.substring(last), style: AppTextStyles.text24Bold),
+  Widget _buildForegroundImage(
+    BuildContext context, {
+    required String image,
+    required int imageIndex,
+  }) {
+    final size = MediaQuery.sizeOf(context);
+    final imageWidget = AppImage.asset(image, fit: BoxFit.contain);
+
+    if (slide.foregroundAnimation ==
+        OnboardingForegroundAnimation.slideFromSides) {
+      final entersFromLeft = imageIndex == 0;
+      final bottle = entersFromLeft
+          ? SlideInLeft(
+              key: ValueKey('bottle-$index-$imageIndex'),
+              from: size.width,
+              duration: const Duration(milliseconds: 950),
+              delay: Duration(milliseconds: imageIndex * 180),
+              curve: Curves.easeOutBack,
+              child: imageWidget,
+            )
+          : SlideInRight(
+              key: ValueKey('bottle-$index-$imageIndex'),
+              from: size.width,
+              duration: const Duration(milliseconds: 950),
+              delay: Duration(milliseconds: imageIndex * 180),
+              curve: Curves.easeOutBack,
+              child: imageWidget,
+            );
+
+      return Align(
+        alignment: Alignment(entersFromLeft ? -1 : 1, -0.8),
+        child: SizedBox(
+          width: size.width * 0.68,
+          height: size.height * 0.8,
+          child: bottle,
+        ),
       );
     }
-    return spans;
+
+    return FadeInDown(
+      key: ValueKey('bottle-$index-$imageIndex'),
+      from: 220,
+      duration: const Duration(milliseconds: 850),
+      curve: Curves.easeOutCubic,
+      child: Transform.translate(
+        offset: Offset(0, -size.height * slide.foregroundLift),
+        child: imageWidget,
+      ),
+    );
   }
 }

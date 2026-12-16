@@ -184,12 +184,25 @@ class AppRouter {
                   GoRoute(
                     path: Routes.productDetails,
                     pageBuilder: (context, state) {
-                      final productId = state.extra as String;
+                      final extra = state.extra;
+                      final productId = extra is ProductDetailsArgs
+                          ? extra.productId
+                          : extra as String;
+                      final heroImage = extra is ProductDetailsArgs
+                          ? extra.heroImage
+                          : null;
+                      final heroTag = extra is ProductDetailsArgs
+                          ? extra.heroTag
+                          : null;
                       return AppPageTransition.fade(
                         state: state,
                         child: BlocProvider(
                           create: (context) => getIt.get<ProductDetailsCubit>(),
-                          child: ProductDetailsScreen(productId: productId),
+                          child: ProductDetailsScreen(
+                            productId: productId,
+                            heroImage: heroImage,
+                            heroTag: heroTag,
+                          ),
                         ),
                       );
                     },
@@ -219,10 +232,15 @@ class AppRouter {
                   ),
                   GoRoute(
                     path: Routes.search,
-                    pageBuilder: (context, state) => AppPageTransition.fade(
-                      state: state,
-                      child: const SearchScreen(),
-                    ),
+                    pageBuilder: (context, state) {
+                      final extra = state.extra;
+                      return AppPageTransition.fade(
+                        state: state,
+                        child: SearchScreen(
+                          initialQuery: extra is String ? extra : null,
+                        ),
+                      );
+                    },
                     routes: [
                       GoRoute(
                         path: Routes.searchResult,
@@ -258,12 +276,25 @@ class AppRouter {
                   GoRoute(
                     path: Routes.productDetails,
                     pageBuilder: (context, state) {
-                      final productId = state.extra as String;
+                      final extra = state.extra;
+                      final productId = extra is ProductDetailsArgs
+                          ? extra.productId
+                          : extra as String;
+                      final heroImage = extra is ProductDetailsArgs
+                          ? extra.heroImage
+                          : null;
+                      final heroTag = extra is ProductDetailsArgs
+                          ? extra.heroTag
+                          : null;
                       return AppPageTransition.fade(
                         state: state,
                         child: BlocProvider(
                           create: (context) => getIt.get<ProductDetailsCubit>(),
-                          child: ProductDetailsScreen(productId: productId),
+                          child: ProductDetailsScreen(
+                            productId: productId,
+                            heroImage: heroImage,
+                            heroTag: heroTag,
+                          ),
                         ),
                       );
                     },
@@ -297,12 +328,25 @@ class AppRouter {
                   GoRoute(
                     path: Routes.productDetails,
                     pageBuilder: (context, state) {
-                      final productId = state.extra as String;
+                      final extra = state.extra;
+                      final productId = extra is ProductDetailsArgs
+                          ? extra.productId
+                          : extra as String;
+                      final heroImage = extra is ProductDetailsArgs
+                          ? extra.heroImage
+                          : null;
+                      final heroTag = extra is ProductDetailsArgs
+                          ? extra.heroTag
+                          : null;
                       return AppPageTransition.fade(
                         state: state,
                         child: BlocProvider(
                           create: (context) => getIt.get<ProductDetailsCubit>(),
-                          child: ProductDetailsScreen(productId: productId),
+                          child: ProductDetailsScreen(
+                            productId: productId,
+                            heroImage: heroImage,
+                            heroTag: heroTag,
+                          ),
                         ),
                       );
                     },
@@ -468,8 +512,8 @@ class AppPageTransition {
   }) {
     return CustomTransitionPage<T>(
       key: state.pageKey,
-      transitionDuration: const Duration(milliseconds: 100),
-      reverseTransitionDuration: const Duration(milliseconds: 100),
+      transitionDuration: const Duration(milliseconds: 300),
+      reverseTransitionDuration: const Duration(milliseconds: 300),
       child: child,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
         return FadeTransition(opacity: animation, child: child);
